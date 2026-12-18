@@ -1,0 +1,171 @@
+---
+// One documentation page for every Markdown source.
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Sidebar from '../components/Sidebar.astro';
+import Toc from '../components/Toc.astro';
+import { getOrder } from '../lib/nav';
+import { byId } from '../lib/sources.mjs';
+
+export async function getStaticPaths() {
+  const entries = [...(await getCollection('gcs')), ...(await getCollection('local'))];
+  return entries
+    .filter((e) => !e.id.startsWith('_skip/'))
+    .map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const meta = byId(entry.id);
+const { Content, headings } = await render(entry);
+
+const order = getOrder();
+const at = order.findIndex((p) => p.id === entry.id);
+const here = order[at];
+const prev = at > 0 ? order[at - 1] : null;
+const next = at >= 0 && at < order.length - 1 ? order[at + 1] : null;
+
+const title = entry.data.title ?? meta?.title ?? entry.id;
+const description = entry.data.description ?? meta?.description ?? undefined;
+const section = here?.section;
+---
+
+<Base title={title} description={description} current={entry.id} searchable>
+  <PageHeader
+    title={title}
+    eyebrow={section?.title}
+    lead={description}
+    crumbs={section ? [[section.title, section.href]] : []}
+  />
+
+  <div class="container doc">
+    <aside class="doc__side" data-pagefind-ignore>
+      <Sidebar current={entry.id} />
+    </aside>
+
+    <div class="doc__main">
+      <article class="prose">
+        <Content />
+      </article>
+
+      <footer class="foot" data-pagefind-ignore>
+        {
+          meta?.editUrl && (
+            <a class="edit" href={meta.editUrl} rel="noopener">
+              <Icon name="pencil" size={15} />
+              Edit this page on GitHub
+            </a>
+          )
+        }
+        <nav class="pager" aria-label="Pages">
+          {
+            prev ? (
+              <a class="card prev" href={prev.href}>
+                <span class="meta">Previous</span>
+                <span class="name">
+                  <Icon name="arrow-left" size={18} />
+                  {prev.title}
+                </span>
+              </a>
+            ) : (
+              <span />
+            )
+          }
+          {
+            next && (
+              <a class="card next" href={next.href}>
+                <span class="meta">Next</span>
+                <span class="name">
+                  {next.title}
+                  <Icon name="arrow-right" size={18} />
+                </span>
+              </a>
+            )
+          }
+        </nav>
+      </footer>
+    </div>
+
+    <aside class="doc__toc">
+      <Toc headings={headings} />
+    </aside>
+  </div>
+</Base>
+
+<style>
+  .foot {
+    max-width: 50rem;
+    border-top: 1px solid var(--line);
+    gap: 1.5rem;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding-top: 1.5rem;
+    display: grid;
+  }
+
+  .edit {
+    font-size: var(--step--1);
+    color: var(--ink-3);
+    align-items: center;
+    gap: 0.45em;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    justify-self: start;
+  }
+
+  .edit:hover {
+    color: var(--blue);
+  }
+
+  .pager {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    display: grid;
+  }
+
+  .pager .card {
+    gap: 0.35rem;
+    padding: 0.95rem 1.15rem 1.05rem;
+    text-decoration: none;
+  }
+
+  .pager .next {
+    text-align: right;
+    align-items: flex-end;
+  }
+
+  .name {
+    color: var(--ink);
+    font-size: var(--step-0);
+    align-items: center;
+    gap: 0.5em;
+    font-weight: 650;
+    line-height: 1.3;
+    display: inline-flex;
+  }
+
+  .name :global(svg) {
+    color: var(--blue);
+    flex: none;
+    transition: transform 0.2s var(--ease);
+  }
+
+  .card:hover .name {
+    color: var(--blue);
+  }
+
+  .next:hover .name :global(svg) {
+    transform: translate(3px);
+  }
+
+  .prev:hover .name :global(svg) {
+    transform: translate(-3px);
+  }
+
+  @media (max-width: 560px) {
+    .pager {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

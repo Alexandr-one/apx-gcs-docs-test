@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { href } from '../lib/nav';
+---
+
+<Base title="Page not found">
+  <PageHeader
+    title="Page not found"
+    eyebrow="404"
+    lead="The page was moved or never existed. Try the search or start from the home page."
+  >
+    <div class="actions">
+      <a class="btn btn--primary" href={href()}>
+        Documentation home
+        <Icon name="arrow-right" />
+      </a>
+      <a class="btn btn--ghost" href={href('search')}>
+        <Icon name="search" />
+        Search
+      </a>
+    </div>
+  </PageHeader>
+</Base>
+
+<style>
+  .actions {
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 0.5rem;
+    display: flex;
+  }
+</style>

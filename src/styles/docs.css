@@ -1,0 +1,223 @@
+/*
+ * Documentation additions to the uavos.com base styles: the three column
+ * page, code, callouts and the other things a marketing site has no use for.
+ * Only the tokens of uavos.css are used.
+ */
+
+/* ---------- page layout: sidebar | article | on this page ---------- */
+
+.doc {
+  grid-template-columns: 15.5rem minmax(0, 1fr) 13rem;
+  align-items: start;
+  gap: clamp(2rem, 3.5vw, 3.75rem);
+  padding-block: clamp(2rem, 1.5rem + 2vw, 3.25rem) var(--section);
+  display: grid;
+}
+
+.doc__side,
+.doc__toc {
+  top: calc(var(--header) + 1.5rem);
+  max-height: calc(100dvh - var(--header) - 3rem);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+  position: sticky;
+  overflow-y: auto;
+}
+
+.doc__main {
+  min-width: 0;
+}
+
+.doc .prose {
+  max-width: 50rem;
+}
+
+@media (max-width: 1180px) {
+  .doc {
+    grid-template-columns: 15.5rem minmax(0, 1fr);
+  }
+
+  .doc__toc {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .doc {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* the full screen menu of the header lists every page */
+  .doc__side {
+    display: none;
+  }
+}
+
+/* ---------- prose: headings with anchors ---------- */
+
+.prose :is(h2, h3, h4) {
+  scroll-margin-top: calc(var(--header) + 1.5rem);
+}
+
+.prose h2 {
+  font-size: var(--step-2);
+  border-top: 1px solid var(--line);
+  margin-top: 1.7em;
+  padding-top: 1em;
+}
+
+.prose > h2:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.prose h3 {
+  font-size: var(--step-1);
+}
+
+.prose h4 {
+  font-size: var(--step-0);
+}
+
+.prose li > p + p {
+  margin-top: 0.6em;
+}
+
+.prose a {
+  overflow-wrap: anywhere;
+}
+
+/* ---------- code ---------- */
+
+.prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  color: var(--blue-3);
+  background: var(--tint);
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+  padding: 0.12em 0.4em;
+}
+
+.prose a > code {
+  color: inherit;
+}
+
+.prose th code {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.prose pre {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  tab-size: 2;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-2);
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+  padding: 1em 1.15em;
+  line-height: 1.6;
+  overflow-x: auto;
+  /* the highlighter sets its own white background */
+  background: var(--mist) !important;
+}
+
+.prose pre code {
+  font-family: inherit;
+}
+
+.prose kbd {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--line-2);
+  border-bottom-width: 2px;
+  border-radius: var(--radius);
+  padding: 0.1em 0.45em;
+}
+
+/* ---------- images ---------- */
+
+.prose img {
+  border: 1px solid var(--line);
+}
+
+.prose a:has(> img) {
+  display: inline-block;
+}
+
+/* ---------- callouts: `> [!NOTE]` in Markdown ---------- */
+
+.callout {
+  --accent: var(--blue);
+  background: var(--mist);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-2);
+  padding: 0.9em 1.15em 1em;
+}
+
+.callout > * + * {
+  margin-top: 0.5em;
+}
+
+.callout__title {
+  font-size: var(--step--2);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 650;
+  font-stretch: 125%;
+}
+
+.callout--tip {
+  --accent: var(--ok);
+}
+
+.callout--important {
+  --accent: var(--sky);
+}
+
+.callout--warning {
+  --accent: #b26a00;
+}
+
+.callout--caution {
+  --accent: var(--error);
+}
+
+/* ---------- task lists and definition-like tables ---------- */
+
+.prose ul.contains-task-list {
+  padding-left: 0;
+  list-style: none;
+}
+
+.prose table {
+  width: max-content;
+}
+
+/* ---------- search (Pagefind UI), dressed in the site tokens ---------- */
+
+.search {
+  --pagefind-ui-scale: 0.9;
+  --pagefind-ui-primary: var(--blue);
+  --pagefind-ui-text: var(--ink);
+  --pagefind-ui-background: var(--white);
+  --pagefind-ui-border: var(--line-2);
+  --pagefind-ui-tag: var(--tint);
+  --pagefind-ui-border-width: 1px;
+  --pagefind-ui-border-radius: var(--radius-2);
+  --pagefind-ui-font: var(--font-sans);
+  max-width: 50rem;
+}
+
+/* the widget resets `mark` with the same weight, hence the longer selector */
+.search .pagefind-ui mark {
+  color: var(--ink);
+  background: #008fff33;
+  border-radius: 2px;
+}

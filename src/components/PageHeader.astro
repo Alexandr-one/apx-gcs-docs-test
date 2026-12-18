@@ -1,0 +1,158 @@
+---
+// The band under the site header: breadcrumbs, section label, page title
+// and an optional lead, over the faint bird watermark (as on www.uavos.com).
+import Bird from './Bird.astro';
+import { href } from '../lib/nav';
+
+interface Props {
+  title: string;
+  eyebrow?: string;
+  lead?: string;
+  /** [label, url] pairs between "Docs" and the page itself */
+  crumbs?: [string, string][];
+}
+const { title, eyebrow, lead, crumbs = [] } = Astro.props;
+---
+
+<header class:list={['page-header', 'docs', { long: title.length > 28 }]}>
+  <Bird class="bird" />
+  <div class="container inner">
+    <div class="text">
+      <nav aria-label="Breadcrumb" class="crumbs" data-pagefind-ignore>
+        <ol role="list">
+          <li><a href={href()}>Docs</a></li>
+          {
+            crumbs.map(([label, url]) => (
+              <li>
+                <a href={url}>{label}</a>
+              </li>
+            ))
+          }
+          <li><span aria-current="page">{title}</span></li>
+        </ol>
+      </nav>
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+      <h1>{title}</h1>
+      {lead && <p class="lead">{lead}</p>}
+      <slot />
+    </div>
+  </div>
+</header>
+
+<style>
+  .page-header {
+    background: var(--mist);
+    border-bottom: 1px solid var(--line);
+    isolation: isolate;
+    padding-block: clamp(2.5rem,1.5rem + 4vw,5rem) clamp(2.75rem,1.5rem + 4vw,4.75rem);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page-header :global(.bird) {
+    z-index: -1;
+    width: max(60vw,34rem);
+    max-width: none;
+    height: auto;
+    color: var(--blue);
+    opacity: .05;
+    pointer-events: none;
+    position: absolute;
+    top: -1.5rem;
+    left: 50%;
+  }
+
+  .inner {
+    gap: clamp(2rem,4vw,3.5rem);
+    display: grid;
+  }
+
+  .split .inner {
+    grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
+    align-items: center;
+  }
+
+  @media (max-width:900px) {
+    .split .inner {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .text {
+    justify-items: start;
+    gap: 1.1rem;
+    display: grid;
+  }
+
+  h1 {
+    max-width: 22ch;
+    font-size: clamp(2.1rem,1.4rem + 3vw,3.9rem);
+  }
+
+  .split h1 {
+    font-size: clamp(2rem,1.4rem + 2.3vw,3.3rem);
+  }
+
+  .long h1 {
+    max-width: 30ch;
+    font-size: clamp(1.75rem,1.3rem + 1.8vw,2.8rem);
+  }
+
+  .crumbs ol {
+    font-size: var(--step--2);
+    color: var(--ink-3);
+    flex-wrap: wrap;
+    gap: .35rem;
+    font-weight: 500;
+    display: flex;
+  }
+
+  .crumbs li+li:before {
+    content: "/";
+    color: var(--line-2);
+    margin-right: .35rem;
+  }
+
+  .crumbs a {
+    color: var(--ink-3);
+    text-decoration: none;
+  }
+
+  .crumbs a:hover {
+    color: var(--blue);
+  }
+
+  .crumbs [aria-current] {
+    color: var(--ink-2);
+  }
+
+  .actions {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .8rem;
+    margin-top: .5rem;
+    display: flex;
+  }
+
+  .aside > :global(:is(img, video)),
+  .aside > :global(picture > img) {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-2);
+    width: 100%;
+  }
+
+  /* docs additions: a documentation page needs a lower band than a landing page */
+  .docs {
+    padding-block: clamp(1.75rem, 1.2rem + 2.2vw, 3rem) clamp(1.9rem, 1.3rem + 2.4vw, 3.1rem);
+  }
+
+  .docs h1 {
+    max-width: 26ch;
+    font-size: clamp(1.9rem, 1.4rem + 2.2vw, 3.1rem);
+  }
+
+  .docs.long h1 {
+    max-width: 32ch;
+    font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.5rem);
+  }
+</style>

@@ -1,0 +1,120 @@
+---
+// Index of the plugins: every README with `page: plugins` in apx-gcs,
+// grouped by its folder under src/Plugins.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Sidebar from '../components/Sidebar.astro';
+import { getNav, href, PLUGIN_INDEX } from '../lib/nav';
+import { byId } from '../lib/sources.mjs';
+
+const section = getNav().find((s) => s.groups.length > 0);
+const anchor = (title) => title.toLowerCase().replace(/\s+/g, '-');
+const total = section?.groups.reduce((n, g) => n + g.items.length, 0) ?? 0;
+---
+
+<Base title="Plugins" current={PLUGIN_INDEX} searchable>
+  <PageHeader
+    title="Plugins"
+    eyebrow="Reference"
+    lead={`The ${total} plugins that come with the application. Each of them can be switched off in the application settings.`}
+  />
+
+  <div class="container doc">
+    <aside class="doc__side" data-pagefind-ignore>
+      <Sidebar current={PLUGIN_INDEX} />
+    </aside>
+
+    <div class="doc__main">
+      {
+        byId('plugins') && (
+          <p class="note">
+            How plugins work and how to write one is described in{' '}
+            <a href={href('plugins')}>{byId('plugins').title}</a>.
+          </p>
+        )
+      }
+      {
+        section?.groups.map((g) => (
+          <section class="group" aria-labelledby={anchor(g.title)}>
+            <h2 id={anchor(g.title)}>{g.title}</h2>
+            <div class="cards">
+              {g.items.map((i) => (
+                <article class="card">
+                  <div class="body">
+                    <h3 class="name">
+                      <a class="stretch" href={i.href}>
+                        {i.title}
+                      </a>
+                    </h3>
+                    <span class="more" aria-hidden="true">
+                      Details
+                      <Icon name="arrow-right" />
+                    </span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</Base>
+
+<style>
+  .doc {
+    grid-template-columns: 15.5rem minmax(0, 1fr);
+  }
+
+  @media (max-width: 860px) {
+    .doc {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .note {
+    max-width: 62ch;
+  }
+
+  .group {
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  h2 {
+    font-size: var(--step-2);
+    scroll-margin-top: calc(var(--header) + 1.5rem);
+    margin-bottom: 1rem;
+  }
+
+  .cards {
+    --cols: 3;
+  }
+
+  @media (max-width: 1080px) {
+    .cards {
+      --cols: 2;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .cards {
+      --cols: 1;
+    }
+  }
+
+  .body {
+    gap: 0.6rem;
+    padding: 1rem 1.15rem 1.1rem;
+    display: grid;
+  }
+
+  .name a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .card:hover .name a {
+    color: var(--blue);
+  }
+</style>

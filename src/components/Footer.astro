@@ -1,0 +1,253 @@
+---
+// Site footer in the style of www.uavos.com, with documentation links.
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { getNav, href, site } from '../lib/nav';
+
+const nav = getNav().filter((s) => s.menu);
+const year = new Date().getFullYear();
+const social = [
+  ['YouTube', 'https://www.youtube.com/channel/UCiFCfXGTxbtWEyO1Satsg_Q'],
+  ['LinkedIn', 'https://www.linkedin.com/company/uavos-inc'],
+  ['GitHub', 'https://github.com/uavos'],
+];
+const resources = [
+  ['Source code', site.repo],
+  ['Releases', site.releases],
+  ['Changelog', `${site.repo}/blob/${site.branch}/CHANGELOG.md`],
+  ['Issues', `${site.repo}/issues`],
+  ['APX documentation', site.legacy],
+];
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="grid">
+      <div class="about">
+        <a href={href()} aria-label={`${site.title} documentation — home`} class="home">
+          <Logo />
+        </a>
+        <p class="tagline">Beyond human capacity. Under machine control.</p>
+        <p class="small">
+          APX Ground Control is the open source ground control software of the UAVOS autopilot:
+          command and control, mission planning and telemetry of unmanned vehicles.
+        </p>
+        <ul class="social" role="list">
+          {
+            social.map(([name, url]) => (
+              <li>
+                <a href={url} rel="noopener" class="ext">
+                  {name}
+                  <Icon name="arrow-up-right" size={14} />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <nav aria-label="Documentation">
+        <h2 class="head">Documentation</h2>
+        <ul class="links" role="list">
+          {
+            nav.map((s) => (
+              <li>
+                <a href={s.href}>{s.title}</a>
+              </li>
+            ))
+          }
+          <li>
+            <a href={href('search')} class="all">Search</a>
+          </li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Resources">
+        <h2 class="head">Resources</h2>
+        <ul class="links" role="list">
+          {
+            resources.map(([name, url]) => (
+              <li>
+                <a href={url} rel="noopener">{name}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="head">Company</h2>
+        <ul class="links" role="list">
+          <li>
+            <span class="k">Website</span>
+            <a href={site.company} rel="noopener">www.uavos.com</a>
+          </li>
+          <li>
+            <span class="k">Sales</span>
+            <a href="mailto:sales@uavos.com">sales@uavos.com</a>
+          </li>
+          <li>
+            <span class="k">General</span>
+            <a href="mailto:uavos@uavos.com">uavos@uavos.com</a>
+          </li>
+        </ul>
+        <a
+          class="btn btn--outline-light btn--small start"
+          href={`${site.company}/contact-us/`}
+          rel="noopener"
+        >
+          Contact us
+        </a>
+      </div>
+    </div>
+
+    <div class="legal">
+      <p class="notice">
+        UAVOS™ is a trademark of UAVOS Inc. The UAVOS bird logo is a registered trademark of UAVOS
+        Inc. APX Ground Control is distributed under the LGPL v3 license.
+      </p>
+      <div class="row">
+        <span>© {year} UAVOS Inc.</span>
+        <a href={`${site.company}/trademarks/`} rel="noopener">Trademarks</a>
+        <a href={`${site.company}/privacy/`} rel="noopener">Privacy</a>
+        <a href={site.repo} rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--navy-2);
+    color: var(--on-dark-2);
+    font-size: var(--step--1);
+    margin-top: auto;
+    padding-block: clamp(3.5rem,6vw,5rem) 2rem;
+  }
+
+  .grid {
+    grid-template-columns: 1.5fr repeat(3,1fr);
+    gap: 2.5rem;
+    display: grid;
+  }
+
+  @media (max-width:1000px) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .about {
+      grid-column: 1/-1;
+    }
+  }
+
+  @media (max-width:560px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .home {
+    margin-bottom: 1.25rem;
+    display: inline-flex;
+  }
+
+  .home :global(.logo) {
+    color: var(--white);
+  }
+
+  .tagline {
+    max-width: 30ch;
+    color: var(--white);
+    font-size: var(--step-0);
+    font-weight: 650;
+  }
+
+  .small {
+    max-width: 44ch;
+    margin-top: .6rem;
+  }
+
+  .social {
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+    display: flex;
+  }
+
+  .head {
+    font-size: var(--step--2);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #7fb8ef;
+    margin-bottom: 1rem;
+    font-weight: 650;
+    font-stretch: 125%;
+  }
+
+  .links {
+    gap: .6rem;
+    display: grid;
+  }
+
+  a {
+    color: var(--on-dark);
+    transition: color .2s var(--ease);
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--white);
+    text-decoration: underline;
+  }
+
+  .all {
+    font-weight: 650;
+  }
+
+  .k {
+    font-size: var(--step--2);
+    color: var(--on-dark-2);
+    display: block;
+  }
+
+  address {
+    color: var(--on-dark);
+    font-style: normal;
+  }
+
+  .ext {
+    align-items: center;
+    gap: .25rem;
+    display: inline-flex;
+  }
+
+  .start {
+    margin-top: 1.4rem;
+  }
+
+  .legal {
+    font-size: var(--step--2);
+    border-top: 1px solid #ffffff1f;
+    gap: .9rem;
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    display: grid;
+  }
+
+  .notice {
+    max-width: 90ch;
+  }
+
+  .row {
+    flex-wrap: wrap;
+    gap: .5rem 1.75rem;
+    display: flex;
+  }
+
+  .row span {
+    margin-right: auto;
+  }
+
+  .row a {
+    color: var(--on-dark-2);
+  }
+</style>

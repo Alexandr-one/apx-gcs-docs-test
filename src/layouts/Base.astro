@@ -1,0 +1,69 @@
+---
+// Page shell: head, site header and footer.
+import '../styles/uavos.css';
+import '../styles/docs.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { href, site } from '../lib/nav';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** id of the page, to highlight it in the menus */
+  current?: string;
+  /** index the page content for the search */
+  searchable?: boolean;
+}
+const { title, description = site.description, current, searchable = false } = Astro.props;
+const fullTitle = title ? `${title} | ${site.title}` : `${site.title} documentation`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {site.noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href={`${href()}favicon.ico`} sizes="32x32" />
+    <link rel="icon" href={`${href()}favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${href()}apple-touch-icon.png`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={`${site.title} documentation`} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header current={current} />
+    <main id="main" data-pagefind-body={searchable ? '' : undefined}>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .skip {
+    z-index: 100;
+    background: var(--blue);
+    color: var(--white);
+    border-radius: var(--radius);
+    padding: 0.6rem 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    transform: translateY(-150%);
+  }
+
+  .skip:focus {
+    transform: none;
+  }
+</style>

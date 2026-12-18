@@ -1,0 +1,158 @@
+---
+// Left column of a documentation page: every section and its pages.
+// The section of the current page is open, the others are folded.
+import Icon from './Icon.astro';
+import { getNav, PLUGIN_INDEX } from '../lib/nav';
+
+const { current } = Astro.props;
+const nav = getNav();
+const has = (s) =>
+  (current === PLUGIN_INDEX && s.groups.length > 0) ||
+  s.items.some((i) => i.id === current) ||
+  s.groups.some((g) => g.items.some((i) => i.id === current));
+---
+
+<nav class="side" aria-label="Documentation">
+  {
+    nav.map((s) => (
+      <details open={has(s) || undefined}>
+        <summary>
+          {s.title}
+          <Icon name="chevron-right" size={14} />
+        </summary>
+        {s.items.length > 0 && (
+          <ul role="list">
+            {s.items.map((i) => (
+              <li>
+                <a href={i.href} aria-current={i.id === current ? 'page' : undefined}>
+                  {i.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+        {s.groups.length > 0 && (
+          <ul role="list">
+            <li>
+              <a href={s.href} aria-current={current === PLUGIN_INDEX ? 'page' : undefined}>
+                All plugins
+              </a>
+            </li>
+          </ul>
+        )}
+        {s.groups.map((g) => (
+          <>
+            <span class="group">{g.title}</span>
+            <ul role="list">
+              {g.items.map((i) => (
+                <li>
+                  <a href={i.href} aria-current={i.id === current ? 'page' : undefined}>
+                    {i.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        ))}
+      </details>
+    ))
+  }
+</nav>
+
+<script>
+  // keep the current page in view when the list is longer than the screen
+  document
+    .querySelector('.side [aria-current="page"]')
+    ?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+</script>
+
+<style>
+  .side {
+    font-size: var(--step--1);
+    gap: 0.35rem;
+    padding-right: 0.5rem;
+    display: grid;
+  }
+
+  details {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 0.6rem;
+  }
+
+  details:last-child {
+    border-bottom: 0;
+  }
+
+  summary {
+    font-size: var(--step--2);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+    cursor: pointer;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0.65rem 0.55rem;
+    font-weight: 650;
+    font-stretch: 125%;
+    list-style: none;
+    display: flex;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:hover {
+    color: var(--blue);
+  }
+
+  summary :global(svg) {
+    color: var(--ink-3);
+    transition: transform 0.2s var(--ease);
+    flex: none;
+  }
+
+  details[open] > summary :global(svg) {
+    transform: rotate(90deg);
+  }
+
+  ul {
+    gap: 1px;
+    display: grid;
+  }
+
+  a {
+    color: var(--ink-2);
+    border-radius: var(--radius);
+    transition:
+      color 0.2s var(--ease),
+      background-color 0.2s var(--ease);
+    padding: 0.38rem 0.65rem;
+    font-weight: 500;
+    line-height: 1.35;
+    text-decoration: none;
+    display: block;
+  }
+
+  a:hover {
+    color: var(--blue);
+    background: var(--mist);
+  }
+
+  a[aria-current] {
+    color: var(--blue);
+    background: var(--tint);
+    font-weight: 650;
+  }
+
+  .group {
+    font-size: var(--step--2);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    padding: 0.8rem 0.65rem 0.3rem;
+    font-weight: 600;
+    font-stretch: 112%;
+    display: block;
+  }
+</style>
