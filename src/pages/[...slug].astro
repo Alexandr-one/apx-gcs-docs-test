@@ -57,7 +57,8 @@ const documents = (entry.data.documents ?? []).map((d) => ({
   name: d.split('/').pop(),
   href: /^[a-z]+:/i.test(d) ? d : fileHref(`${src?.section ? src.section + '/' : ''}${d}`),
 }));
-const hasBadges = entry.data.node || nodes.length || meta?.module || conf.length;
+// a boolean: a bare 0 in the template would be printed
+const hasBadges = Boolean(entry.data.node || nodes.length || meta?.module || conf.length);
 
 const toc = [...headings];
 if (modules.length) toc.push({ depth: 2, slug: 'capabilities', text: 'Capabilities' });
