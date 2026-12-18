@@ -221,3 +221,97 @@
   background: #008fff33;
   border-radius: 2px;
 }
+
+/* ---------- a page without a sidebar (contacts) ---------- */
+
+.doc--single {
+  grid-template-columns: minmax(0, 1fr) 13rem;
+}
+
+@media (max-width: 1180px) {
+  .doc--single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- diagrams (```mermaid) ---------- */
+
+.diagram {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-2);
+  padding: 1.25rem;
+  overflow-x: auto;
+}
+
+.diagram svg {
+  height: auto;
+  margin-inline: auto;
+}
+
+/* ---------- parameters tree (_data/meta): module parameters, Mandala ---------- */
+
+.prose .tree,
+.prose .tree ul {
+  padding-left: 0;
+  list-style: none;
+}
+
+.prose .tree {
+  font-size: var(--step--1);
+}
+
+.prose .tree ul {
+  border-left: 1px solid var(--line);
+  margin: 0.45em 0 0.2em 0.45em;
+  padding-left: 1.1em;
+}
+
+.prose .tree li {
+  margin-top: 0.4em;
+}
+
+.prose .tree > li {
+  margin-top: 0.9em;
+}
+
+.prose .tree code.tree__name {
+  color: var(--ink);
+  background: none;
+  padding: 0;
+  font-size: 0.95em;
+  font-weight: 600;
+}
+
+.prose .tree .tree__group > code.tree__name {
+  color: var(--blue-3);
+  background: var(--tint);
+  padding: 0.15em 0.5em;
+}
+
+.tree__type {
+  white-space: nowrap;
+}
+
+.prose .tree .tree__type code {
+  color: var(--ink-3);
+  background: var(--mist);
+  margin-left: 0.25em;
+  font-size: 0.82em;
+}
+
+.tree__descr {
+  color: var(--ink-3);
+  border-left: 2px solid var(--line);
+  margin: 0.3em 0 0.5em;
+  padding-left: 0.8em;
+}
+
+.tree__descr > * + * {
+  margin-top: 0.5em;
+}
+
+/* icon font placeholders left in the sources (<i class="fab fa-github">) */
+.prose i[class^="fa"]:empty {
+  display: none;
+}

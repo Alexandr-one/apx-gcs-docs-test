@@ -4,7 +4,7 @@ import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import { getNav, href, site } from '../lib/nav';
 
-const nav = getNav().filter((s) => s.menu);
+const nav = getNav();
 const year = new Date().getFullYear();
 const social = [
   ['YouTube', 'https://www.youtube.com/channel/UCiFCfXGTxbtWEyO1Satsg_Q'],
@@ -16,7 +16,7 @@ const resources = [
   ['Releases', site.releases],
   ['Changelog', `${site.repo}/blob/${site.branch}/CHANGELOG.md`],
   ['Issues', `${site.repo}/issues`],
-  ['APX documentation', site.legacy],
+  ['Writing documentation', href('writing-docs')],
 ];
 ---
 
@@ -29,8 +29,8 @@ const resources = [
         </a>
         <p class="tagline">Beyond human capacity. Under machine control.</p>
         <p class="small">
-          APX Ground Control is the open source ground control software of the UAVOS autopilot:
-          command and control, mission planning and telemetry of unmanned vehicles.
+          Technical documentation of the APX autopilot by UAVOS Inc.: the ground control
+          software, the integration manual and the hardware of the system.
         </p>
         <ul class="social" role="list">
           {

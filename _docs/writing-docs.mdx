@@ -1,0 +1,97 @@
+---
+title: Writing documentation
+description: Where the pages of this site come from and what Markdown can do here.
+---
+
+The site repeats the structure of the old documentation site (`apx-docs`): the sections of
+the top menu, a sidebar for every section and the pages at `/<section>/<page>/`. It only adds
+the design, the pages are plain Markdown files.
+
+## Where a page comes from
+
+| Source | Page |
+| --- | --- |
+| `apx-gcs`: `docs/pages/<name>.md` | `/gcs/<name>/` (`index.md` is `/gcs/`) |
+| `apx-gcs`: `src/**/<Dir>/README.md` with a front matter | `/gcs/<dir>/` |
+| the same with `page: plugins` in the front matter | `/gcs/plugins/<dir>/`, listed under *Plugins* |
+| `apx-gcs`: a `README.md` without a front matter | not published |
+| this repository: `_docs/<section>/<name>.md` | `/<section>/<name>/` (`fw` is *Integration*, `hw` is *Hardware*) |
+| this repository: `_docs/<name>.md` | `/<name>/` (the contacts, this page) |
+
+In every section `index.md` is the home of the section and `intro.md` is its paragraph on the
+home page of the site; `_docs/about.md` is the text of the home page.
+
+The title of a page is its first `# Heading`. The sections of the top menu and the sidebar of
+*Ground Control* are set in `src/docs.config.mjs`; the sidebars of *Integration* and *Hardware*
+are the `pages` lists of `_data/fw.yml` and `_data/hw.yml`.
+
+## What the front matter adds
+
+| Key | Effect |
+| --- | --- |
+| `badge` | the short name next to the page in the sidebar |
+| `node` | the *Node* badge under the title |
+| `modules` | the *Capabilities* list: links to the pages of the firmware modules |
+| `documents` | the *Documents* list: files of the `assets` folder of the section |
+
+A page of a firmware module also gets its *Nodes*, *Module* and *Parameters* badges and the
+*Configuration parameters* tree from `_data/meta/fw/<name>.yml`.
+
+## Links
+
+Write links the way they were written for the old site: the site rewrites them.
+
+- `[Installation](install)` or `[Installation](install.md)`: a page of the same section;
+- `[the radio](../hw/com)` or `[the radio](/hw/com)`: a page of another section;
+- `[the model](apx-fdm/README.md)`: a file next to the page, a page if it is published,
+  otherwise a link to the file on GitHub;
+- `[the drawing](assets/nav-AP10-footprint.pdf)`: a file of the section.
+
+## Formatting
+
+Text can be **bold**, *italic*, `inline code` or a key like <kbd>Ctrl</kbd>+<kbd>S</kbd>.
+
+```bash
+sudo usermod -aG dialout $USER
+```
+
+```qml
+import QtQuick
+
+Rectangle {
+    color: apx.fleet.current.isLocal ? "gray" : "green"
+}
+```
+
+> A plain quote looks like this.
+
+> [!NOTE]
+> GitHub alerts become callouts: `NOTE`, `TIP`, `IMPORTANT`, `WARNING` and `CAUTION`.
+
+> [!WARNING]
+> Remove the propeller before you test the servos.
+
+### Lists
+
+1. Download the package;
+2. Make it executable;
+3. Launch it:
+   - from the file manager, or
+   - from a terminal.
+
+## Diagrams
+
+A `mermaid` code block is drawn as a diagram:
+
+```mermaid
+flowchart LR
+    GCS[Ground Control] <-->|datalink| NAV[Navigation computer]
+    NAV <-->|CAN| IFC[Interfaces controller]
+    NAV <-->|CAN| GPS[GNSS receiver]
+```
+
+## MDX
+
+A file with the `.mdx` extension can also use components and expressions, this page is one:
+it was built with Astro {['M', 'D', 'X'].join('')}. Plain `.md` is enough for almost everything
+and stays readable on GitHub, so prefer it.

@@ -1,19 +1,26 @@
 ---
-// Site header, the same as on www.uavos.com: logo, section menus with
-// dropdowns, search, a link to the company site and the full screen menu
-// for narrow screens.
+// Site header in the design of www.uavos.com with the menu of apx-docs:
+// the sections of the documentation (Ground Control, Integration, Hardware,
+// Contacts), search, a link to the company site, the Download button and the
+// full screen menu for narrow screens.
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
-import { getNav, href, PLUGIN_INDEX, site } from '../lib/nav';
+import { getNav, href, sectionOf, site } from '../lib/nav';
 
 const { current } = Astro.props; // id of the page being shown
-const all = getNav();
-const nav = all.filter((s) => s.menu);
-const inSection = (s) =>
-  (current === PLUGIN_INDEX && s.groups.length > 0) ||
-  s.items.some((i) => i.id === current) ||
-  s.groups.some((g) => g.items.some((i) => i.id === current));
-const anchor = (title) => title.toLowerCase().replace(/\s+/g, '-');
+const nav = getNav();
+const active = sectionOf(current, nav);
+// what the dropdown of a section lists
+const menu = (s) =>
+  s.groups.length
+    ? [
+        ...(s.home ? [{ title: 'Overview', href: s.home.href, id: s.home.id }] : []),
+        ...s.groups.map((g) => ({
+          title: g.title,
+          href: g.href ?? g.items[0]?.href ?? g.subgroups[0]?.items[0]?.href,
+        })),
+      ]
+    : [...(s.home ? [{ ...s.home, title: 'Overview' }] : []), ...s.items];
 ---
 
 <header class="header">
@@ -26,37 +33,28 @@ const anchor = (title) => title.toLowerCase().replace(/\s+/g, '-');
     <nav class="nav" aria-label="Primary">
       <ul role="list">
         {
-          nav.map((s) => (
-            <li class="parent">
-              <a href={s.href} aria-current={inSection(s) ? 'true' : undefined}>
-                {s.title}
-                <Icon name="chevron-down" size={15} />
-              </a>
-              {s.items.length > 0 && (
-                <ul class="sub" role="list">
-                  {s.items.map((i) => (
-                    <li>
-                      <a href={i.href} aria-current={i.id === current ? 'page' : undefined}>
-                        {i.title}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {s.groups.length > 0 && (
-                <ul class="sub" role="list">
-                  <li>
-                    <a href={s.href}>All plugins</a>
-                  </li>
-                  {s.groups.map((g) => (
-                    <li>
-                      <a href={`${s.href}#${anchor(g.title)}`}>{g.title}</a>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          ))
+          nav.map((s) => {
+            const items = s.single ? [] : menu(s);
+            return (
+              <li class:list={{ parent: items.length > 0 }}>
+                <a href={s.href} aria-current={s === active ? 'true' : undefined}>
+                  {s.title}
+                  {items.length > 0 && <Icon name="chevron-down" size={15} />}
+                </a>
+                {items.length > 0 && (
+                  <ul class:list={['sub', { 'sub--wide': items.length > 9 }]} role="list">
+                    {items.map((i) => (
+                      <li>
+                        <a href={i.href} aria-current={i.id === current ? 'page' : undefined}>
+                          {i.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            );
+          })
         }
       </ul>
     </nav>
@@ -88,9 +86,9 @@ const anchor = (title) => title.toLowerCase().replace(/\s+/g, '-');
   </div>
   <ul role="list" class="menu__list">
     {
-      all.map((s) => (
+      nav.map((s) => (
         <li>
-          <a href={s.href} aria-current={inSection(s) ? 'true' : undefined}>
+          <a href={s.href} aria-current={s === active ? 'true' : undefined}>
             {s.title}
           </a>
           {s.items.length > 0 && (
@@ -106,7 +104,12 @@ const anchor = (title) => title.toLowerCase().replace(/\s+/g, '-');
             <>
               <span class="menu__group">{g.title}</span>
               <ul role="list">
-                {g.items.map((i) => (
+                {g.href && (
+                  <li>
+                    <a href={g.href}>All</a>
+                  </li>
+                )}
+                {[...g.items, ...g.subgroups.flatMap((sg) => sg.items)].map((i) => (
                   <li>
                     <a href={i.href}>{i.title}</a>
                   </li>
@@ -399,6 +402,16 @@ const anchor = (title) => title.toLowerCase().replace(/\s+/g, '-');
     padding-left: 0.9rem;
     font-weight: 650;
     font-stretch: 125%;
+  }
+
+  .sub--wide {
+    columns: 2;
+    column-gap: 0.25rem;
+    min-width: 27rem;
+  }
+
+  .sub--wide li {
+    break-inside: avoid;
   }
 
   .menu__group {

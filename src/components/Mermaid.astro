@@ -1,0 +1,56 @@
+---
+// Draws the ```mermaid blocks of a page as diagrams, in the colors of the
+// site. The library is loaded only by pages that have such a block.
+---
+
+<script>
+  const blocks = [
+    ...document.querySelectorAll<HTMLElement>(
+      'pre > code.language-mermaid, pre[data-language="mermaid"]',
+    ),
+  ].map((el) => (el.tagName === 'CODE' ? el.parentElement! : el));
+
+  if (blocks.length) {
+    const css = getComputedStyle(document.documentElement);
+    const v = (name: string) => css.getPropertyValue(name).trim();
+    const { default: mermaid } = await import('mermaid');
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      fontFamily: v('--font-sans'),
+      themeVariables: {
+        fontSize: '15px',
+        primaryColor: v('--tint'),
+        primaryTextColor: v('--ink'),
+        primaryBorderColor: v('--blue-soft'),
+        secondaryColor: v('--mist'),
+        tertiaryColor: v('--white'),
+        lineColor: v('--ink-3'),
+        textColor: v('--ink-2'),
+        mainBkg: v('--tint'),
+        clusterBkg: v('--mist'),
+        clusterBorder: v('--line-2'),
+        edgeLabelBackground: v('--white'),
+        noteBkgColor: v('--mist'),
+        noteBorderColor: v('--line-2'),
+        actorBkg: v('--tint'),
+        actorBorder: v('--blue-soft'),
+        signalColor: v('--ink-2'),
+        signalTextColor: v('--ink'),
+      },
+    });
+    let n = 0;
+    for (const pre of blocks) {
+      try {
+        const { svg } = await mermaid.render(`mermaid-${n++}`, pre.textContent ?? '');
+        const figure = document.createElement('figure');
+        figure.className = 'diagram';
+        figure.innerHTML = svg;
+        pre.replaceWith(figure);
+      } catch (err) {
+        console.error('mermaid:', err); // the source stays as a code block
+      }
+    }
+  }
+</script>

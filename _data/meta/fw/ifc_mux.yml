@@ -1,0 +1,17 @@
+conf:
+- controls
+label: ifc_mux
+module: ifc.mux
+name: ifc.mux
+nodes:
+- ifc
+params:
+- content:
+  - descr: 'The parameter `mux` is added to each GPIO channel to map
+
+      signal to node specific physical pin.
+
+      '
+    name: gpio
+  name: controls
+title: PHY Multiplexer

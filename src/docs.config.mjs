@@ -1,75 +1,76 @@
 // Site settings and the documentation map.
-// The pages themselves live in the apx-gcs repository (see src/lib/sources.mjs).
+//
+// The structure repeats the apx-docs site (docs.uavos.com): the sections of
+// the top menu, a sidebar per section, pages at /<section>/<page>/.
 
 export const site = {
-  title: 'APX Ground Control',
-  short: 'GCS Docs',
+  title: 'APX Autopilot',
+  by: 'UAVOS',
   description:
-    'Documentation of the APX Ground Control software: installation, simulation, plugins and integration.',
-  // Where the Markdown sources are published, for the "Edit this page" links
-  // and for links to source files.
+    'APX Autopilot by UAVOS Inc. Technical documentation and hardware integration manual.',
+  // Where the Ground Control Markdown is published, for the "Edit this page"
+  // links and for links to source files.
   repo: 'https://github.com/uavos/apx-gcs',
   branch: 'main',
   releases: 'https://github.com/uavos/apx-gcs/releases/latest',
-  // Links that start with "/" (/hw, /fw, /contacts) point to sections of the
-  // old documentation site that are not part of this repository.
+  // An absolute link (/subscribe) to a page this site does not have goes to
+  // the old documentation site.
   legacy: 'https://docs.uavos.com',
   company: 'https://www.uavos.com',
+  // The page the "Quickstart" button of the home page opens.
+  quickstart: 'gcs/sim',
   // A test copy must not get into search engines. Set to false on the real site.
   noindex: true,
 };
 
-// Sidebar and header navigation. `pages` are page ids:
-//   docs/pages/<name>.md        -> <name>   (index -> overview)
-//   src/**/<Dir>/README.md      -> <dir>    (lower case)
-//   README with `page: plugins` -> plugins/<dir>, collected by `auto: 'plugins'`
-// A page that is not listed here still gets built and shows up under "More".
+// Sections of the top menu, as `_data/sections.yml` of apx-docs.
+//
+//   name    folder of the section: pages are /<name>/<page>/, /<name>/ is its index.md
+//   doc     the section is a single page (_docs/<doc>.md)
+//   groups  sidebar of the section, in groups; `pages` are file names without .md
+//   (no groups)  the sidebar is the `pages` list of _data/<name>.yml, written by
+//                the build of the repository the section comes from
+//
+// Where the pages come from:
+//   gcs      the apx-gcs working tree: docs/pages/*.md and the READMEs under src/
+//            (a README with `page: plugins` is /gcs/plugins/<dir>/, `auto: 'plugins'`
+//            lists them by their folder)
+//   fw, hw   _docs/<name>/ of this repository
 export const sections = [
   {
-    title: 'Getting started',
-    description: 'What the ground station is and how to install it.',
-    pages: ['overview', 'install'],
-  },
-  {
-    title: 'Simulation',
-    description: 'Fly a simulated aircraft with X-Plane, no hardware needed.',
-    pages: ['sim', 'sim-ex'],
-  },
-  {
-    title: 'Integration',
-    description: 'Exchange data with other systems: NMEA, HTTP, scripts.',
-    pages: ['nmea', 'altnav', 'httpservice', 'scriptcompiler'],
-  },
-  {
-    title: 'Development',
-    description: 'Architecture of the application and how to extend it.',
-    pages: [
-      'architecture',
-      'plugins',
-      'user-plugins',
-      'protocols',
-      'mandala',
-      'database',
-      'api',
-      'contributing',
+    name: 'gcs',
+    title: 'Ground Control',
+    icon: 'monitor',
+    groups: [
+      { title: 'Getting started', pages: ['install'] },
+      { title: 'Simulation', pages: ['sim', 'sim-ex'] },
+      { title: 'Data exchange', pages: ['nmea', 'altnav', 'httpservice', 'scriptcompiler'] },
+      {
+        title: 'Development',
+        pages: [
+          'architecture',
+          'plugins',
+          'user-plugins',
+          'protocols',
+          'mandala',
+          'database',
+          'api',
+          'contributing',
+        ],
+      },
+      { title: 'Plugins', auto: 'plugins' },
+      // a page that is not listed is still built and shows up under "More"
     ],
   },
-  {
-    title: 'Plugins',
-    description: 'Reference of the plugins that come with the application.',
-    auto: 'plugins',
-  },
-  {
-    title: 'About this site',
-    menu: false, // sidebar only
-    pages: ['writing-docs'],
-  },
+  { name: 'fw', title: 'Integration', icon: 'sliders' },
+  { name: 'hw', title: 'Hardware', icon: 'cpu' },
+  { name: 'contacts', title: 'Contacts', doc: 'contacts' },
 ];
 
-// Files that must not become pages.
-export const exclude = ['docs/pages/intro.md'];
+// apx-gcs files that must not become pages.
+export const exclude = [];
 
-// Page id for a source file, when the default one is taken or unsuitable.
+// Page name for an apx-gcs file, when the default one is taken or unsuitable.
 export const overrides = {
   'src/Plugins/README.md': 'user-plugins',
 };

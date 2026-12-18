@@ -1,0 +1,1387 @@
+conf:
+- Autopilot
+label: shiva
+module: shiva
+name: shiva
+nodes:
+- nav
+- sim
+- com
+params:
+- content:
+  - descr: 'The priority of data, published by the module.
+
+      All priorities, except `local` are broadcasting data in network.
+
+      '
+    name: mode
+    title: Operation mode
+    type: option
+    units:
+    - 'off'
+    - local
+    - primary
+    - secondary
+    - failsafe
+    - auxillary
+  - content:
+    - decimal: 1
+      default: 0.1
+      descr: 'Smaller values make it faster to respond, larger values make it slower
+        to respond.
+
+        The error is divided by this time constant to get the rate setpoint.
+
+        '
+      increment: 0.1
+      min: 0
+      name: tc
+      title: Time constant
+      type: real
+      units: s
+    - default: 2
+      increment: 0.1
+      min: 0
+      name: Kp
+      title: proportional gain
+      type: real
+    - default: 2.5
+      increment: 0.1
+      min: 0
+      name: Ki
+      title: integral gain
+      type: real
+    - increment: 0.1
+      min: 0
+      name: Kd
+      title: differential gain
+      type: real
+    - increment: 0.1
+      min: 0
+      name: Kff
+      title: feed forward gain
+      type: real
+    - default: 40
+      increment: 1
+      min: 0
+      name: Lp
+      title: rate limit
+      type: real
+      units: deg/s
+    - default: 10
+      max: 100
+      name: Li
+      title: integral limit
+      type: byte
+      units: '%'
+    - default: 100
+      max: 100
+      name: Lo
+      title: output limit
+      type: byte
+      units: '%'
+    - increment: 0.1
+      max: 1
+      min: -1
+      name: rdiff
+      title: rate limit diff
+      type: real
+    - increment: 10
+      name: ifactor
+      title: integral large error factor
+      type: word
+      units: deg/s
+    - content:
+      - increment: 1
+        max: 100
+        min: -100
+        name: low
+        title: low speed trim
+        type: real
+        units: '%'
+      - increment: 1
+        max: 100
+        min: -100
+        name: high
+        title: high speed trim
+        type: real
+        units: '%'
+      - increment: 1
+        max: 100
+        min: -100
+        name: flaps
+        title: flaps trim
+        type: real
+        units: '%'
+      descr: 'Regulator output trimming factors.
+
+        '
+      name: trim
+    - content:
+      - increment: 0.1
+        min: 0
+        name: low
+        title: low speed gain
+        type: real
+      - increment: 0.1
+        max: 1
+        min: 0
+        name: high
+        title: high speed gain
+        type: real
+      - increment: 0.1
+        min: 0
+        name: flaps
+        title: flaps gain
+        type: real
+      - decimal: 2
+        descr: 'This value is the gain multiplier for ailerons control when
+
+          estimated stability is 1 (unstable). I.e. when parameter set to
+
+          `0.2` - the ailerons output will be multiplied by `0.2` when in stall
+
+          condition, thus lowering the output value. For reverse ailerons -
+
+          set parameter to negative, i.e. when set to `-0.5`, the ailerons gain
+
+          will be `-0.5` in stall condition, making it reversed, and zero at about
+
+          `0.5` of estimated stability. See [chart](https://www.geogebra.org/classic/bpd7p56q)
+
+          for details.
+
+          '
+        increment: 0.1
+        max: 1
+        min: -1
+        name: stab
+        title: Stability gain
+        type: real
+      descr: 'Regulator output gains.
+
+        '
+      name: gain
+    - content:
+      - decimal: 0
+        default: 45
+        increment: 5
+        max: 80
+        min: 0
+        name: max
+        title: setpoint limit
+        type: real
+        units: deg
+      - default: 40
+        increment: 10
+        max: 1000
+        name: slew
+        title: setpoint slew rate limit
+        type: word
+        units: deg/s
+      - decimal: 1
+        increment: 0.1
+        max: 1
+        min: -1
+        name: diff
+        title: setpoint limit diff
+        type: real
+      - decimal: 1
+        increment: 0.1
+        max: 80
+        min: -80
+        name: offset
+        title: setpoint offset
+        type: real
+        units: deg
+      descr: Setpoint
+      name: cmd
+    descr: Roll [deg] to Ailerons [%]
+    name: roll
+    title: Roll
+  - content:
+    - decimal: 1
+      default: 0.5
+      descr: 'Smaller values make it faster to respond, larger values make it slower
+        to respond.
+
+        The error is divided by this time constant to get the rate setpoint.
+
+        '
+      increment: 0.1
+      min: 0
+      name: tc
+      title: Time constant
+      type: real
+      units: s
+    - default: 6
+      increment: 0.1
+      min: 0
+      name: Kp
+      title: proportional gain
+      type: real
+    - default: 3.5
+      increment: 0.1
+      min: 0
+      name: Ki
+      title: integral gain
+      type: real
+    - increment: 0.1
+      min: 0
+      name: Kd
+      title: differential gain
+      type: real
+    - increment: 0.1
+      min: 0
+      name: Kff
+      title: feed forward gain
+      type: real
+    - default: 40
+      increment: 1
+      min: 0
+      name: Lp
+      title: rate limit
+      type: real
+      units: deg/s
+    - default: 25
+      max: 100
+      name: Li
+      title: integral limit
+      type: byte
+      units: '%'
+    - default: 100
+      max: 100
+      name: Lo
+      title: output limit
+      type: byte
+      units: '%'
+    - increment: 0.1
+      max: 1
+      min: -1
+      name: rdiff
+      title: rate limit diff
+      type: real
+    - increment: 10
+      name: ifactor
+      title: integral large error factor
+      type: word
+      units: deg/s
+    - content:
+      - increment: 1
+        max: 100
+        min: -100
+        name: low
+        title: low speed trim
+        type: real
+        units: '%'
+      - increment: 1
+        max: 100
+        min: -100
+        name: high
+        title: high speed trim
+        type: real
+        units: '%'
+      - increment: 1
+        max: 100
+        min: -100
+        name: flaps
+        title: flaps trim
+        type: real
+        units: '%'
+      - descr: 'The estimated stability value will be multiplied by this factor
+
+          and subtracted from elevator control [%]. This will make elevator down
+
+          when in stall condition.
+
+          '
+        increment: 1
+        name: stab
+        title: Stall condition trim
+        type: byte
+        units: '%'
+      descr: 'Regulator output trimming factors.
+
+        '
+      name: trim
+    - content:
+      - increment: 0.1
+        min: 0
+        name: low
+        title: low speed gain
+        type: real
+      - increment: 0.1
+        max: 1
+        min: 0
+        name: high
+        title: high speed gain
+        type: real
+      - increment: 0.1
+        min: 0
+        name: flaps
+        title: flaps gain
+        type: real
+      descr: 'Regulator output gains.
+
+        '
+      name: gain
+    - content:
+      - decimal: 0
+        default: 20
+        increment: 5
+        max: 80
+        min: 0
+        name: max
+        title: setpoint limit
+        type: real
+        units: deg
+      - default: 10
+        increment: 10
+        max: 1000
+        name: slew
+        title: setpoint slew rate limit
+        type: word
+        units: deg/s
+      - decimal: 1
+        increment: 0.1
+        max: 1
+        min: -1
+        name: diff
+        title: setpoint limit diff
+        type: real
+      - decimal: 1
+        increment: 0.1
+        max: 80
+        min: -80
+        name: offset
+        title: setpoint offset
+        type: real
+        units: deg
+      descr: Setpoint
+      name: cmd
+    descr: Pitch [deg] to Elevator [%]
+    name: pitch
+    title: Pitch
+  - content:
+    - decimal: 1
+      default: 2.5
+      descr: 'Smaller values make it faster to respond, larger values make it slower
+        to respond.
+
+        The error is divided by this time constant to get the rate setpoint.
+
+        '
+      increment: 0.1
+      min: 0
+      name: tc
+      title: Time constant
+      type: real
+      units: s
+    - default: 6
+      increment: 0.1
+      min: 0
+      name: Kp
+      title: proportional gain
+      type: real
+    - default: 1.1
+      increment: 0.1
+      min: 0
+      name: Ki
+      title: integral gain
+      type: real
+    - increment: 0.1
+      min: 0
+      name: Kd
+      title: differential gain
+      type: real
+    - increment: 0.1
+      min: 0
+      name: Kff
+      title: feed forward gain
+      type: real
+    - default: 40
+      increment: 1
+      min: 0
+      name: Lp
+      title: rate limit
+      type: real
+      units: deg/s
+    - default: 5
+      max: 100
+      name: Li
+      title: integral limit
+      type: byte
+      units: '%'
+    - default: 100
+      max: 100
+      name: Lo
+      title: output limit
+      type: byte
+      units: '%'
+    - increment: 0.1
+      max: 1
+      min: -1
+      name: rdiff
+      title: rate limit diff
+      type: real
+    - increment: 10
+      name: ifactor
+      title: integral large error factor
+      type: word
+      units: deg/s
+    - content:
+      - increment: 1
+        max: 100
+        min: -100
+        name: low
+        title: low speed trim
+        type: real
+        units: '%'
+      - increment: 1
+        max: 100
+        min: -100
+        name: high
+        title: high speed trim
+        type: real
+        units: '%'
+      - increment: 1
+        max: 100
+        min: -100
+        name: flaps
+        title: flaps trim
+        type: real
+        units: '%'
+      descr: 'Regulator output trimming factors.
+
+        '
+      name: trim
+    - content:
+      - increment: 0.1
+        min: 0
+        name: low
+        title: low speed gain
+        type: real
+      - increment: 0.1
+        max: 1
+        min: 0
+        name: high
+        title: high speed gain
+        type: real
+      - increment: 0.1
+        min: 0
+        name: flaps
+        title: flaps gain
+        type: real
+      descr: 'Regulator output gains.
+
+        '
+      name: gain
+    - increment: 10
+      max: 1000
+      name: slew
+      title: Yaw setpoint slew rate limit
+      type: word
+      units: deg/s
+    - decimal: 1
+      default: 2
+      increment: 0.1
+      min: 0
+      name: slip
+      title: Slip error to Yaw rate proportional gain
+      type: real
+    descr: Yaw [deg] to Rudder [%]
+    name: yaw
+    title: Yaw
+  - content:
+    - decimal: 1
+      default: 25
+      increment: 1
+      max: 1000
+      min: 0
+      name: dist
+      title: L1 period
+      type: real
+      units: m
+    - decimal: 1
+      default: 0.9
+      increment: 0.1
+      min: 0
+      name: damp
+      title: damping factor
+      type: real
+    - default: 50
+      descr: The waypoint is passed when the distance is lower than this value.
+      increment: 10
+      max: 1000
+      min: 0
+      name: radius
+      title: Waypoint switch radius
+      type: word
+      units: m
+    - default: 10
+      descr: 'Another way to detect waypoint passed condition, i.e. when the rate
+        of heading to the waypoint is higher than this value - the waypoint is considered
+        as passed.
+
+        '
+      increment: 1
+      max: 1000
+      min: 0
+      name: trig
+      title: Waypoint heading rate switch trigger
+      type: word
+      units: deg/s
+    - descr: 'Enabling this option will optimize turn directions to avoid large bank
+        angle changes. I.e. for U-turns this makes aircraft to continue existing turn
+        maneuver when applicable.
+
+        '
+      name: topt
+      title: Turn direction optimization
+      type: option
+      units:
+      - optimized
+      - shortest
+    descr: Waypoint to Roll [deg]. L1 controller for trajectory navigation.
+    name: bearing
+    title: Bearing
+  - content:
+    - decimal: 1
+      default: 6
+      descr: 'Smaller values make it faster to respond, larger values make it slower
+        to respond.
+
+        The error is divided by this time constant to get the rate setpoint.
+
+        '
+      increment: 0.1
+      min: 0
+      name: tc
+      title: Time constant
+      type: real
+      units: s
+    - decimal: 2
+      default: 0.5
+      descr: The energy rate error is multiplied by this factor to provide pitch angle.
+      increment: 0.1
+      min: 0
+      name: Kp
+      title: Energy rate error gain
+      type: real
+    - decimal: 2
+      default: 1.1
+      descr: Trimming for the pitch angle to maintain commanded rate of energy.
+      increment: 0.1
+      min: 0
+      name: Ki
+      title: Integrator gain
+      type: real
+    - max: 45
+      name: Li
+      title: integral limit
+      type: byte
+      units: deg
+    - decimal: 1
+      default: 1
+      descr: This parameter adjusts the amount of weighting that the pitch control
+        applies to speed vs height errors. Setting it to 0 will cause the pitch control
+        to control height and ignore speed errors. This will normally improve height
+        accuracy but give larger airspeed errors. Setting it to 1 will cause the pitch
+        control loop to control speed and ignore height errors. This will normally
+        reduce airspeed errors, but give larger height errors. The value of 0.5 allows
+        the pitch control to simultaneously control height and speed.
+      increment: 0.1
+      max: 1
+      min: 0
+      name: weight
+      title: Speed vs Altitude TECS weighting factor
+      type: real
+    - decimal: 1
+      default: 1
+      descr: Commanded airspeed rate of change limit.
+      increment: 0.1
+      min: 0
+      name: slew
+      title: Speed setpoint slew rate
+      type: real
+      units: m/s^2
+    descr: 'Kinetic Energy to Pitch (TECS).
+
+      This controller regulates rate of energy by changing the commanded pitch angle.
+
+      '
+    name: spd
+    title: Airspeed
+  - content:
+    - decimal: 1
+      default: 10
+      descr: 'Smaller values make it faster to respond, larger values make it slower
+        to respond.
+
+        The error is divided by this time constant to get the rate setpoint.
+
+        '
+      increment: 0.1
+      min: 0
+      name: tc
+      title: Time constant
+      type: real
+      units: s
+    - decimal: 2
+      default: 0.3
+      descr: 'The energy rate error is multiplied by this factor to provide throttle.
+
+        '
+      increment: 0.1
+      min: 0
+      name: Kp
+      title: Energy rate error gain
+      type: real
+    - decimal: 1
+      default: 0.1
+      descr: 'Trimming gain for the throttle to maintain commanded rate of energy.
+
+        '
+      increment: 0.1
+      min: 0
+      name: Ki
+      title: Integrator gain
+      type: real
+    - decimal: 1
+      descr: 'Increasing this gain increases the amount of throttle that will
+
+        be used to compensate for the additional drag created by turning.
+
+        '
+      increment: 0.1
+      min: 0
+      name: roll
+      title: Roll to Energy rate feedforward
+      type: real
+    - decimal: 1
+      default: 1
+      descr: Commanded vertical speed rate of change limit.
+      increment: 1
+      min: 0
+      name: slew
+      title: Vertical speed setpoint slew rate
+      type: real
+      units: m/s^2
+    descr: 'Potential Energy to Throttle (TECS).
+
+      This controller regulates rate of energy by changing the engine throttle.
+
+      '
+    name: alt
+    title: Altitude
+  - content:
+    - default: 2.5
+      increment: 0.1
+      min: 0
+      name: Kp
+      title: proportional gain
+      type: real
+    - default: 3.1
+      increment: 0.1
+      min: 0
+      name: Kd
+      title: differential gain
+      type: real
+    - increment: 0.1
+      min: 0
+      name: Ki
+      title: integral gain
+      type: real
+    - default: 0.5
+      increment: 0.1
+      min: 0
+      name: Kff
+      title: feed forward gain
+      type: real
+    - content:
+      - content:
+        - default: 100
+          increment: 10
+          name: err
+          title: RPM measurement error
+          type: word
+          units: rpm
+        - decimal: 1
+          default: 0.2
+          increment: 0.1
+          max: 1
+          min: 0
+          name: proc
+          title: Process noise
+          type: real
+        - decimal: 1
+          default: 0.1
+          increment: 0.1
+          max: 1
+          min: 0
+          name: rate
+          title: RPM rate LP filter
+          type: real
+        descr: Kalman filter
+        name: filter
+      - descr: This is the RPM setting for cruise speed.
+        increment: 10
+        min: 0
+        name: cruise
+        title: Cruise RPM
+        type: dword
+        units: rpm
+      - descr: This is the engine maximum allowed RPM.
+        increment: 100
+        min: 0
+        name: max
+        title: Maximum RPM
+        type: dword
+        units: rpm
+      - descr: This is the engine idle RPM.
+        increment: 100
+        min: 0
+        name: min
+        title: Minimum RPM
+        type: dword
+        units: rpm
+      - default: 500
+        descr: Maximum slew rate for the commanded RPM
+        increment: 100
+        name: slew
+        title: RPM setpoint max slew rate
+        type: word
+        units: rpm/s
+      - descr: Maximum slew rate for the commanded RPM on startup procedure
+        increment: 10
+        name: start
+        title: Startup RPM slew rate
+        type: word
+        units: rpm/s
+      descr: Engine RPM
+      name: rpm
+    - content:
+      - default: 100
+        descr: This is the maximum throttle that can be used by the regulator. For
+          overpowered aircraft, this should be reduced to a value that provides sufficient
+          thrust to climb at the maximum pitch angle.
+        increment: 1
+        max: 100
+        name: max
+        title: Max throttle
+        type: byte
+        units: '%'
+      - descr: This is the minimum throttle that can be used by the regulator. For
+          electric aircraft this will normally be set to zero, but can be set to a
+          small non-zero value if a folding prop is fitted to prevent the prop from
+          folding and unfolding repeatedly in-flight or to provide some aerodynamic
+          drag from a turning prop to improve the descent rate. For aircraft with
+          internal combustion engine this parameter should be set for desired idle
+          rpm.
+        increment: 1
+        max: 100
+        name: min
+        title: Min throttle
+        type: byte
+        units: '%'
+      - descr: Maximum slew rate for the commanded throttle
+        increment: 10
+        name: slew
+        title: Throttle max slew rate
+        type: byte
+        units: '%/s'
+      - default: 10
+        descr: Maximum slew rate for the commanded throttle on startup procedure
+        increment: 1
+        name: start
+        title: Startup throttle slew rate
+        type: byte
+        units: '%/s'
+      descr: Throttle setpoint
+      name: thr
+    - content:
+      - default: 100
+        descr: This is the maximum prop pitch that can be used by the regulator.
+        increment: 1
+        max: 100
+        min: 0
+        name: max
+        title: Max prop pitch
+        type: real
+        units: '%'
+      - descr: This is the minimum prop pitch that can be used by the regulator.
+        increment: 1
+        max: 0
+        min: -100
+        name: min
+        title: Min prop pitch
+        type: real
+        units: '%'
+      - descr: Maximum slew rate for the commanded prop
+        increment: 10
+        name: slew
+        title: Prop max slew rate
+        type: byte
+        units: '%/s'
+      - increment: 10
+        max: 100
+        min: -100
+        name: start
+        title: Prop setting on startup
+        type: real
+        units: '%'
+      - decimals: 1
+        default: 0.1
+        increment: 0.1
+        max: 1
+        min: 0
+        name: gain
+        title: Prop multiplier on low RPM
+        type: real
+      descr: Prop pitch
+      name: prop
+    - content:
+      - increment: 0.1
+        min: 0
+        name: Kp
+        title: proportional gain
+        type: real
+      - increment: 0.1
+        min: 0
+        name: Kd
+        title: differential gain
+        type: real
+      - increment: 0.1
+        min: 0
+        name: Ki
+        title: integral gain
+        type: real
+      descr: Engine Governor RPM to Prop pitch [%]
+      name: glider
+    descr: RPM to Throttle governor
+    name: eng
+    title: Engine
+  - content:
+    - content:
+      - decimal: 1
+        default: 2.5
+        descr: 'Smaller values make it faster to respond, larger values make it slower
+          to respond.
+
+          The error is divided by this time constant to get the rate setpoint.
+
+          '
+        increment: 0.1
+        min: 0
+        name: tc
+        title: Time constant
+        type: real
+        units: s
+      - default: 5
+        increment: 0.1
+        min: 0
+        name: Kp
+        title: proportional gain
+        type: real
+      - default: 0.1
+        increment: 0.1
+        min: 0
+        name: Ki
+        title: integral gain
+        type: real
+      - default: 0
+        increment: 0.1
+        min: 0
+        name: Kff
+        title: feed forward gain
+        type: real
+      - default: 1000
+        increment: 1
+        min: 0
+        name: Lp
+        title: rate limit
+        type: real
+        units: deg/s
+      - default: 5
+        max: 100
+        name: Li
+        title: integral limit
+        type: byte
+        units: '%'
+      - decimal: 1
+        default: 0.1
+        increment: 0.1
+        max: 1
+        min: 0
+        name: gain
+        title: Steering high speed gain
+        type: real
+      descr: Yaw [deg] to Steering [%]
+      name: str
+      title: Steering
+    - content:
+      - decimal: 1
+        default: 6
+        increment: 1
+        max: 100
+        min: 0
+        name: dist
+        title: L1 period
+        type: real
+        units: m
+      - decimal: 1
+        default: 1.7
+        increment: 0.05
+        max: 10
+        min: 0
+        name: damp
+        title: damping factor
+        type: real
+      - default: 15
+        increment: 1
+        max: 100
+        name: trig
+        title: Taxiway switch radius
+        type: word
+        units: m
+      descr: Crosstrack [m] to Yaw [deg]
+      name: track
+      title: Track
+    - content:
+      - default: 10
+        increment: 0.1
+        min: 0
+        name: Kp
+        title: proportional gain
+        type: real
+      - increment: 0.1
+        min: 0
+        name: Kd
+        title: differential gain
+        type: real
+      descr: Speed to Brakes [%]
+      name: brakes
+      title: Brakes
+    descr: Taxiways navigation
+    name: taxi
+    title: Taxi
+  - content:
+    - increment: 10
+      max: 100
+      name: max
+      title: VSO flaps
+      type: byte
+      units: '%'
+    - increment: 10
+      max: 100
+      name: min
+      title: VSI flaps
+      type: byte
+      units: '%'
+    - increment: 5
+      max: 100
+      name: step
+      title: Step in automatic mode
+      type: byte
+      units: '%'
+    - increment: 10
+      max: 100
+      name: takeoff
+      title: Takeoff flaps
+      type: byte
+      units: '%'
+    - increment: 10
+      max: 100
+      name: approach
+      title: Approach flaps
+      type: byte
+      units: '%'
+    - increment: 10
+      max: 100
+      name: final
+      title: Final approach flaps
+      type: byte
+      units: '%'
+    - decimal: 1
+      descr: 'Flaps level will affect proportionally the LD ratio when this parameter
+        is set. The corrected LD ratio is used by landing procedure only to estimate
+        landing patterns. F.ex. when set to `0.6` - full flaps will make LD ratio
+        (used by landing procedure) to be 0.6 of estimated LD, but 50% flaps will
+        make LD to be 0.8 of estimated value.
+
+        '
+      increment: 0.1
+      max: 1
+      min: 0
+      name: ld
+      title: Flaps LD gain
+      type: real
+    descr: Auto flaps control
+    name: flaps
+    title: Flaps
+  - content:
+    - decimal: 1
+      default: 4
+      descr: 'Smaller values make it faster to respond, larger values make it slower
+        to respond.
+
+        The error is divided by this time constant to get the rate setpoint.
+
+        '
+      increment: 0.1
+      min: 0
+      name: tc
+      title: Time constant
+      type: real
+      units: s
+    - content:
+      - default: 3
+        increment: 0.1
+        min: 0
+        name: Kp
+        title: proportional gain
+        type: real
+      - default: 0.1
+        increment: 0.1
+        min: 0
+        name: Ki
+        title: integral gain
+        type: real
+      - increment: 0.1
+        min: 0
+        name: Kd
+        title: differential gain
+        type: real
+      - increment: 0.1
+        min: 0
+        name: Kff
+        title: feed forward gain
+        type: real
+      - default: 8
+        max: 80
+        name: Li
+        title: integral limit
+        type: byte
+        units: deg
+      - increment: 0.1
+        min: 0
+        name: vel
+        title: speed limit
+        type: real
+        units: m/s
+      descr: Velocity X [m/s] to Pitch [deg]
+      name: pitch
+    - content:
+      - default: 3
+        increment: 0.1
+        min: 0
+        name: Kp
+        title: proportional gain
+        type: real
+      - default: 0.1
+        increment: 0.1
+        min: 0
+        name: Ki
+        title: integral gain
+        type: real
+      - increment: 0.1
+        min: 0
+        name: Kd
+        title: differential gain
+        type: real
+      - increment: 0.1
+        min: 0
+        name: Kff
+        title: feed forward gain
+        type: real
+      - default: 5
+        max: 80
+        name: Li
+        title: integral limit
+        type: byte
+        units: deg
+      - increment: 0.1
+        min: 0
+        name: vel
+        title: speed limit
+        type: real
+        units: m/s
+      descr: Velocity Y [m/s] to Roll [deg]
+      name: roll
+    descr: Hovering regulators
+    name: hover
+    title: Hover
+  - content:
+    - name: mode
+      title: Takeoff mode
+      type: option
+      units:
+      - runway
+      - launcher
+      - helipad
+    - content:
+      - descr: 'Will cancel takeoff if power is not valid
+
+          '
+        name: pwr
+        title: Power state
+        type: option
+      - descr: 'Will cancel takeoff if heading error is more than this value
+
+          '
+        increment: 10
+        max: 60
+        name: hdg
+        title: Heading error
+        type: byte
+        units: deg
+      - descr: 'Will cancel takeoff if crosstrack error is more than this value
+
+          '
+        increment: 1
+        max: 20
+        name: xtrack
+        title: Crosstrack error
+        type: byte
+        units: m
+      descr: Checks to perform before takeoff
+      name: check
+    - content:
+      - increment: 1
+        max: 100
+        name: speed
+        title: Max speed
+        type: byte
+        units: m/s
+      - increment: 1
+        max: 90
+        name: pitch
+        title: Run phase pitch angle
+        type: byte
+        units: deg
+      descr: Takeoff Run phase parameters
+      name: run
+    - content:
+      - increment: 1
+        max: 90
+        name: pitch
+        title: Liftoff phase pitch angle
+        type: byte
+        units: deg
+      - increment: 1
+        max: 100
+        name: altitude
+        title: Liftoff phase altitude
+        type: byte
+        units: m
+      - increment: 10
+        max: 100
+        name: thr
+        title: Climbing throttle
+        type: byte
+        units: '%'
+      descr: Takeoff Climbing phase parameters
+      name: climb
+    - content:
+      - increment: 1
+        name: acc
+        title: Launcher trigger acceleration
+        type: byte
+        units: m/s^2
+      - decimal: 1
+        increment: 0.1
+        max: 10
+        min: 0
+        name: tdelay
+        title: Launcher throttle delay
+        type: real
+        units: s
+      - decimal: 1
+        increment: 0.1
+        max: 10
+        min: 0
+        name: cdelay
+        title: Launcher controls delay
+        type: real
+        units: s
+      descr: Launcher parameters
+      name: launcher
+    descr: Takeoff procedure
+    name: takeoff
+    title: Takeoff
+  - content:
+    - name: mode
+      title: Landing mode
+      type: option
+      units:
+      - runway
+      - parachute
+      - helipad
+    - increment: 1
+      max: 1000
+      name: agl
+      title: AGL correction altitude
+      type: word
+      units: m
+    - content:
+      - decimal: 3
+        default: 0.1
+        increment: 0.01
+        min: 0
+        name: Kp
+        title: Delta [m] to speed [m/s] gain
+        type: real
+      - default: 5
+        increment: 10
+        max: 100
+        name: thr
+        title: Approach throttle
+        type: byte
+        units: '%'
+      - decimal: 2
+        increment: 0.1
+        max: 4
+        min: 0
+        name: cap
+        title: Energy capacity factor
+        type: real
+      - content:
+        - increment: 0.1
+          min: 0
+          name: Kp
+          title: proportional gain
+          type: real
+        - increment: 0.1
+          min: 0
+          name: Ki
+          title: integral gain
+          type: real
+        - min: 0
+          name: Lp
+          title: proportional limit
+          type: byte
+          units: '%'
+        - max: 100
+          name: Li
+          title: integral limit
+          type: byte
+          units: '%'
+        - max: 100
+          name: Lo
+          title: output limit
+          type: byte
+          units: '%'
+        - max: 100
+          name: bias
+          title: bias
+          type: byte
+          units: '%'
+        descr: Distance error[m] to airbrake[%]
+        name: airbrk
+        title: airbrk
+      descr: Approach phase parameters
+      name: app
+    - content:
+      - default: 20
+        increment: 1
+        name: alt
+        title: Flare phase altitude
+        type: byte
+        units: m
+      - increment: 1
+        max: 90
+        name: pitch
+        title: Flare max pitch angle limit
+        type: real
+        units: deg
+      - decimal: 1
+        default: 0.5
+        increment: 0.1
+        max: 5
+        min: 0
+        name: sink
+        title: Flare sink rate
+        type: real
+        units: m/s
+      - content:
+        - increment: 0.1
+          min: 0
+          name: Kp
+          title: proportional gain
+          type: real
+        - max: 100
+          name: Lo
+          title: output limit
+          type: byte
+          units: '%'
+        descr: Vertical speed error[m/s] to airbrake[%]
+        name: airbrk
+        title: airbrk
+      descr: Flare phase parameters
+      name: flare
+    - content:
+      - default: 3
+        increment: 1
+        max: 50
+        name: alt
+        title: Touchdown phase altitude
+        type: byte
+        units: m
+      - default: 6
+        increment: 1
+        max: 90
+        name: pitch
+        title: Touchdown max pitch angle limit
+        type: byte
+        units: deg
+      - decimal: 1
+        default: 0
+        descr: 'This speed is defined as the one-G stall speed at which  the airplane
+          can develop a lift force (normal to the flight path)  equal to its weight.
+
+          '
+        increment: 1
+        max: 1000
+        min: 0
+        name: VS1G
+        title: Stall speed at 1g load factor
+        type: real
+        units: m/s
+      descr: Touchdown phase parameters
+      name: touch
+    - content:
+      - increment: 1
+        name: speed
+        title: Speed to trigger Run phase
+        type: byte
+        units: m/s
+      - increment: 1
+        name: acc
+        title: Acceleration to trigger Run phase
+        type: byte
+        units: m/s^2
+      - name: alt
+        title: Altitude check to trigger Run phase
+        type: option
+      - increment: 10
+        name: brakes
+        title: Brakes slew rate limit
+        type: byte
+        units: '%/s'
+      - name: thr
+        title: Throttle blocking
+        type: option
+        units:
+        - cut
+        - override
+        - shutdown
+        - ignore
+      descr: Run phase parameters
+      name: run
+    descr: Landing procedure
+    name: landing
+    title: Landing
+  descr: Control parameters
+  name: shiva
+  title: Autopilot
+title: Autopilot algorithms

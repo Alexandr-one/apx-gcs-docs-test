@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import { unified } from '@astrojs/markdown-remark';
 import { remarkDocs } from './src/lib/remark-docs.mjs';
+import { sectionAssets } from './src/lib/section-assets.mjs';
 import { apxRoot } from './src/lib/sources.mjs';
 
 // GitHub Pages serves a project site from /<repository>/.
@@ -16,10 +17,12 @@ export default defineConfig({
   base,
   trailingSlash: 'always',
   // MDX takes the plugins of the Markdown processor below
-  integrations: [mdx()],
+  integrations: [mdx(), sectionAssets()],
   markdown: {
     processor: unified({ remarkPlugins }),
     shikiConfig: { theme: 'github-light' },
+    // ```mermaid blocks are drawn as diagrams in the browser
+    syntaxHighlight: { type: 'shiki', excludeLangs: ['mermaid'] },
   },
   vite: {
     // the Markdown sources and their images are outside of this project

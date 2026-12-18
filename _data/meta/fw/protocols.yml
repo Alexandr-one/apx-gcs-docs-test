@@ -1,0 +1,21 @@
+conf:
+- Protocols
+label: protocols
+module: protocols
+name: protocols
+nodes:
+- ghanta
+- nav
+- sim
+- com
+- ifc
+params:
+- content:
+  - descr: Enable protocols
+    name: mode
+    title: Enable
+    type: option
+  descr: VCP protocols
+  name: protocols
+  title: Protocols
+title: Protocols

@@ -1,52 +1,73 @@
 ---
-// Left column of a documentation page: every section and its pages.
-// The section of the current page is open, the others are folded.
+// Left column of a documentation page: the pages of the current section, as
+// the sidebar of apx-docs. The section home comes first; a section with
+// groups folds them, the group of the current page is open.
 import Icon from './Icon.astro';
-import { getNav, PLUGIN_INDEX } from '../lib/nav';
+import { groupOf, PLUGIN_INDEX, type NavSection } from '../lib/nav';
 
-const { current } = Astro.props;
-const nav = getNav();
-const has = (s) =>
-  (current === PLUGIN_INDEX && s.groups.length > 0) ||
-  s.items.some((i) => i.id === current) ||
-  s.groups.some((g) => g.items.some((i) => i.id === current));
+interface Props {
+  section: NavSection;
+  current: string;
+}
+const { section, current } = Astro.props;
+const open = groupOf(section, current);
+const cur = (id: string) => (id === current ? 'page' : undefined);
 ---
 
-<nav class="side" aria-label="Documentation">
+<nav class="side" aria-label={section.title}>
   {
-    nav.map((s) => (
-      <details open={has(s) || undefined}>
+    section.home && (
+      <a class="home" href={section.home.href} aria-current={cur(section.home.id)}>
+        {section.home.title}
+      </a>
+    )
+  }
+
+  {
+    section.items.length > 0 && (
+      <ul role="list">
+        {section.items.map((i) => (
+          <li>
+            <a href={i.href} aria-current={cur(i.id)}>
+              {i.title}
+              {i.badge && <span class="badge">{i.badge}</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  {
+    section.groups.map((g) => (
+      <details open={g === open || undefined}>
         <summary>
-          {s.title}
+          {g.title}
           <Icon name="chevron-right" size={14} />
         </summary>
-        {s.items.length > 0 && (
-          <ul role="list">
-            {s.items.map((i) => (
-              <li>
-                <a href={i.href} aria-current={i.id === current ? 'page' : undefined}>
-                  {i.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
-        {s.groups.length > 0 && (
-          <ul role="list">
+        <ul role="list">
+          {g.href && (
             <li>
-              <a href={s.href} aria-current={current === PLUGIN_INDEX ? 'page' : undefined}>
-                All plugins
+              <a href={g.href} aria-current={current === PLUGIN_INDEX ? 'page' : undefined}>
+                All {g.title.toLowerCase()}
               </a>
             </li>
-          </ul>
-        )}
-        {s.groups.map((g) => (
+          )}
+          {g.items.map((i) => (
+            <li>
+              <a href={i.href} aria-current={cur(i.id)}>
+                {i.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+        {g.subgroups.map((sg) => (
           <>
-            <span class="group">{g.title}</span>
+            <span class="group">{sg.title}</span>
             <ul role="list">
-              {g.items.map((i) => (
+              {sg.items.map((i) => (
                 <li>
-                  <a href={i.href} aria-current={i.id === current ? 'page' : undefined}>
+                  <a href={i.href} aria-current={cur(i.id)}>
                     {i.title}
                   </a>
                 </li>
@@ -75,12 +96,8 @@ const has = (s) =>
   }
 
   details {
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 0.6rem;
-  }
-
-  details:last-child {
-    border-bottom: 0;
+    border-top: 1px solid var(--line);
+    padding-bottom: 0.3rem;
   }
 
   summary {
@@ -91,7 +108,7 @@ const has = (s) =>
     cursor: pointer;
     justify-content: space-between;
     align-items: center;
-    padding: 0.75rem 0.65rem 0.55rem;
+    padding: 0.8rem 0.65rem 0.55rem;
     font-weight: 650;
     font-stretch: 125%;
     list-style: none;
@@ -127,11 +144,14 @@ const has = (s) =>
     transition:
       color 0.2s var(--ease),
       background-color 0.2s var(--ease);
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.6rem;
     padding: 0.38rem 0.65rem;
     font-weight: 500;
     line-height: 1.35;
     text-decoration: none;
-    display: block;
+    display: flex;
   }
 
   a:hover {
@@ -143,6 +163,27 @@ const has = (s) =>
     color: var(--blue);
     background: var(--tint);
     font-weight: 650;
+  }
+
+  /* the section home, as the bold first row of the old sidebar */
+  .home {
+    color: var(--ink);
+    font-size: var(--step-0);
+    margin-bottom: 0.25rem;
+    padding-block: 0.5rem;
+    font-weight: 700;
+  }
+
+  .badge {
+    font-family: var(--font-mono);
+    font-size: 0.78em;
+    color: var(--ink-3);
+    white-space: nowrap;
+    font-weight: 400;
+  }
+
+  a[aria-current] .badge {
+    color: var(--blue-2);
   }
 
   .group {

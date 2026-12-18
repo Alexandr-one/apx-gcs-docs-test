@@ -1,99 +1,295 @@
 ---
-// One documentation page for every Markdown source.
+// One documentation page for every Markdown source, laid out as the `docs`
+// layout of apx-docs: section sidebar, title with the badges of the page,
+// the text, then what the front matter and _data/meta add (capabilities of a
+// node, configuration parameters of a module, documents).
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import Mermaid from '../components/Mermaid.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Sidebar from '../components/Sidebar.astro';
 import Toc from '../components/Toc.astro';
-import { getOrder } from '../lib/nav';
-import { byId } from '../lib/sources.mjs';
+import { fileHref, flat, getNav, groupOf, href, sectionOf } from '../lib/nav';
+import { rewriteLink } from '../lib/remark-docs.mjs';
+import { byId, getMeta } from '../lib/sources.mjs';
+import { treeHtml } from '../lib/tree.mjs';
 
 export async function getStaticPaths() {
-  const entries = [...(await getCollection('gcs')), ...(await getCollection('local'))];
+  const entries = [...(await getCollection('gcs')), ...(await getCollection('docs'))];
   return entries
-    .filter((e) => !e.id.startsWith('_skip/'))
+    .filter((e) => !e.id.startsWith('_'))
     .map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 
 const { entry } = Astro.props;
-const meta = byId(entry.id);
+const src = byId(entry.id);
 const { Content, headings } = await render(entry);
 
-const order = getOrder();
+const nav = getNav();
+const section = sectionOf(entry.id, nav);
+const sidebar = section && !section.single ? section : null;
+const group = groupOf(section, entry.id);
+const order = sidebar ? flat(sidebar) : [];
 const at = order.findIndex((p) => p.id === entry.id);
-const here = order[at];
 const prev = at > 0 ? order[at - 1] : null;
 const next = at >= 0 && at < order.length - 1 ? order[at + 1] : null;
 
-const title = entry.data.title ?? meta?.title ?? entry.id;
-const description = entry.data.description ?? meta?.description ?? undefined;
-const section = here?.section;
+const title = entry.data.title ?? src?.title ?? entry.id;
+const description = entry.data.description ?? src?.description ?? undefined;
+const isHome = section?.home?.id === entry.id;
+const crumbs: [string, string][] =
+  section && !section.single && !isHome ? [[section.title, section.href]] : [];
+
+// what _data/meta knows about the page (a firmware module)
+const meta = src?.section ? getMeta(src.section, src.label) : null;
+const nodes: string[] = meta?.nodes ?? [];
+const conf: string[] = meta?.conf ?? [];
+const params = treeHtml(meta?.params, (url: string) =>
+  rewriteLink(url, src?.file, import.meta.env.BASE_URL.replace(/\/?$/, '/')),
+);
+// modules of a node: links to their pages in the Integration section
+const modules = (entry.data.modules ?? [])
+  .map((name) => getMeta('fw', name))
+  .filter((m) => m?.label && byId(`fw/${m.label}`))
+  .map((m) => ({ title: m.title ?? m.name, href: href(`fw/${m.label}`) }));
+const documents = (entry.data.documents ?? []).map((d) => ({
+  name: d.split('/').pop(),
+  href: /^[a-z]+:/i.test(d) ? d : fileHref(`${src?.section ? src.section + '/' : ''}${d}`),
+}));
+const hasBadges = entry.data.node || nodes.length || meta?.module || conf.length;
+
+const toc = [...headings];
+if (modules.length) toc.push({ depth: 2, slug: 'capabilities', text: 'Capabilities' });
+if (params) toc.push({ depth: 2, slug: 'configuration-parameters', text: 'Configuration parameters' });
+if (documents.length) toc.push({ depth: 2, slug: 'documents', text: 'Documents' });
 ---
 
 <Base title={title} description={description} current={entry.id} searchable>
   <PageHeader
     title={title}
-    eyebrow={section?.title}
+    eyebrow={isHome ? 'Documentation' : (group?.title ?? section?.title)}
     lead={description}
-    crumbs={section ? [[section.title, section.href]] : []}
-  />
+    crumbs={crumbs}
+  >
+    {
+      hasBadges && (
+        <dl class="badges" data-pagefind-ignore>
+          {entry.data.node && (
+            <div>
+              <dt>Node</dt>
+              <dd>
+                <code class="chip">{entry.data.badge ?? entry.data.node}</code>
+              </dd>
+            </div>
+          )}
+          {nodes.length > 0 && (
+            <div>
+              <dt>Nodes</dt>
+              <dd>
+                {nodes.map((n) =>
+                  byId(`hw/${n}`) ? (
+                    <a class="chip" href={href(`hw/${n}`)}>
+                      <code>{n}</code>
+                    </a>
+                  ) : (
+                    <code class="chip">{n}</code>
+                  ),
+                )}
+              </dd>
+            </div>
+          )}
+          {meta?.module && (
+            <div>
+              <dt>Module</dt>
+              <dd>
+                <code class="chip">{meta.module}</code>
+              </dd>
+            </div>
+          )}
+          {conf.length > 0 && (
+            <div>
+              <dt>Parameters</dt>
+              <dd>
+                {conf.map((c) => (
+                  <code class="chip">{c}</code>
+                ))}
+              </dd>
+            </div>
+          )}
+        </dl>
+      )
+    }
+  </PageHeader>
 
-  <div class="container doc">
-    <aside class="doc__side" data-pagefind-ignore>
-      <Sidebar current={entry.id} />
-    </aside>
+  <div class:list={['container', 'doc', { 'doc--single': !sidebar }]}>
+    {
+      sidebar && (
+        <aside class="doc__side" data-pagefind-ignore>
+          <Sidebar section={sidebar} current={entry.id} />
+        </aside>
+      )
+    }
 
     <div class="doc__main">
       <article class="prose">
         <Content />
+
+        {
+          modules.length > 0 && (
+            <>
+              <h2 id="capabilities">Capabilities</h2>
+              <ul>
+                {modules.map((m) => (
+                  <li>
+                    <a href={m.href}>{m.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )
+        }
+
+        {
+          params && (
+            <>
+              <h2 id="configuration-parameters">Configuration parameters</h2>
+              <Fragment set:html={params} />
+            </>
+          )
+        }
+
+        {
+          documents.length > 0 && (
+            <>
+              <h2 id="documents">Documents</h2>
+              <ul class="files" role="list">
+                {documents.map((d) => (
+                  <li>
+                    <a href={d.href}>
+                      <Icon name="file" size={18} />
+                      {d.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )
+        }
       </article>
 
       <footer class="foot" data-pagefind-ignore>
         {
-          meta?.editUrl && (
-            <a class="edit" href={meta.editUrl} rel="noopener">
+          src?.editUrl && (
+            <a class="edit" href={src.editUrl} rel="noopener">
               <Icon name="pencil" size={15} />
               Edit this page on GitHub
             </a>
           )
         }
-        <nav class="pager" aria-label="Pages">
-          {
-            prev ? (
-              <a class="card prev" href={prev.href}>
-                <span class="meta">Previous</span>
-                <span class="name">
-                  <Icon name="arrow-left" size={18} />
-                  {prev.title}
-                </span>
-              </a>
-            ) : (
-              <span />
-            )
-          }
-          {
-            next && (
-              <a class="card next" href={next.href}>
-                <span class="meta">Next</span>
-                <span class="name">
-                  {next.title}
-                  <Icon name="arrow-right" size={18} />
-                </span>
-              </a>
-            )
-          }
-        </nav>
+        {
+          (prev || next) && (
+            <nav class="pager" aria-label="Pages">
+              {prev ? (
+                <a class="card prev" href={prev.href}>
+                  <span class="meta">Previous</span>
+                  <span class="name">
+                    <Icon name="arrow-left" size={18} />
+                    {prev.title}
+                  </span>
+                </a>
+              ) : (
+                <span />
+              )}
+              {next && (
+                <a class="card next" href={next.href}>
+                  <span class="meta">Next</span>
+                  <span class="name">
+                    {next.title}
+                    <Icon name="arrow-right" size={18} />
+                  </span>
+                </a>
+              )}
+            </nav>
+          )
+        }
       </footer>
     </div>
 
     <aside class="doc__toc">
-      <Toc headings={headings} />
+      <Toc headings={toc} />
     </aside>
   </div>
+  <Mermaid />
 </Base>
 
 <style>
+  .badges {
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 0.2rem 0 0;
+    display: flex;
+  }
+
+  .badges div {
+    align-items: center;
+    gap: 0.5rem;
+    display: flex;
+  }
+
+  .badges dt {
+    font-size: var(--step--2);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    font-weight: 600;
+    font-stretch: 112%;
+  }
+
+  .badges dd {
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    display: flex;
+  }
+
+  .badges .chip {
+    font-family: var(--font-mono);
+    background: var(--white);
+    border: 1px solid var(--line);
+    text-decoration: none;
+  }
+
+  .badges a.chip:hover {
+    border-color: var(--blue-soft);
+  }
+
+  .files {
+    padding-left: 0;
+    gap: 0.15rem;
+    display: grid;
+  }
+
+  .files a {
+    color: var(--ink);
+    border-radius: var(--radius);
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 0.6rem;
+    font-weight: 550;
+    text-decoration: none;
+    display: inline-flex;
+  }
+
+  .files a:hover {
+    color: var(--blue);
+    background: var(--mist);
+  }
+
+  .files :global(svg) {
+    color: var(--blue);
+    flex: none;
+  }
+
   .foot {
     max-width: 50rem;
     border-top: 1px solid var(--line);
@@ -101,6 +297,10 @@ const section = here?.section;
     margin-top: clamp(2.5rem, 5vw, 4rem);
     padding-top: 1.5rem;
     display: grid;
+  }
+
+  .foot:empty {
+    display: none;
   }
 
   .edit {

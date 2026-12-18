@@ -1,16 +1,18 @@
 ---
-// Index of the plugins: every README with `page: plugins` in apx-gcs,
-// grouped by its folder under src/Plugins.
-import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
-import PageHeader from '../components/PageHeader.astro';
-import Sidebar from '../components/Sidebar.astro';
-import { getNav, href, PLUGIN_INDEX } from '../lib/nav';
-import { byId } from '../lib/sources.mjs';
+// Index of the Ground Control plugins: every README with `page: plugins` in
+// apx-gcs, grouped by its folder under src/Plugins.
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import { getNav, groupOf, href, PLUGIN_INDEX, sectionOf } from '../../lib/nav';
+import { byId } from '../../lib/sources.mjs';
 
-const section = getNav().find((s) => s.groups.length > 0);
-const anchor = (title) => title.toLowerCase().replace(/\s+/g, '-');
-const total = section?.groups.reduce((n, g) => n + g.items.length, 0) ?? 0;
+const section = sectionOf(PLUGIN_INDEX, getNav());
+const groups = groupOf(section, PLUGIN_INDEX)?.subgroups ?? [];
+const anchor = (title: string) => title.toLowerCase().replace(/\s+/g, '-');
+const total = groups.reduce((n, g) => n + g.items.length, 0);
+const guide = byId('gcs/plugins');
 ---
 
 <Base title="Plugins" current={PLUGIN_INDEX} searchable>
@@ -18,24 +20,25 @@ const total = section?.groups.reduce((n, g) => n + g.items.length, 0) ?? 0;
     title="Plugins"
     eyebrow="Reference"
     lead={`The ${total} plugins that come with the application. Each of them can be switched off in the application settings.`}
+    crumbs={section ? [[section.title, section.href]] : []}
   />
 
   <div class="container doc">
     <aside class="doc__side" data-pagefind-ignore>
-      <Sidebar current={PLUGIN_INDEX} />
+      {section && <Sidebar section={section} current={PLUGIN_INDEX} />}
     </aside>
 
     <div class="doc__main">
       {
-        byId('plugins') && (
+        guide && (
           <p class="note">
             How plugins work and how to write one is described in{' '}
-            <a href={href('plugins')}>{byId('plugins').title}</a>.
+            <a href={href(guide.id)}>{guide.title}</a>.
           </p>
         )
       }
       {
-        section?.groups.map((g) => (
+        groups.map((g) => (
           <section class="group" aria-labelledby={anchor(g.title)}>
             <h2 id={anchor(g.title)}>{g.title}</h2>
             <div class="cards">
