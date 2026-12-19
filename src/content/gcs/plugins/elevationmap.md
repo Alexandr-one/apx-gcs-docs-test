@@ -19,10 +19,8 @@ Use it to:
 
 ![The main window with a mission on the map and the terrain chart](../assets/elevationmap/overview.webp)
 
-> [!IMPORTANT]
-> **The elevation map is always off when the application starts.** The switch is not saved:
-> turn **Use elevation map** on in every session. Until then the terrain is not shown and
-> the mission is not checked against it.
+**The elevation map is always off when the application starts.** Turn **Use elevation map** on
+in every session: until then the mission is not checked against the terrain.
 
 ## Elevation files
 
