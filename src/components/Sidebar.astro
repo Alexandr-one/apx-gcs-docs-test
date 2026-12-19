@@ -1,7 +1,7 @@
 ---
 // Left column of a documentation page: the pages of the current section, as
 // the sidebar of apx-docs. The section home comes first; a section with
-// groups folds them, the group of the current page is open.
+// groups folds them (and the groups inside them), those of the current page are open.
 import Icon from './Icon.astro';
 import { groupOf, PLUGIN_INDEX, type NavSection } from '../lib/nav';
 
@@ -62,8 +62,11 @@ const cur = (id: string) => (id === current ? 'page' : undefined);
           ))}
         </ul>
         {g.subgroups.map((sg) => (
-          <>
-            <span class="group">{sg.title}</span>
+          <details class="sub" open={sg.items.some((i) => i.id === current) || undefined}>
+            <summary>
+              {sg.title}
+              <Icon name="chevron-right" size={14} />
+            </summary>
             <ul role="list">
               {sg.items.map((i) => (
                 <li>
@@ -73,7 +76,7 @@ const cur = (id: string) => (id === current ? 'page' : undefined);
                 </li>
               ))}
             </ul>
-          </>
+          </details>
         ))}
       </details>
     ))
@@ -101,16 +104,13 @@ const cur = (id: string) => (id === current ? 'page' : undefined);
   }
 
   summary {
-    font-size: var(--step--2);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
     color: var(--ink);
     cursor: pointer;
     justify-content: space-between;
     align-items: center;
-    padding: 0.8rem 0.65rem 0.55rem;
-    font-weight: 650;
-    font-stretch: 125%;
+    padding: 0.6rem 0.65rem;
+    font-weight: 600;
+    line-height: 1.35;
     list-style: none;
     display: flex;
   }
@@ -129,7 +129,7 @@ const cur = (id: string) => (id === current ? 'page' : undefined);
     flex: none;
   }
 
-  details[open] > summary :global(svg) {
+  details[open] > summary > :global(svg) {
     transform: rotate(90deg);
   }
 
@@ -186,14 +186,21 @@ const cur = (id: string) => (id === current ? 'page' : undefined);
     color: var(--blue-2);
   }
 
-  .group {
-    font-size: var(--step--2);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-    padding: 0.8rem 0.65rem 0.3rem;
-    font-weight: 600;
-    font-stretch: 112%;
-    display: block;
+  /* groups of the plugins: folded lists inside a folded list */
+  .sub {
+    border-top: 0;
+    padding-bottom: 0;
+  }
+
+  .sub > summary {
+    color: var(--ink-2);
+    padding-block: 0.38rem;
+    font-weight: 500;
+  }
+
+  .sub > ul {
+    border-left: 1px solid var(--line);
+    margin: 0.15rem 0 0.4rem 0.65rem;
+    padding-left: 0.35rem;
   }
 </style>

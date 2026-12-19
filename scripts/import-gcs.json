@@ -1,5 +1,5 @@
 {
-  "source": "simple-gcs release-11.2.33-89-g66ffe2c0-dirty",
+  "source": "feature-map-tile-providers release-11.2.33-119-g76764de9-dirty",
   "files": [
     "src/content/gcs/altnav.md",
     "src/content/gcs/api.md",

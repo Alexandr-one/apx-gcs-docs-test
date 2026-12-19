@@ -207,7 +207,7 @@ The **Unit** button and the right click menu send commands for the point of the 
 ## Related plugins
 
 The map is extended by other plugins, each described on its own page: *Location* downloads
-and caches the map tiles, *Elevation* shows the terrain under the route, *KML overlay*
+and caches the map tiles, *Elevation Map* shows the terrain under the route, *KML overlay*
 draws the airspaces of KML files, *Sites* names the areas the missions belong to.
 
 ## For developers

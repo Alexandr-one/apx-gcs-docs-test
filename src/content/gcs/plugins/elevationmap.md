@@ -2,7 +2,7 @@
 group: MapView
 ---
 
-# Elevation
+# Elevation Map
 
 The terrain under the mission. The plugin reads elevation files, knows the height of the
 ground at any point of the map and checks the route against it: it shows the profile of
@@ -18,6 +18,11 @@ Use it to:
 - watch the height of the vehicle above the terrain in flight.
 
 ![The main window with a mission on the map and the terrain chart](../assets/elevationmap/overview.webp)
+
+> [!IMPORTANT]
+> **The elevation map is always off when the application starts.** The switch is not saved:
+> turn **Use elevation map** on in every session. Until then the terrain is not shown and
+> the mission is not checked against it.
 
 ## Elevation files
 
@@ -41,9 +46,9 @@ settings button of the chart.
 
 | Setting | Meaning |
 | --- | --- |
-| Use elevation map | Switches the plugin on. It is off when the application starts |
+| Use elevation map | Switches the plugin on. Always off after the start of the application |
 | Path | The folder with the elevation files |
-| Corridor | Half-width of the strip along the route the terrain is taken from, 100 m by default, up to 5000 m |
+| Corridor | Half-width of the strip along the route the terrain is taken from, 100 m by default, up to 5000 m. See [The corridor](#the-corridor) |
 | Unit AGL | Shows the height above the terrain next to the selected vehicle on the map |
 
 The plugin works when it is enabled in the application preferences, switched on and has
@@ -77,6 +82,11 @@ terrain, is highlighted in red, and such a leg is drawn in red.
 | The **AGL** field | The height of the waypoint above the ground. The altitude and the AGL are two views of one value: changing either updates the other. The field turns red below 100 m |
 | The value next to the name of the AGL field | The elevation of the terrain under the waypoint, in green; `NO` in red when the files do not cover the point |
 | The value next to the name of the altitude field | With a relative altitude: the elevation of the place the mission starts from |
+
+> [!IMPORTANT]
+> **We recommend using only the AMSL mode for the waypoints.** The altitude above the sea
+> level is compared with the terrain directly, it does not depend on the place of the
+> take-off.
 
 The AGL can be entered in AMSL mode only. A relative altitude is counted from the place of
 the take-off, which is not known in advance, so a height above the ground cannot be kept
@@ -114,7 +124,36 @@ The chart starts at the first waypoint, the take-off leg is not shown.
 | Move the cursor | Shows the terrain elevation and the distance at this point |
 | Drag a waypoint mark up or down | Changes the altitude of the waypoint |
 
-![The chart of a mission with collisions on the first and on the last leg](../assets/elevationmap/chart.webp)
+![The chart of a mission with a collision on the last leg](../assets/elevationmap/chart.webp)
+
+## The corridor
+
+A vehicle never flies exactly along the line drawn on the map: there are the wind, the
+navigation error and the turns. So the plugin looks not only at the terrain under the line
+but at a strip around it, the corridor.
+
+**Corridor** is the half of the width of this strip: 100 m means 100 m to the left and
+100 m to the right of the route, 200 m in total.
+
+- **Along a leg** the plugin moves from point to point and at every point looks at the
+  terrain across the route, from one edge of the corridor to the other. It keeps the
+  highest and the lowest elevation it has found.
+- **At a waypoint** the vehicle turns, so the terrain is taken in a circle around the
+  waypoint. The radius of the circle is twice the corridor: 200 m for a corridor of 100 m.
+- **The highest elevation** is the green line and the filled area of the chart. The route is
+  checked and corrected by it: a hill at the side of the route counts as if it were right
+  under the route.
+- **The lowest elevation** is the orange line. It is shown for information only. Where the
+  two lines are far from each other, the terrain across the corridor is steep.
+
+The height above the terrain next to the vehicle uses the corridor too: it is counted from
+the highest point in a circle of this radius around the vehicle. The AGL of a waypoint is
+counted from the ground exactly under the waypoint.
+
+A wider corridor is more cautious: it finds more hills and takes longer to calculate. Make
+it at least as wide as the vehicle can deviate from the route. With `0` only the terrain
+right under the line is checked. The profile is calculated again as soon as the value is
+changed, and the value is saved.
 
 ## How the route is checked
 
@@ -151,7 +190,8 @@ waypoints.
 
 ![The correction tool next to the chart of a mission that goes below the terrain](../assets/elevationmap/correction.webp)
 
-The same mission after the correction:
+The same mission after the correction: a waypoint is added over the hill and the last one is
+raised.
 
 ![The mission after the correction](../assets/elevationmap/corrected.webp)
 
