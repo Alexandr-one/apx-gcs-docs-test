@@ -1,6 +1,3 @@
----
----
-
 # Protocols abstraction
 
 The protocol, which is used to communicate to unit is defined by a plugin.

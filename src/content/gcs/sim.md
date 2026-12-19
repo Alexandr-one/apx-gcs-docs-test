@@ -1,6 +1,3 @@
----
----
-
 # Simulation
 
 To get started with **Software in the loop simulation** (no hardware) you can follow the following instructions:

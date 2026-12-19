@@ -1,6 +1,3 @@
----
----
-
 # HTTP Server
 
 The GCS app has built-in HTTP server (listening on port **9280**).
@@ -61,4 +58,4 @@ Add the following link to Google Earth:
 
 `http://127.0.0.1:9280/kml`
 
-![GoogleEarth Visualization](assets/googleearth.png)
+![GoogleEarth Visualization](assets/httpservice/googleearth.png)

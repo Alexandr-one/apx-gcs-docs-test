@@ -34,6 +34,9 @@ built from the Markdown kept in this repository. README.md says how it is run an
   admin lists it in `src/docs.config.mjs`.
 - A page that describes how the program works must say what the program really does: when
   unsure, say so to the person instead of guessing.
+- The pages of `src/content/gcs` (the product page `index.md` aside) are copies: they are
+  written in the `apx-gcs` repository and brought here by `npm run import`, which replaces
+  what was changed here. A lasting change to one of them is made in `apx-gcs`.
 
 ## Product pages
 

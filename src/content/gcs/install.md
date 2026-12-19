@@ -1,6 +1,3 @@
----
----
-
 # Installation
 
 The [Ground Control](index.md) (GCS) application binary packages are available for different platforms from the [apx-gcs](https://github.com/uavos/apx-gcs) github repository releases.

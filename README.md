@@ -15,6 +15,16 @@ All the content is in `src/content`, one folder per section of the site:
 The site replaces [apx-docs](https://github.com/uavos/apx-docs) (the Jekyll site behind
 docs.uavos.com) and keeps the addresses of its pages.
 
+## Where the Ground Control pages come from
+
+The pages of `src/content/gcs` are written in the `apx-gcs` repository, next to the code:
+`docs/pages/*.md` and the `README.md` of every plugin. `npm run import` brings them here from
+`../apx-gcs` as it is on the disk (`node scripts/import-gcs.mjs <directory>` for another place):
+it copies the pages and the pictures of their `assets` folders and rewrites the links. So a
+Ground Control page is edited in `apx-gcs`, not here; an import replaces what was changed here.
+The product page `src/content/gcs/index.md` belongs to the site and is never replaced.
+Look at `git diff` after an import, then commit it.
+
 ## Run it
 
 ```bash

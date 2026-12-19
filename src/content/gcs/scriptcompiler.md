@@ -1,6 +1,3 @@
----
----
-
 # Onboard scripting
 
 [WASM](https://webassembly.org) scripting Engine is supported by [onboard MCUs](../hw/index.md) of the APX Autopilot. The script, written in `C++` is pre-compiled by this plugin to be uploaded to a node.
