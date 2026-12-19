@@ -27,14 +27,18 @@ name, latitude and longitude. A selected label can also be dragged to another pl
 
 ## Finding a site
 
-**Nearest sites** in the menu of the plugin lists the sites around the visible part of the
+Open the application tools with the button of a dot grid in the tool bar at the top right of
+the map and choose *Sites*, then **Nearest sites**. It lists the sites around the visible part of the
 map, the closest first, with the distance to each of them. Click one to move the map to it.
 
-## The name of the mission place
+## The site of the mission
 
-The site also tells where a mission is. The plugin finds the site closest to the mission,
-and its name is shown in the info line of the map and is offered as a part of the file
-name when the mission is exported. A mission with no site in the area, about 150 km, has no such name.
+Look at the bottom left corner of the map. When the current vehicle has a mission, the name
+of the site closest to this mission is shown there. A globe icon in its place means that
+there is no mission or no site within about 150 km of it. A click on the name or on the globe
+switches to the coordinates of the cursor and back.
+
+The same name is offered at the beginning of the file name when the mission is exported.
 
 Sites are stored in the database of the application on this computer. They are only labels:
 they are not uploaded to the vehicle and do not affect the flight.
