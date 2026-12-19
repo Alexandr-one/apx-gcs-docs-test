@@ -14,7 +14,7 @@
   },
   "pages": [
     {
-      "match": "^src/content/about\\.md$",
+      "match": "^src/content/home\\.md$",
       "address": "/"
     },
     {
@@ -40,8 +40,8 @@
   ],
   "words": [
     {
-      "match": "^src/content/about\\.md$",
-      "say": "the text of the home page"
+      "match": "^src/content/home\\.md$",
+      "say": "the home page"
     },
     {
       "match": "^src/content/gcs/index\\.md$",

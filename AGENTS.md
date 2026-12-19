@@ -12,7 +12,8 @@ built from the Markdown kept in this repository. README.md says how it is run an
 - `src/content/gcs/plugins/<name>.md` — the page of a Ground Control plugin,
   `/gcs/plugins/<name>/`; `group` of its front matter is the group it is listed in.
 - `src/content/<section>/assets/` — the pictures, drawings and PDF of a section.
-- `src/content/about.md` is the text of the home page, `src/content/contacts.md` the contacts.
+- `src/content/home.md` is the home page, `src/content/contacts.md` the contacts;
+  `src/content/assets/` holds the pictures of the top level pages.
 - `src/data/` — sidebars of the Integration and Hardware sections and the tables written by
   the firmware build (parameters, nodes, the Mandala tree). Not text: a draft does not change it.
 - `src/docs.config.mjs` — the title of the site, the top menu and the Ground Control sidebar.
@@ -33,6 +34,24 @@ built from the Markdown kept in this repository. README.md says how it is run an
   admin lists it in `src/docs.config.mjs`.
 - A page that describes how the program works must say what the program really does: when
   unsure, say so to the person instead of guessing.
+
+## Product pages
+
+The home page (`src/content/home.md`) and the Ground Control home (`src/content/gcs/index.md`)
+are product pages for a buyer: after them the reader must know whether the product suits
+them. Such a page is described by `landing` in the front matter: the hero (`eyebrow`,
+`headline`, `lead`, `actions`, `image` or `shot`) and a list of `blocks`, shown in the
+order they are written. `src/content.config.ts` lists the kinds of blocks and their fields:
+`figures` (key numbers), `fit` (who it suits and who it does not), `tiles`, `features`
+(capabilities, with screenshots), `cards`, `text` (the text of the file itself), `band`,
+`specs`, `cta`. To add a block, copy one of the same kind and change its words.
+
+- A link is written as in the text: the path of a Markdown file, `#id` or a full address.
+- A picture is a path from the file (`assets/x.jpg`). A screenshot of Ground Control goes to
+  `src/content/gcs/assets/screens/`; a `features` item whose screenshot is not there yet is
+  shown without it.
+- Every number and every claim of a product page must have a source: the company website,
+  a press release or the documentation itself. The "look at other options" list stays honest.
 
 ## Rules for what the site says
 

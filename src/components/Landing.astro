@@ -1,0 +1,1070 @@
+---
+// A product page: a hero and the blocks listed in `landing` of the front
+// matter of a Markdown file (src/content.config.ts describes them). The home
+// page of the site and the home of a section are made of it.
+// The design is the one of www.uavos.com.
+import path from 'node:path';
+import { Image } from 'astro:assets';
+import { marked } from 'marked';
+import Bird from './Bird.astro';
+import Icon from './Icon.astro';
+import { rewriteLink } from '../lib/remark-docs.mjs';
+
+interface Props {
+  /** `landing` of the front matter */
+  data: any;
+  /** the source of the page (src/lib/sources.mjs): links and pictures are relative to its file */
+  src: any;
+}
+const { data, src } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
+const images = import.meta.glob<ImageMetadata>('/src/content/**/*.{png,jpg,jpeg,webp,avif}', {
+  eager: true,
+  import: 'default',
+});
+const where = (ref: string) =>
+  path.posix.normalize(path.posix.join('/src/content', path.posix.dirname(src.rel), ref));
+/** A picture that may be not there yet (a screenshot). */
+const shot = (ref?: string) => (ref ? (images[where(ref)] ?? null) : null);
+/** A picture that must be there. */
+function pic(ref?: string) {
+  if (!ref) return null;
+  const found = images[where(ref)];
+  if (!found) throw new Error(`src/content/${src.rel}: no picture ${where(ref).slice(1)}`);
+  return found;
+}
+const link = (url: string) => rewriteLink(url, src.file, base);
+const outside = (url: string) => /^[a-z][a-z0-9+.-]*:/i.test(url);
+/** Inline Markdown of a line: `code`, *emphasis*, **strong**. */
+const md = (text?: string) => (text ? (marked.parseInline(text) as string) : '');
+const dev = import.meta.env.DEV;
+
+const heroImage = pic(data.image);
+const heroShot = shot(data.shot);
+const tones: Record<string, string> = {
+  fit: 'white',
+  tiles: 'mist',
+  features: 'white',
+  cards: 'white',
+  text: 'white',
+  band: 'navy',
+  specs: 'white',
+  cta: 'tint',
+};
+const tone = (b: any) => `section--${b.tone ?? tones[b.type]}`;
+---
+
+<section class:list={['hero', heroImage ? 'hero--photo' : 'hero--plain']} aria-labelledby="hero-title">
+  {
+    heroImage ? (
+      <>
+        <Image
+          src={heroImage}
+          alt={data.alt ?? ''}
+          widths={[768, 1200, 1920]}
+          sizes="100vw"
+          loading="eager"
+          fetchpriority="high"
+          class="hero__img"
+        />
+        <div class="hero__shade" />
+      </>
+    ) : (
+      <Bird class="hero__bird" />
+    )
+  }
+  <div class:list={['container', 'hero__inner', { 'hero__inner--split': heroShot }]}>
+    <div class="hero__text glow">
+      {data.eyebrow && <span class="eyebrow">{data.eyebrow}</span>}
+      <h1 id="hero-title">{data.headline}</h1>
+      {data.lead && <p class="lead">{data.lead}</p>}
+      {
+        data.actions?.length > 0 && (
+          <div class="actions">
+            {data.actions.map((a: any, i: number) => (
+              <a
+                class:list={['btn', i === 0 ? 'btn--light' : 'btn--outline-light']}
+                href={link(a.href)}
+                rel={outside(a.href) ? 'noopener' : undefined}
+              >
+                {a.icon && <Icon name={a.icon} />}
+                {a.label}
+                {i === 0 && !a.icon && <Icon name="arrow-right" />}
+              </a>
+            ))}
+          </div>
+        )
+      }
+    </div>
+    {
+      heroShot && (
+        <figure class="hero__shot">
+          <Image
+            src={heroShot}
+            alt={data.alt ?? ''}
+            widths={[640, 960, 1400]}
+            sizes="(max-width: 900px) 100vw, 640px"
+            loading="eager"
+          />
+        </figure>
+      )
+    }
+  </div>
+</section>
+
+{
+  data.blocks.map((b: any) => {
+    const head = (b.eyebrow || b.title || b.lead) && (
+      <header class="head">
+        {b.eyebrow && <span class="eyebrow">{b.eyebrow}</span>}
+        {b.title && <h2 id={b.id}>{b.title}</h2>}
+        {b.lead && <p class="lead" set:html={md(b.lead)} />}
+      </header>
+    );
+
+    if (b.type === 'figures')
+      return (
+        <div class="container figures-wrap">
+          <dl class="figures">
+            {b.items.map((f: any) => (
+              <div>
+                <dt class="meta">{f.label}</dt>
+                <dd>
+                  <span class="num">
+                    {f.value}
+                    {f.unit && <small>{f.unit}</small>}
+                  </span>
+                  {f.note && <small class="note">{f.note}</small>}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      );
+
+    if (b.type === 'fit')
+      return (
+        <section class:list={['section', tone(b)]}>
+          <div class="container">
+            {head}
+            <div class="fit">
+              <div class="fit__col fit__col--yes">
+                <h3>
+                  <Icon name="circle-check" size={22} />
+                  {b.yes.title}
+                </h3>
+                <ul role="list">
+                  {b.yes.items.map((x: string) => (
+                    <li>
+                      <Icon name="check" size={18} />
+                      <span set:html={md(x)} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div class="fit__col fit__col--no">
+                <h3>
+                  <Icon name="circle-x" size={22} />
+                  {b.no.title}
+                </h3>
+                <ul role="list">
+                  {b.no.items.map((x: string) => (
+                    <li>
+                      <Icon name="x" size={18} />
+                      <span set:html={md(x)} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            {b.note && <p class="fit__note" set:html={md(b.note)} />}
+          </div>
+        </section>
+      );
+
+    if (b.type === 'tiles')
+      return (
+        <section class:list={['section', tone(b)]}>
+          <div class="container">
+            {head}
+            <ul class="tiles" role="list">
+              {b.items.map((t: any) => (
+                <li class="tile">
+                  <span class="mark">
+                    <Icon name={t.icon} size={26} />
+                  </span>
+                  <div>
+                    <h3>{t.title}</h3>
+                    {t.text && <p set:html={md(t.text)} />}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      );
+
+    if (b.type === 'features' && b.layout === 'grid')
+      return (
+        <section class:list={['section', tone(b)]}>
+          <div class="container">
+            {head}
+            <div class="grid">
+              {b.items.map((f: any) => (
+                <article class="cap">
+                  {f.icon && (
+                    <span class="mark">
+                      <Icon name={f.icon} size={26} />
+                    </span>
+                  )}
+                  <h3>{f.title}</h3>
+                  {f.text && <p set:html={md(f.text)} />}
+                  {f.points && (
+                    <ul class="ticks-list" role="list">
+                      {f.points.map((x: string) => (
+                        <li>
+                          <Icon name="check" size={17} />
+                          <span set:html={md(x)} />
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {f.link && (
+                    <a class="more" href={link(f.link.href)}>
+                      {f.link.label}
+                      <Icon name="arrow-right" />
+                    </a>
+                  )}
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+
+    if (b.type === 'features')
+      return (
+        <section class:list={['section', tone(b)]}>
+          <div class="container">
+            {head}
+            <div class="rows">
+              {b.items.map((f: any) => {
+                const image = shot(f.image);
+                return (
+                  <article class:list={['row', { 'row--text': !image }]}>
+                    <div class="row__text">
+                      {f.eyebrow && <span class="meta">{f.eyebrow}</span>}
+                      <h3>
+                        {f.icon && !image && (
+                          <span class="mark mark--small">
+                            <Icon name={f.icon} size={22} />
+                          </span>
+                        )}
+                        {f.title}
+                      </h3>
+                      {f.text && <p set:html={md(f.text)} />}
+                      {f.points && (
+                        <ul class="ticks-list" role="list">
+                          {f.points.map((x: string) => (
+                            <li>
+                              <Icon name="check" size={17} />
+                              <span set:html={md(x)} />
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {f.link && (
+                        <a class="more" href={link(f.link.href)}>
+                          {f.link.label}
+                          <Icon name="arrow-right" />
+                        </a>
+                      )}
+                    </div>
+                    {image ? (
+                      <figure class="screen">
+                        <Image
+                          src={image}
+                          alt={f.alt ?? f.title}
+                          widths={[640, 960, 1400]}
+                          sizes="(max-width: 900px) 100vw, 660px"
+                          loading="lazy"
+                        />
+                      </figure>
+                    ) : (
+                      dev &&
+                      f.image && (
+                        <p class="wanted">
+                          screenshot wanted: <code>{where(f.image).slice(1)}</code>
+                        </p>
+                      )
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      );
+
+    if (b.type === 'cards')
+      return (
+        <section class:list={['section', tone(b)]}>
+          <div class="container">
+            {head}
+            <div class:list={['cards', { 'cards--4': b.items.length === 4 }]}>
+              {b.items.map((c: any) => {
+                const image = pic(c.image);
+                return (
+                  <article class="card item">
+                    {image && (
+                      <div class:list={['item__pic', { sheet: b.fit === 'contain' }]}>
+                        <Image
+                          src={image}
+                          alt={c.alt ?? ''}
+                          widths={[360, 540, 720]}
+                          sizes="(max-width: 640px) 100vw, (max-width: 1080px) 50vw, 380px"
+                          loading="lazy"
+                        />
+                      </div>
+                    )}
+                    <div class="item__body">
+                      {c.icon && !image && (
+                        <span class="mark">
+                          <Icon name={c.icon} size={26} />
+                        </span>
+                      )}
+                      {c.meta && <span class="meta">{c.meta}</span>}
+                      <h3>
+                        {c.href ? (
+                          <a
+                            class="stretch"
+                            href={link(c.href)}
+                            rel={outside(c.href) ? 'noopener' : undefined}
+                          >
+                            {c.title}
+                          </a>
+                        ) : (
+                          c.title
+                        )}
+                      </h3>
+                      {c.text && <p set:html={md(c.text)} />}
+                      {c.href && (
+                        <span class="more" aria-hidden="true">
+                          {outside(c.href) ? 'Open' : 'Read'}
+                          <Icon name={outside(c.href) ? 'arrow-up-right' : 'arrow-right'} />
+                        </span>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      );
+
+    if (b.type === 'text') {
+      const image = pic(b.image);
+      return (
+        <section class:list={['section', tone(b)]}>
+          <div class:list={['container', { split: image }]}>
+            <div class="text">
+              {b.eyebrow && <span class="eyebrow">{b.eyebrow}</span>}
+              {b.title && <h2 id={b.id}>{b.title}</h2>}
+              <div class="prose body">
+                <slot />
+              </div>
+            </div>
+            {image && (
+              <Image
+                src={image}
+                alt={b.alt ?? ''}
+                widths={[640, 1000]}
+                sizes="(max-width: 900px) 100vw, 560px"
+                loading="lazy"
+                class="text__img"
+              />
+            )}
+          </div>
+        </section>
+      );
+    }
+
+    if (b.type === 'band')
+      return (
+        <section class:list={['section', tone(b), 'winged']}>
+          <Bird class="bird" />
+          <div class="container split">
+            <div class="text">
+              {b.eyebrow && <span class="eyebrow">{b.eyebrow}</span>}
+              {b.title && <h2 id={b.id}>{b.title}</h2>}
+              {b.lead && <p class="lead" set:html={md(b.lead)} />}
+              {b.actions?.length > 0 && (
+                <div class="actions">
+                  {b.actions.map((a: any, i: number) => (
+                    <a
+                      class:list={['btn', i === 0 ? 'btn--light' : 'btn--outline-light']}
+                      href={link(a.href)}
+                      rel={outside(a.href) ? 'noopener' : undefined}
+                    >
+                      {a.icon && <Icon name={a.icon} />}
+                      {a.label}
+                      {i === 0 && !a.icon && <Icon name="arrow-right" />}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+            {b.points && (
+              <ul class="points" role="list">
+                {b.points.map((x: string) => (
+                  <li>
+                    <Icon name="check" size={20} />
+                    <span set:html={md(x)} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </section>
+      );
+
+    if (b.type === 'specs')
+      return (
+        <section class:list={['section', tone(b)]}>
+          <div class="container">
+            {head}
+            <dl class="spec">
+              {b.items.map((x: any) => (
+                <div>
+                  <dt>{x.label}</dt>
+                  <dd set:html={md(x.value)} />
+                </div>
+              ))}
+            </dl>
+            {b.note && <p class="fit__note" set:html={md(b.note)} />}
+          </div>
+        </section>
+      );
+
+    if (b.type === 'cta')
+      return (
+        <section class:list={['section', tone(b), 'cta']}>
+          <div class="container">
+            {b.title && <h2 id={b.id}>{b.title}</h2>}
+            {b.lead && <p class="lead" set:html={md(b.lead)} />}
+            <a
+              class="btn btn--primary"
+              href={link(b.action.href)}
+              rel={outside(b.action.href) ? 'noopener' : undefined}
+            >
+              {b.action.label}
+              <Icon name="arrow-right" />
+            </a>
+          </div>
+        </section>
+      );
+  })
+}
+
+<style>
+  /* ---------- hero ---------- */
+  .hero {
+    color: var(--on-dark);
+    isolation: isolate;
+    align-items: end;
+    display: grid;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero--photo {
+    min-height: min(74vh, 680px);
+    padding-block: clamp(5rem, 10vw, 8rem) clamp(5rem, 9vw, 7.5rem);
+  }
+
+  .hero--plain {
+    background:
+      radial-gradient(120% 90% at 85% 0%, #1d4a78 0%, #0f2a4400 60%),
+      linear-gradient(180deg, var(--navy), var(--navy-2));
+    padding-block: clamp(3.5rem, 7vw, 6rem) clamp(5rem, 9vw, 7.5rem);
+  }
+
+  .hero :global(.hero__img) {
+    object-fit: cover;
+    object-position: 60% 40%;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero__shade {
+    z-index: -1;
+    background:
+      linear-gradient(90deg, #0a1f33db, #0a1f3366 55%, #0a1f331a),
+      linear-gradient(#0000 45%, #0a1f33a6);
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero :global(.hero__bird) {
+    --wide: max(70vw, 38rem);
+    z-index: -1;
+    width: var(--wide);
+    max-width: none;
+    height: auto;
+    color: var(--blue-soft);
+    opacity: 0.07;
+    pointer-events: none;
+    position: absolute;
+    right: -12%;
+    bottom: calc(var(--wide) * -0.42);
+  }
+
+  .hero__inner {
+    gap: clamp(2rem, 4vw, 4rem);
+    display: grid;
+  }
+
+  .hero__inner--split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: center;
+  }
+
+  @media (max-width: 900px) {
+    .hero__inner--split {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .hero__text {
+    justify-items: start;
+    gap: 1.3rem;
+    display: grid;
+  }
+
+  .hero .eyebrow {
+    color: #9fcbf5;
+  }
+
+  .hero h1 {
+    max-width: 16ch;
+    color: var(--white);
+    font-size: clamp(2.3rem, 1.4rem + 4.2vw, 4.8rem);
+  }
+
+  .hero__inner--split h1 {
+    font-size: clamp(2.1rem, 1.4rem + 3vw, 3.7rem);
+  }
+
+  .hero .lead {
+    color: var(--on-dark);
+    max-width: 58ch;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 0.6rem;
+    display: flex;
+  }
+
+  .hero__shot,
+  .screen {
+    border-radius: 10px;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .hero__shot {
+    border: 1px solid #ffffff2e;
+    box-shadow:
+      0 30px 80px #00000073,
+      0 4px 14px #0000004d;
+  }
+
+  .hero__shot :global(img),
+  .screen :global(img) {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* ---------- key numbers: a sheet laid over the edge of the hero ---------- */
+  .figures-wrap {
+    z-index: 2;
+    margin-top: clamp(-3.6rem, -5vw, -2.4rem);
+    position: relative;
+  }
+
+  .figures {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-2);
+    box-shadow: var(--shadow);
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    margin: 0;
+    display: grid;
+    overflow: hidden;
+  }
+
+  .figures > div {
+    border-left: 1px solid var(--line);
+    gap: 0.45rem;
+    margin-left: -1px;
+    padding: 1.3rem 1.5rem 1.4rem;
+    display: grid;
+  }
+
+  .figures dd {
+    gap: 0.3rem;
+    margin: 0;
+    display: grid;
+  }
+
+  .figures .num {
+    font-size: var(--step-3);
+    white-space: nowrap;
+    line-height: 1.05;
+  }
+
+  .figures .num small {
+    font-size: 0.5em;
+    color: var(--ink-3);
+    margin-left: 0.3em;
+    font-weight: 600;
+  }
+
+  .figures .note {
+    font-size: var(--step--2);
+    color: var(--ink-3);
+  }
+
+  /* ---------- the head of a block ---------- */
+  .head {
+    justify-items: start;
+    gap: 0.9rem;
+    max-width: 54rem;
+    margin-bottom: clamp(2rem, 4vw, 3.2rem);
+    display: grid;
+  }
+
+  .head h2,
+  .text h2,
+  .cta h2 {
+    font-size: var(--step-4);
+  }
+
+  .mark {
+    width: 3.25rem;
+    height: 3.25rem;
+    color: var(--blue);
+    background: var(--tint);
+    border-radius: var(--radius-2);
+    flex: none;
+    place-items: center;
+    display: grid;
+  }
+
+  .mark--small {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+
+  /* ---------- fits / does not fit ---------- */
+  .fit {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(1rem, 2vw, 1.5rem);
+    display: grid;
+  }
+
+  @media (max-width: 900px) {
+    .fit {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .fit__col {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-2);
+    padding: clamp(1.4rem, 3vw, 2.2rem);
+  }
+
+  .fit__col--yes {
+    background: var(--white);
+    border-top: 3px solid var(--ok);
+  }
+
+  .fit__col--no {
+    background: var(--mist);
+    border-top: 3px solid var(--line-2);
+  }
+
+  .fit__col h3 {
+    font-size: var(--step-1);
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.1rem;
+    display: flex;
+  }
+
+  .fit__col--yes h3 :global(svg),
+  .fit__col--yes li :global(svg) {
+    color: var(--ok);
+  }
+
+  .fit__col--no h3 :global(svg),
+  .fit__col--no li :global(svg) {
+    color: var(--ink-3);
+  }
+
+  .fit__col ul {
+    gap: 0.85rem;
+    display: grid;
+  }
+
+  .fit__col li {
+    color: var(--ink-2);
+    gap: 0.7rem;
+    display: flex;
+  }
+
+  .fit__col li :global(svg) {
+    flex: none;
+    margin-top: 0.28rem;
+  }
+
+  .fit__col li :global(strong) {
+    color: var(--ink);
+  }
+
+  .fit__note {
+    font-size: var(--step--1);
+    color: var(--ink-3);
+    max-width: 62rem;
+    margin-top: 1.4rem;
+  }
+
+  /* ---------- tiles ---------- */
+  .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.5rem);
+    display: grid;
+  }
+
+  @media (max-width: 1000px) {
+    .tiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 620px) {
+    .tiles {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .tile {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-2);
+    align-items: start;
+    gap: 1rem;
+    padding: 1.25rem 1.3rem;
+    display: flex;
+  }
+
+  .tile h3 {
+    font-size: var(--step-1);
+  }
+
+  .tile p {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+    margin-top: 0.3rem;
+  }
+
+  /* ---------- capabilities: a grid of cards ---------- */
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.5rem);
+    display: grid;
+  }
+
+  @media (max-width: 820px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .cap {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-2);
+    align-content: start;
+    justify-items: start;
+    gap: 0.8rem;
+    padding: clamp(1.4rem, 3vw, 2.1rem);
+    display: grid;
+  }
+
+  .cap h3 {
+    font-size: var(--step-2);
+    margin-top: 0.3rem;
+  }
+
+  .cap p {
+    color: var(--ink-2);
+  }
+
+  .ticks-list {
+    gap: 0.5rem;
+    margin-top: 0.2rem;
+    display: grid;
+  }
+
+  .ticks-list li {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+    gap: 0.6rem;
+    display: flex;
+  }
+
+  .ticks-list :global(svg) {
+    color: var(--blue);
+    flex: none;
+    margin-top: 0.22rem;
+  }
+
+  /* ---------- capabilities: rows with a screenshot ---------- */
+  .rows {
+    gap: clamp(3rem, 7vw, 6rem);
+    display: grid;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    display: grid;
+  }
+
+  .row:nth-child(even) .row__text {
+    order: 2;
+  }
+
+  @media (max-width: 900px) {
+    .row {
+      grid-template-columns: 1fr;
+    }
+
+    .row:nth-child(even) .row__text {
+      order: 0;
+    }
+  }
+
+  /* no screenshot yet: the rows become a list of two columns */
+  .rows:not(:has(.screen)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 4vw, 3.5rem) clamp(2rem, 5vw, 4.5rem);
+  }
+
+  @media (max-width: 820px) {
+    .rows:not(:has(.screen)) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .row--text {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .rows:has(.screen) .row--text {
+    max-width: 46rem;
+  }
+
+  .row--text .row__text {
+    order: 0 !important;
+  }
+
+  .row__text {
+    justify-items: start;
+    gap: 0.8rem;
+    display: grid;
+  }
+
+  .row__text h3 {
+    font-size: var(--step-3);
+    align-items: center;
+    gap: 0.8rem;
+    display: flex;
+  }
+
+  .row--text h3 {
+    font-size: var(--step-2);
+  }
+
+  .row__text p {
+    color: var(--ink-2);
+  }
+
+  .screen {
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    background: var(--navy-2);
+  }
+
+  .wanted {
+    font-size: var(--step--2);
+    color: var(--ink-3);
+    border: 1px dashed var(--line-2);
+    border-radius: var(--radius);
+    padding: 0.5rem 0.75rem;
+  }
+
+  /* ---------- cards ---------- */
+  .item__pic {
+    aspect-ratio: 16 / 10;
+    background: var(--mist);
+    overflow: hidden;
+  }
+
+  .item__pic :global(img) {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s var(--ease);
+  }
+
+  .item__pic.sheet :global(img) {
+    object-fit: contain;
+    padding: 0.9rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .item:hover .item__pic :global(img) {
+      transform: scale(1.04);
+    }
+  }
+
+  .item__body {
+    flex-direction: column;
+    flex: 1;
+    gap: 0.55rem;
+    padding: 1.3rem 1.4rem 1.5rem;
+    display: flex;
+  }
+
+  .item__body .mark {
+    margin-bottom: 0.5rem;
+  }
+
+  .item h3 {
+    font-size: var(--step-1);
+  }
+
+  .item h3 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .item:hover h3 a {
+    color: var(--blue);
+  }
+
+  .item p {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+
+  .item .more {
+    margin-top: auto;
+    padding-top: 0.6rem;
+  }
+
+  /* ---------- text beside a picture, the dark band ---------- */
+  .split {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2.5rem, 5vw, 5rem);
+    display: grid;
+  }
+
+  @media (max-width: 900px) {
+    .split {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .text {
+    justify-items: start;
+    gap: 1.1rem;
+    max-width: 50rem;
+    display: grid;
+  }
+
+  .body {
+    font-size: var(--step-0);
+  }
+
+  .split :global(.text__img) {
+    width: 100%;
+    height: auto;
+  }
+
+  .winged {
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .winged :global(.bird) {
+    --wide: max(76vw, 40rem);
+    bottom: calc(var(--wide) * -0.49);
+    z-index: -1;
+    width: var(--wide);
+    max-width: none;
+    height: auto;
+    color: var(--blue-soft);
+    opacity: 0.06;
+    pointer-events: none;
+    position: absolute;
+    left: 6%;
+  }
+
+  .points {
+    gap: 0.7rem;
+    display: grid;
+  }
+
+  .points li {
+    color: var(--on-dark);
+    gap: 0.7rem;
+    display: flex;
+  }
+
+  .points :global(svg) {
+    color: var(--sky);
+    flex: none;
+    margin-top: 0.25rem;
+  }
+
+  /* ---------- the closing call ---------- */
+  .cta .container {
+    text-align: center;
+    justify-items: center;
+    gap: 1.1rem;
+    display: grid;
+  }
+
+  .cta .lead {
+    max-width: 56ch;
+  }
+
+  .cta .btn {
+    margin-top: 0.6rem;
+  }
+</style>

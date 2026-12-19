@@ -10,7 +10,8 @@
 //                                             group it is listed in
 //   src/content/<section>/assets/*            pictures and files of the section
 //   src/content/<name>.md                     a page of the top level, /<name>/
-//   src/content/about.md                      the text of the home page, not a page
+//   src/content/home.md                       the home page of the site
+//   src/content/assets/*                      pictures of the top level pages
 //
 // Used by the content collection, by the Markdown plugin (to rewrite links)
 // and by the navigation, so all three agree on the page ids.
@@ -91,9 +92,9 @@ function scan() {
     if (parts.length === 2 && label === 'intro') {
       e.page = false;
       e.id = `_part/${section}/intro`;
-    } else if (!section && label === 'about') {
+    } else if (!section && label === 'home') {
       e.page = false;
-      e.id = '_part/about';
+      e.id = '_part/home';
     } else if (parts.length === 2 && label === 'index') {
       e.id = section;
     }

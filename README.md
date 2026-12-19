@@ -45,7 +45,11 @@ run `pnpm import` (it writes `pnpm-lock.yaml` from `package-lock.json`).
 | `src/content/<section>/plugins/<name>.md` | `/<section>/plugins/<name>/` and the plugins index |
 | `src/content/<section>/assets/*` | pictures and files of the section |
 | `src/content/<name>.md` | `/<name>/` |
-| `src/content/about.md` | the text of the home page |
+| `src/content/home.md` | the home page |
+| `src/content/assets/*` | pictures of the top level pages |
+
+The home page and the home of the Ground Control section are product pages: `landing` of their
+front matter lists the blocks they are made of (`src/content.config.ts`, `src/components/Landing.astro`).
 
 The title of a page is its first `# Heading` (or `title` of the front matter). A link to
 another page is the relative path of its file. See the *Writing documentation* page of the site.

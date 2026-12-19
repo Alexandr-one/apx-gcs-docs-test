@@ -16,8 +16,6 @@ export const site = {
   // the old documentation site.
   legacy: 'https://docs.uavos.com',
   company: 'https://www.uavos.com',
-  // The page the "Quickstart" button of the home page opens.
-  quickstart: 'gcs/sim',
   // A test copy must not get into search engines. Set to false on the real site.
   noindex: true,
 };

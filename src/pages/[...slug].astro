@@ -6,6 +6,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import Landing from '../components/Landing.astro';
 import Mermaid from '../components/Mermaid.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Sidebar from '../components/Sidebar.astro';
@@ -65,6 +66,17 @@ if (params) toc.push({ depth: 2, slug: 'configuration-parameters', text: 'Config
 if (documents.length) toc.push({ depth: 2, slug: 'documents', text: 'Documents' });
 ---
 
+{
+  entry.data.landing && (
+    <Base title={title} description={description} current={entry.id} searchable>
+      <Landing data={entry.data.landing} src={src}>
+        <Content />
+      </Landing>
+    </Base>
+  )
+}
+{
+  !entry.data.landing && (
 <Base title={title} description={description} current={entry.id} searchable>
   <PageHeader
     title={title}
@@ -214,6 +226,8 @@ if (documents.length) toc.push({ depth: 2, slug: 'documents', text: 'Documents' 
   </div>
   <Mermaid />
 </Base>
+  )
+}
 
 <style>
   .badges {

@@ -1,31 +1,197 @@
 ---
+title: APX Ground Control
+description: APX Ground Control is the open-source operator software of the APX Autopilot. Mission planning, live telemetry, vehicle configuration and simulation for Linux and macOS.
+landing:
+  eyebrow: APX Ground Control
+  headline: Plan the mission, fly it, look at it again
+  lead: The operator software of the APX Autopilot. Mission planning on the map, live telemetry, configuration of the vehicle and simulation in one application for Linux and macOS. Open source and free to download.
+  shot: assets/screens/main.png
+  alt: The main window of APX Ground Control in flight
+  actions:
+    - label: Download
+      icon: download
+      href: https://github.com/uavos/apx-gcs/releases/latest
+    - label: Try it in simulation
+      href: sim.md
+    - label: Install
+      href: install.md
+  blocks:
+    - type: figures
+      items:
+        - value: Linux · macOS
+          label: Platforms
+          note: AppImage and DMG, automatic updates
+        - value: LGPL v3
+          label: License
+          note: the source code is public
+        - value: SIL · HIL
+          label: Simulation
+          note: with the X-Plane flight simulator
+        - value: C++ · QML · JS
+          label: Plugins
+          note: almost every feature is one
+
+    - type: fit
+      id: fit
+      eyebrow: In two minutes
+      title: Is Ground Control what you need?
+      yes:
+        title: It fits when
+        items:
+          - '**You operate vehicles with the APX Autopilot.** Ground Control is the ground side of the system: everything the autopilot can do is controlled from it.'
+          - '**The station is a Linux or macOS computer,** from a laptop in the field to several workstations on one network.'
+          - '**You want your own operator screen.** A plugin can add an instrument, a window or replace the whole main layout.'
+          - '**Other software must see the flight.** A built-in HTTP server gives the telemetry and takes commands.'
+          - '**Crews train without an aircraft.** One menu item starts the simulator with the vehicle in it.'
+      no:
+        title: Look at other options when
+        items:
+          - '**Your autopilot speaks MAVLink.** Ground Control implements the APX protocol; another protocol needs a plugin written for it.'
+          - '**The station must run on Windows.** There are no Windows releases.'
+          - '**A phone or a tablet is the only station.** The Android application is a maintenance companion, not a ground station.'
+
+    - type: features
+      eyebrow: The flight
+      title: What the operator works with
+      items:
+        - eyebrow: Situation
+          icon: monitor
+          title: The whole flight on one screen
+          text: The map with the vehicle and its mission, the flight instruments, the numbers that matter and the list of vehicles on the air. Warnings of the autopilot are read out loud.
+          points:
+            - Several vehicles on one station
+            - Voice messages and alarm sounds
+            - Keyboard shortcuts and joysticks for the commands
+          image: assets/screens/main.png
+          alt: The main window with the map, the flight instruments and the telemetry numbers
+        - eyebrow: Planning
+          icon: route
+          title: Missions drawn on the map
+          text: Waypoints, runways, taxiways and points of interest are placed on the map and sent to the vehicle. The terrain under the route is known before the take-off.
+          points:
+            - Terrain elevation and safe altitude along the route
+            - Map tiles cached for work without a network
+            - Airspaces and geofences from KML and KMZ files
+            - Named sites kept between the missions
+          image: assets/screens/mission.png
+          alt: A mission with waypoints and the terrain elevation profile
+          link:
+            label: Mission planner
+            href: plugins/missionplanner.md
+        - eyebrow: Analysis
+          icon: chart-line
+          title: Telemetry you can come back to
+          text: Every flight is recorded. Open it later, look at the charts and play it back on the same screen the operator saw.
+          points:
+            - Telemetry charts of any recorded value
+            - Flight replay
+            - Live signals with filters for tuning
+          image: assets/screens/telemetry.png
+          alt: Telemetry charts of a recorded flight
+          link:
+            label: Telemetry chart
+            href: plugins/telemetrychart.md
+        - eyebrow: Maintenance
+          icon: settings-2
+          title: The vehicle is configured from the ground
+          text: The parameters of every node are edited in one tree. Firmware, calibration and onboard scripts go the same way.
+          points:
+            - Parameters of every node of the vehicle
+            - Firmware update of the nodes
+            - Compass calibration and servo configuration
+            - Onboard scripts written, compiled and uploaded
+          image: assets/screens/parameters.png
+          alt: The parameters tree of a vehicle
+          link:
+            label: Parameters
+            href: plugins/parameters.md
+        - eyebrow: Training
+          icon: play
+          title: Fly it in the simulator first
+          text: Ground Control finds the X-Plane flight simulator, installs the aircraft models and starts the simulated autopilot. The mission is flown at the desk before it is flown in the air.
+          points:
+            - Software in the loop, no hardware needed
+            - Hardware in the loop scenarios with external sensors
+            - Aircraft models come with the application
+          image: assets/screens/simulation.png
+          alt: Ground Control next to the X-Plane flight simulator
+          link:
+            label: Simulation quickstart
+            href: sim.md
+        - eyebrow: Procedures
+          icon: list-checks
+          title: Checklists that check themselves
+          text: A preflight procedure is a text file. Its steps read the vehicle data and pass by themselves when the condition is met, and every run is recorded.
+          image: assets/screens/checklist.png
+          alt: A preflight checklist window
+          link:
+            label: Checklist
+            href: plugins/checklist.md
+        - eyebrow: Payload
+          icon: video
+          title: Video from the vehicle
+          text: A low-latency picture from the onboard camera with the gimbal controls and recording.
+          image: assets/screens/video.png
+          alt: The video window with the gimbal controls
+          link:
+            label: Video streaming
+            href: plugins/videostreaming.md
+
+    - type: tiles
+      eyebrow: Integration
+      title: Made to be extended
+      lead: Ground Control is a small core and a set of plugins. Yours are loaded the same way as ours.
+      items:
+        - icon: puzzle
+          title: Plugins
+          text: In C++, QML or JavaScript. A plugin can add a tool or replace the main layout.
+        - icon: globe
+          title: HTTP server
+          text: Telemetry for other programs, commands and a Google Earth view.
+        - icon: terminal
+          title: Terminal and scripts
+          text: Every value and command of the vehicle is available to JavaScript.
+        - icon: gamepad-2
+          title: Joysticks
+          text: Axes, buttons and hats mapped to the controls of the vehicle.
+        - icon: cable
+          title: Payload protocols
+          text: A documented NMEA protocol for payloads and alternative navigation devices.
+        - icon: download
+          title: Plugins from GitHub
+          text: A third-party plugin is installed by the address of its repository.
+
+    - type: cards
+      eyebrow: Documentation
+      title: Start here
+      items:
+        - icon: download
+          title: Install
+          text: Packages for Linux and macOS and what the system needs.
+          href: install.md
+        - icon: play
+          title: Simulation
+          text: The first flight without hardware, step by step.
+          href: sim.md
+        - icon: puzzle
+          title: Plugins
+          text: What every plugin does and how to write your own.
+          href: plugins.md
+        - icon: code-xml
+          title: Source code
+          text: The repository, the releases and the issues on GitHub.
+          href: https://github.com/uavos/apx-gcs
+
+    - type: cta
+      title: Need a ground station for your fleet?
+      lead: Ground Control comes with the APX Autopilot. Tell us about the vehicle and the mission.
+      action:
+        label: Contacts
+        href: ../contacts.md
 ---
 
 # Ground Control Software
 
-[![GSC video](https://img.youtube.com/vi/CSPNkGZuP8M/0.jpg)](https://youtu.be/CSPNkGZuP8M)
+APX Ground Control Software (`GCS`) is an open-source project, led by [UAVOS](https://www.uavos.com).
 
-APX Ground Control Software (`GCS`) is open-source project, leaded by [UAVOS Company](http://uavos.com).
-
-The purpose of this application is to manage command & control, mission planing, and safety requirements of [Unmanned Vehicle](https://en.wikipedia.org/wiki/UAV) (UAV).
-
-## Key features
-
-- [Open Source](https://github.com/uavos/apx-gcs/blob/main/LICENSE);
-- Based on [QT framework](https://www.qt.io) and [QML](https://en.wikipedia.org/wiki/QML);
-- Multi-platform;
-- C++ defined JS Tree at the [backend](https://github.com/uavos/apx-gcs/tree/main/src/lib/ApxCore/Fact);
-- Application defined by [plugins](plugins.md);
-- Protocols [abstraction](protocols.md);
-- [Extensible architecture](architecture.md);
-
-## Source code
-
-The GCS source code and binary packages are published here: [apx-gcs](https://github.com/uavos/apx-gcs).
-
-## Documentation
-
-- [System Architecture](architecture.md)
-- [Plugin System](plugins.md)
-- [Contributing Guidelines](contributing.md)
-- [Build Instructions](install.md)
+The purpose of this application is to manage command and control, mission planning and safety requirements of an unmanned vehicle.
