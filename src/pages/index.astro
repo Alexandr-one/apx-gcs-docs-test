@@ -1,6 +1,6 @@
 ---
 // Home page, as index.html of apx-docs: the title of the system, the text of
-// _docs/about.md and a column for every section with its intro.md.
+// src/content/about.md and a column for every section with its intro.md.
 // The design is the one of www.uavos.com.
 import { Image } from 'astro:assets';
 import { getEntry, render } from 'astro:content';
@@ -8,13 +8,13 @@ import Base from '../layouts/Base.astro';
 import Bird from '../components/Bird.astro';
 import Icon from '../components/Icon.astro';
 import hero from '../assets/img/hero.jpg';
-import about from '../../_docs/img/about-apx.png';
+import about from '../assets/img/about-apx.png';
 import { getNav, href, site } from '../lib/nav';
 import { byId } from '../lib/sources.mjs';
 
 const part = async (id: string) => {
   const src = byId(id);
-  const entry = src && (await getEntry(src.source, id));
+  const entry = src && (await getEntry('docs', id));
   return entry ? { src, Content: (await render(entry)).Content } : null;
 };
 

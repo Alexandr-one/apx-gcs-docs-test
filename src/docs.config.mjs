@@ -1,15 +1,14 @@
 // Site settings and the documentation map.
 //
-// The structure repeats the apx-docs site (docs.uavos.com): the sections of
-// the top menu, a sidebar per section, pages at /<section>/<page>/.
+// The sections of the top menu, a sidebar per section, pages at
+// /<section>/<page>/. The pages themselves are the Markdown files of src/content.
 
 export const site = {
   title: 'APX Autopilot',
   by: 'UAVOS',
   description:
     'APX Autopilot by UAVOS Inc. Technical documentation and hardware integration manual.',
-  // Where the Ground Control Markdown is published, for the "Edit this page"
-  // links and for links to source files.
+  // The source code of Ground Control: the links of the footer.
   repo: 'https://github.com/uavos/apx-gcs',
   branch: 'main',
   releases: 'https://github.com/uavos/apx-gcs/releases/latest',
@@ -23,19 +22,15 @@ export const site = {
   noindex: true,
 };
 
-// Sections of the top menu, as `_data/sections.yml` of apx-docs.
+// Sections of the top menu.
 //
-//   name    folder of the section: pages are /<name>/<page>/, /<name>/ is its index.md
-//   doc     the section is a single page (_docs/<doc>.md)
-//   groups  sidebar of the section, in groups; `pages` are file names without .md
-//   (no groups)  the sidebar is the `pages` list of _data/<name>.yml, written by
-//                the build of the repository the section comes from
-//
-// Where the pages come from:
-//   gcs      _gcs/ of this repository, a copy of the apx-gcs pages: docs/pages/*.md and the READMEs under src/
-//            (a README with `page: plugins` is /gcs/plugins/<dir>/, `auto: 'plugins'`
-//            lists them by their folder)
-//   fw, hw   _docs/<name>/ of this repository
+//   name    folder of the section in src/content: its pages are /<name>/<page>/,
+//           index.md of the folder is /<name>/
+//   doc     the section is a single page (src/content/<doc>.md)
+//   groups  sidebar of the section, in groups; `pages` are file names without .md;
+//           `auto: 'plugins'` lists the pages of the plugins folder of the section
+//           by `group` of their front matter
+//   (no groups)  the sidebar is the `pages` list of src/data/<name>.yml
 export const sections = [
   {
     name: 'gcs',
@@ -66,11 +61,3 @@ export const sections = [
   { name: 'hw', title: 'Hardware', icon: 'cpu' },
   { name: 'contacts', title: 'Contacts', doc: 'contacts' },
 ];
-
-// apx-gcs files that must not become pages.
-export const exclude = [];
-
-// Page name for an apx-gcs file, when the default one is taken or unsuitable.
-export const overrides = {
-  'src/Plugins/README.md': 'user-plugins',
-};

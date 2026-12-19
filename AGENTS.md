@@ -5,38 +5,34 @@ built from the Markdown kept in this repository. README.md says how it is run an
 
 ## Where things are
 
-- `_gcs/` — the Ground Control section (`/gcs/`). A copy of the pages of the `apx-gcs`
-  repository with their paths kept: `_gcs/docs/pages/<name>.md` is the page `/gcs/<name>/`
-  (`index.md` is `/gcs/`, `intro.md` is the paragraph of the section on the home page);
-  `_gcs/src/**/README.md` are the pages kept next to the source code, a README with
-  `page: plugins` in its front matter is a plugin page, `/gcs/plugins/<folder name in lower case>/`.
-- `_docs/fw/`, `_docs/hw/` — the Integration (`/fw/`) and Hardware (`/hw/`) sections,
-  `_docs/<section>/<name>.md` is `/<section>/<name>/`; `_docs/about.md` is the text of the
-  home page, `_docs/contacts.md` the contacts.
-- `_docs/<section>/assets/`, `_docs/<section>/img/` — the drawings, PDF and pictures the
-  pages of a section link to.
-- `_data/` — sidebars of the sections and the tables written by the firmware build
-  (parameters, nodes, the Mandala tree). Not text: a draft does not change it.
+- `src/content/` — all the content, one folder per section of the site:
+  `src/content/<section>/<name>.md` is the page `/<section>/<name>/`, `index.md` is the
+  section home, `intro.md` is the paragraph of the section on the home page.
+  The sections are `gcs` (Ground Control), `fw` (Integration) and `hw` (Hardware).
+- `src/content/gcs/plugins/<name>.md` — the page of a Ground Control plugin,
+  `/gcs/plugins/<name>/`; `group` of its front matter is the group it is listed in.
+- `src/content/<section>/assets/` — the pictures, drawings and PDF of a section.
+- `src/content/about.md` is the text of the home page, `src/content/contacts.md` the contacts.
+- `src/data/` — sidebars of the Integration and Hardware sections and the tables written by
+  the firmware build (parameters, nodes, the Mandala tree). Not text: a draft does not change it.
 - `src/docs.config.mjs` — the title of the site, the top menu and the Ground Control sidebar.
-  `src/` is the code of the site, not content.
+  The rest of `src/` is the code of the site, not content.
 
 ## Editing content
 
 - A page is a Markdown file. Its title is its first `# Heading`; the front matter is
-  optional (`title`, `description`, `page`, `label`, `badge`, `order`), see
-  `src/content.config.ts`.
-- Link to another page by the relative path of its file (`[Simulation](sim.md)`): the site
-  turns it into the address. A link to a source file or a folder of `apx-gcs` is written
-  relative to the page too and becomes a link to the repository on GitHub.
-- A picture lies next to the page that shows it and is referenced by a relative path.
+  optional (`title`, `description`, `badge`, `group`), see `src/content.config.ts`.
+- Link to another page by the relative path of its file (`[Simulation](sim.md)`,
+  `[the radio](../hw/com.md)`): the site turns it into the address. A link to the source
+  code is a full link to the repository on GitHub.
+- A picture goes to the `assets` folder of the section and is referenced by a relative path.
 - Notes are written as `> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]`,
   `> [!CAUTION]`; diagrams as a `mermaid` code block.
 - Keep the Liquid tags the old pages use (`{{ site.time }}`, `{% include ... %}`) as they are.
 - A new page of the Ground Control section appears in the sidebar under "More" until an
   admin lists it in `src/docs.config.mjs`.
-- `_gcs/` is filled from `apx-gcs` by `scripts/import-gcs.mjs`. A page that describes how
-  the program works must say what the program really does: when unsure, say so to the
-  person instead of guessing.
+- A page that describes how the program works must say what the program really does: when
+  unsure, say so to the person instead of guessing.
 
 ## Rules for what the site says
 

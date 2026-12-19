@@ -1,7 +1,7 @@
 // Astro integration: the files the pages of a section link to
-// (_docs/<section>/assets/*, drawings in PDF and the like) are published at
+// (src/content/<section>/assets/*, drawings in PDF and the like) are published at
 // /<section>/assets/*, where the Jekyll site had them.
-// The dev server serves them from _docs, the build copies them to dist.
+// The dev server serves them from src/content, the build copies them to dist.
 
 import fs from 'node:fs';
 import path from 'node:path';

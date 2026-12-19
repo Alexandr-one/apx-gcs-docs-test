@@ -1,7 +1,7 @@
 ---
 // One documentation page for every Markdown source, laid out as the `docs`
 // layout of apx-docs: section sidebar, title with the badges of the page,
-// the text, then what the front matter and _data/meta add (capabilities of a
+// the text, then what the front matter and src/data/meta add (capabilities of a
 // node, configuration parameters of a module, documents).
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
@@ -16,8 +16,7 @@ import { byId, getMeta } from '../lib/sources.mjs';
 import { treeHtml } from '../lib/tree.mjs';
 
 export async function getStaticPaths() {
-  const entries = [...(await getCollection('gcs')), ...(await getCollection('docs'))];
-  return entries
+  return (await getCollection('docs'))
     .filter((e) => !e.id.startsWith('_'))
     .map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
@@ -41,7 +40,7 @@ const isHome = section?.home?.id === entry.id;
 const crumbs: [string, string][] =
   section && !section.single && !isHome ? [[section.title, section.href]] : [];
 
-// what _data/meta knows about the page (a firmware module)
+// what src/data/meta knows about the page (a firmware module)
 const meta = src?.section ? getMeta(src.section, src.label) : null;
 const nodes: string[] = meta?.nodes ?? [];
 const conf: string[] = meta?.conf ?? [];
@@ -181,14 +180,6 @@ if (documents.length) toc.push({ depth: 2, slug: 'documents', text: 'Documents' 
 
       <footer class="foot" data-pagefind-ignore>
         {
-          src?.editUrl && (
-            <a class="edit" href={src.editUrl} rel="noopener">
-              <Icon name="pencil" size={15} />
-              Edit this page on GitHub
-            </a>
-          )
-        }
-        {
           (prev || next) && (
             <nav class="pager" aria-label="Pages">
               {prev ? (
@@ -302,21 +293,6 @@ if (documents.length) toc.push({ depth: 2, slug: 'documents', text: 'Documents' 
 
   .foot:empty {
     display: none;
-  }
-
-  .edit {
-    font-size: var(--step--1);
-    color: var(--ink-3);
-    align-items: center;
-    gap: 0.45em;
-    font-weight: 600;
-    text-decoration: none;
-    display: inline-flex;
-    justify-self: start;
-  }
-
-  .edit:hover {
-    color: var(--blue);
   }
 
   .pager {

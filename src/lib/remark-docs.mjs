@@ -1,17 +1,16 @@
-// Markdown plugin that adapts the sources to this site without touching them:
+// Markdown plugin that turns the sources into pages of this site:
 //   - the first `# Heading` is dropped (the page header prints the title);
-//   - links written for the Jekyll site become site links: `[x](install)`,
-//     `[x](../hw/nav)`, `[x](/gcs/sim)`, `[x](apx-fdm/README.md)`; links to
-//     source files of apx-gcs become GitHub links;
+//   - a link to another Markdown file becomes a link to its page:
+//     `[x](install.md)`, `[x](../hw/nav.md)`; the addresses of the old site
+//     (`[x](/gcs/sim)`, `[x](install)`) are understood too;
 //   - the few Liquid tags the sources use are replaced:
 //     `{{ site.time }}` and `{% include mandala.html %}`;
 //   - GitHub alerts (`> [!NOTE]`) become callouts.
 
-import fs from 'node:fs';
 import path from 'node:path';
 import { visit } from 'unist-util-visit';
 import { site } from '../docs.config.mjs';
-import { apxRoot, assetPath, byFile, byId, byLabel, getMeta } from './sources.mjs';
+import { assetPath, byFile, byId, byLabel, getMeta } from './sources.mjs';
 import { treeHtml } from './tree.mjs';
 
 const CALLOUTS = {
@@ -28,12 +27,20 @@ export function rewriteLink(url, filePath, base) {
   const hashAt = url.indexOf('#');
   const target = hashAt < 0 ? url : url.slice(0, hashAt);
   const hash = hashAt < 0 ? '' : url.slice(hashAt);
-  const entry = filePath ? byFile(filePath) : null;
-  const section = entry?.section ?? '';
   const page = (e, h = hash) => `${base}${e.id}/${h}`;
 
-  // 1. the address the link had on the Jekyll site, where the pages of a
-  //    section were files of one folder: /<section>/<name>
+  // 1. a file next to the source: another page or a file of the section
+  if (filePath && !target.startsWith('/')) {
+    const resolved = path.resolve(path.dirname(filePath), decodeURIComponent(target));
+    const e = byFile(resolved) ?? byFile(`${resolved}.md`) ?? byFile(`${resolved}.mdx`);
+    if (e?.page) return page(e);
+    const asset = assetPath(resolved);
+    if (asset) return `${base}${asset}${hash}`;
+  }
+
+  // 2. the address of a page: /<section>/<name>, or <name> for a page of the
+  //    same section (the links of the parameter trees are written so)
+  const section = (filePath && byFile(filePath)?.section) || '';
   const from = section ? `/${section}/` : '/';
   const old = target.startsWith('/') ? path.posix.normalize(target) : path.posix.resolve(from, target);
   const id = old
@@ -53,26 +60,7 @@ export function rewriteLink(url, filePath, base) {
     const named = byLabel(parts[0], parts[1]);
     if (named) return page(named);
   }
-
-  // 2. a real file next to the source
-  if (filePath && !target.startsWith('/')) {
-    const resolved = path.resolve(path.dirname(filePath), decodeURIComponent(target));
-    const e = byFile(resolved);
-    if (e?.page) return page(e);
-    const asset = assetPath(resolved);
-    if (asset) return `${base}${asset}${hash}`;
-    // a source file or a folder of apx-gcs: only its pages are copied here (_gcs),
-    // so what is not found is taken for a file when it has an extension
-    const rel = path.relative(apxRoot, resolved);
-    if (!rel.startsWith('..') && byFile(filePath)?.source === 'gcs') {
-      const isDir = fs.existsSync(resolved)
-        ? fs.statSync(resolved).isDirectory()
-        : !path.extname(resolved);
-      const kind = isDir ? 'tree' : 'blob';
-      return `${site.repo}/${kind}/${site.branch}/${rel.split(path.sep).join('/')}${hash}`;
-    }
-    return url;
-  }
+  if (!target.startsWith('/')) return url;
 
   // 3. an absolute link to something this site does not have
   return site.legacy + target + hash;

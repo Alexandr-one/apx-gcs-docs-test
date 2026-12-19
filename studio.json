@@ -1,80 +1,58 @@
 {
   "content": [
-    "_gcs",
-    "_docs"
+    "src/content"
   ],
   "owner": [
-    "^_gcs/SOURCE$",
-    "^_docs/contacts\\.md$"
+    "^src/content/contacts\\.md$"
   ],
   "kinds": {
     "page": {
       "label": "Edit",
-      "task": "a change to the documentation, as they describe it: a page changed, a page added or removed, a picture placed. A new page of the Ground Control section goes in _gcs/docs/pages/<name>.md, its address is /gcs/<name>/, lowercase words joined by hyphens, never one another page already has; tell them to ask an admin to add it to the sidebar (src/docs.config.mjs), which a draft cannot change",
+      "task": "a change to the documentation, as they describe it: a page changed, a page added or removed, a picture placed. A new page of the Ground Control section goes in src/content/gcs/<name>.md, its address is /gcs/<name>/, lowercase words joined by hyphens, never one another page already has; tell them to ask an admin to add it to the sidebar (src/docs.config.mjs), which a draft cannot change",
       "hint": "Say what to change: which page, what it should say, or what new page is needed. Attach the pictures it needs."
     }
   },
   "pages": [
     {
-      "match": "^_gcs/docs/pages/index\\.md$",
-      "address": "/gcs/"
-    },
-    {
-      "match": "^_gcs/docs/pages/intro\\.md$",
+      "match": "^src/content/about\\.md$",
       "address": "/"
     },
     {
-      "match": "^_gcs/docs/pages/([^/]+)\\.mdx?$",
-      "address": "/gcs/$1/"
-    },
-    {
-      "match": "^_gcs/src/Plugins/README\\.md$",
-      "address": "/gcs/user-plugins/"
-    },
-    {
-      "match": "^_gcs/src/.*\\.mdx?$",
-      "address": "/gcs/plugin-reference/"
-    },
-    {
-      "match": "^_docs/about\\.md$",
+      "match": "^src/content/([^/]+)/intro\\.mdx?$",
       "address": "/"
     },
     {
-      "match": "^_docs/([^/]+)/index\\.mdx?$",
+      "match": "^src/content/([^/]+)/index\\.mdx?$",
       "address": "/$1/"
     },
     {
-      "match": "^_docs/([^/]+)/intro\\.mdx?$",
-      "address": "/"
+      "match": "^src/content/([^/]+)/plugins/([^/]+)\\.mdx?$",
+      "address": "/$1/plugins/$2/"
     },
     {
-      "match": "^_docs/([^/]+)/([^/]+)\\.mdx?$",
+      "match": "^src/content/([^/]+)/([^/]+)\\.mdx?$",
       "address": "/$1/$2/"
     },
     {
-      "match": "^_docs/([^/]+)\\.mdx?$",
+      "match": "^src/content/([^/]+)\\.mdx?$",
       "address": "/$1/"
     }
   ],
   "words": [
     {
-      "match": "^_gcs/docs/pages/index\\.md$",
-      "say": "the Ground Control section home"
-    },
-    {
-      "match": "^_gcs/docs/pages/([^/]+)\\.mdx?$",
-      "say": "the Ground Control page “$1”"
-    },
-    {
-      "match": "^_gcs/src/Plugins/[^/]+/([^/]+)/README\\.md$",
-      "say": "the page of the plugin “$1”"
-    },
-    {
-      "match": "^_docs/about\\.md$",
+      "match": "^src/content/about\\.md$",
       "say": "the text of the home page"
     },
     {
-      "match": "^_docs/([^/]+)/([^/]+)\\.mdx?$",
+      "match": "^src/content/gcs/index\\.md$",
+      "say": "the Ground Control section home"
+    },
+    {
+      "match": "^src/content/gcs/plugins/([^/]+)\\.mdx?$",
+      "say": "the page of the plugin “$1”"
+    },
+    {
+      "match": "^src/content/([^/]+)/([^/]+)\\.mdx?$",
       "say": "the page “$2” of the section “$1”"
     }
   ],
@@ -94,5 +72,5 @@
     "Rules for what the site says",
     "Voice"
   ],
-  "photos": "_docs"
+  "photos": "src/content"
 }

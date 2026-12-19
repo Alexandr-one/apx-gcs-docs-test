@@ -1,5 +1,5 @@
 // Navigation built from the documentation map (docs.config.mjs), the page
-// lists of _data/<section>.yml and the pages found in the sources.
+// lists of src/data/<section>.yml and the pages found in the sources.
 import { sections, site } from '../docs.config.mjs';
 import { getPages, sectionPages } from './sources.mjs';
 

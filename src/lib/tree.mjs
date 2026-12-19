@@ -1,4 +1,4 @@
-// HTML of a parameters tree from _data/meta: the configuration parameters of
+// HTML of a parameters tree from src/data/meta: the configuration parameters of
 // a module and the Mandala variables. The same output as params_tree.html and
 // mandala.html of apx-docs, as nested lists.
 

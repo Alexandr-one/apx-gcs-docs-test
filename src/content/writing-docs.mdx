@@ -1,0 +1,92 @@
+---
+title: Writing documentation
+description: Where the pages of this site come from and what Markdown can do here.
+---
+
+The pages are plain Markdown files in `src/content`, one folder per section of the site.
+
+## Where a page comes from
+
+| File | Page |
+| --- | --- |
+| `src/content/<section>/<name>.md` | `/<section>/<name>/` (`gcs` is *Ground Control*, `fw` is *Integration*, `hw` is *Hardware*) |
+| `src/content/<section>/index.md` | `/<section>/`, the home of the section |
+| `src/content/<section>/intro.md` | the paragraph of the section on the home page of the site |
+| `src/content/gcs/plugins/<name>.md` | `/gcs/plugins/<name>/`, listed under *Plugins* in the group `group` of its front matter names |
+| `src/content/<name>.md` | `/<name>/` (the contacts, this page) |
+| `src/content/about.md` | the text of the home page |
+
+The title of a page is its first `# Heading`. The sections of the top menu and the sidebar of
+*Ground Control* are set in `src/docs.config.mjs`; the sidebars of *Integration* and *Hardware*
+are the `pages` lists of `src/data/fw.yml` and `src/data/hw.yml`.
+
+## What the front matter adds
+
+| Key | Effect |
+| --- | --- |
+| `badge` | the short name next to the page in the sidebar |
+| `node` | the *Node* badge under the title |
+| `modules` | the *Capabilities* list: links to the pages of the firmware modules |
+| `documents` | the *Documents* list: files of the `assets` folder of the section |
+| `group` | the group a plugin page is listed in |
+
+A page of a firmware module also gets its *Nodes*, *Module* and *Parameters* badges and the
+*Configuration parameters* tree from `src/data/meta/fw/<name>.yml`.
+
+## Links
+
+A link to another page is the relative path of its file, so it also works on GitHub:
+
+- `[Installation](install.md)`: a page of the same section;
+- `[the radio](../hw/com.md)`: a page of another section;
+- `[the drawing](assets/nav-AP10-footprint.pdf)`: a file of the section;
+- a link to the source code is a full link to the repository on GitHub.
+
+## Formatting
+
+Text can be **bold**, *italic*, `inline code` or a key like <kbd>Ctrl</kbd>+<kbd>S</kbd>.
+
+```bash
+sudo usermod -aG dialout $USER
+```
+
+```qml
+import QtQuick
+
+Rectangle {
+    color: apx.fleet.current.isLocal ? "gray" : "green"
+}
+```
+
+> A plain quote looks like this.
+
+> [!NOTE]
+> GitHub alerts become callouts: `NOTE`, `TIP`, `IMPORTANT`, `WARNING` and `CAUTION`.
+
+> [!WARNING]
+> Remove the propeller before you test the servos.
+
+### Lists
+
+1. Download the package;
+2. Make it executable;
+3. Launch it:
+   - from the file manager, or
+   - from a terminal.
+
+## Diagrams
+
+A `mermaid` code block is drawn as a diagram:
+
+```mermaid
+flowchart LR
+    GCS[Ground Control] <-->|datalink| NAV[Navigation computer]
+    NAV <-->|CAN| IFC[Interfaces controller]
+    NAV <-->|CAN| GPS[GNSS receiver]
+```
+
+## MDX
+
+A file with the `.mdx` extension can also use components and expressions, this page is one:
+it was built with Astro {['M', 'D', 'X'].join('')}. Plain `.md` is enough for almost everything
+and stays readable on GitHub, so prefer it.
