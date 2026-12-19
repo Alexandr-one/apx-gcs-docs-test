@@ -1,36 +1,82 @@
 {
-  "content": ["_gcs", "_docs"],
-  "owner": ["^_gcs/SOURCE$", "^_docs/contacts\\.md$"],
+  "content": [
+    "_gcs",
+    "_docs"
+  ],
+  "owner": [
+    "^_gcs/SOURCE$",
+    "^_docs/contacts\\.md$"
+  ],
   "kinds": {
     "page": {
-      "label": "Page edit",
-      "task": "a change to an existing page of the documentation, as they describe it",
-      "hint": "Say which page to change, and what it should say."
-    },
-    "gcs-page": {
-      "label": "New Ground Control page",
-      "task": "a new page of the Ground Control section, in _gcs/docs/pages/<name>.md: its address is /gcs/<name>/, lowercase words joined by hyphens, never one another page already has. Tell them to ask an admin to add it to the sidebar (src/docs.config.mjs), which a draft cannot change",
-      "hint": "Say what the page is about and who it is for; paste the facts it must give, or the text you have."
+      "label": "Edit",
+      "task": "a change to the documentation, as they describe it: a page changed, a page added or removed, a picture placed. A new page of the Ground Control section goes in _gcs/docs/pages/<name>.md, its address is /gcs/<name>/, lowercase words joined by hyphens, never one another page already has; tell them to ask an admin to add it to the sidebar (src/docs.config.mjs), which a draft cannot change",
+      "hint": "Say what to change: which page, what it should say, or what new page is needed. Attach the pictures it needs."
     }
   },
   "pages": [
-    { "match": "^_gcs/docs/pages/index\\.md$", "address": "/gcs/" },
-    { "match": "^_gcs/docs/pages/intro\\.md$", "address": "/" },
-    { "match": "^_gcs/docs/pages/([^/]+)\\.mdx?$", "address": "/gcs/$1/" },
-    { "match": "^_gcs/src/Plugins/README\\.md$", "address": "/gcs/user-plugins/" },
-    { "match": "^_gcs/src/.*\\.mdx?$", "address": "/gcs/plugin-reference/" },
-    { "match": "^_docs/about\\.md$", "address": "/" },
-    { "match": "^_docs/([^/]+)/index\\.mdx?$", "address": "/$1/" },
-    { "match": "^_docs/([^/]+)/intro\\.mdx?$", "address": "/" },
-    { "match": "^_docs/([^/]+)/([^/]+)\\.mdx?$", "address": "/$1/$2/" },
-    { "match": "^_docs/([^/]+)\\.mdx?$", "address": "/$1/" }
+    {
+      "match": "^_gcs/docs/pages/index\\.md$",
+      "address": "/gcs/"
+    },
+    {
+      "match": "^_gcs/docs/pages/intro\\.md$",
+      "address": "/"
+    },
+    {
+      "match": "^_gcs/docs/pages/([^/]+)\\.mdx?$",
+      "address": "/gcs/$1/"
+    },
+    {
+      "match": "^_gcs/src/Plugins/README\\.md$",
+      "address": "/gcs/user-plugins/"
+    },
+    {
+      "match": "^_gcs/src/.*\\.mdx?$",
+      "address": "/gcs/plugin-reference/"
+    },
+    {
+      "match": "^_docs/about\\.md$",
+      "address": "/"
+    },
+    {
+      "match": "^_docs/([^/]+)/index\\.mdx?$",
+      "address": "/$1/"
+    },
+    {
+      "match": "^_docs/([^/]+)/intro\\.mdx?$",
+      "address": "/"
+    },
+    {
+      "match": "^_docs/([^/]+)/([^/]+)\\.mdx?$",
+      "address": "/$1/$2/"
+    },
+    {
+      "match": "^_docs/([^/]+)\\.mdx?$",
+      "address": "/$1/"
+    }
   ],
   "words": [
-    { "match": "^_gcs/docs/pages/index\\.md$", "say": "the Ground Control section home" },
-    { "match": "^_gcs/docs/pages/([^/]+)\\.mdx?$", "say": "the Ground Control page “$1”" },
-    { "match": "^_gcs/src/Plugins/[^/]+/([^/]+)/README\\.md$", "say": "the page of the plugin “$1”" },
-    { "match": "^_docs/about\\.md$", "say": "the text of the home page" },
-    { "match": "^_docs/([^/]+)/([^/]+)\\.mdx?$", "say": "the page “$2” of the section “$1”" }
+    {
+      "match": "^_gcs/docs/pages/index\\.md$",
+      "say": "the Ground Control section home"
+    },
+    {
+      "match": "^_gcs/docs/pages/([^/]+)\\.mdx?$",
+      "say": "the Ground Control page “$1”"
+    },
+    {
+      "match": "^_gcs/src/Plugins/[^/]+/([^/]+)/README\\.md$",
+      "say": "the page of the plugin “$1”"
+    },
+    {
+      "match": "^_docs/about\\.md$",
+      "say": "the text of the home page"
+    },
+    {
+      "match": "^_docs/([^/]+)/([^/]+)\\.mdx?$",
+      "say": "the page “$2” of the section “$1”"
+    }
   ],
   "rules": [
     {
@@ -42,6 +88,11 @@
       "say": "the documentation is in English only"
     }
   ],
-  "brief": ["Where things are", "Editing content", "Rules for what the site says", "Voice"],
+  "brief": [
+    "Where things are",
+    "Editing content",
+    "Rules for what the site says",
+    "Voice"
+  ],
   "photos": "_docs"
 }
