@@ -5,10 +5,10 @@ import { remarkDocs } from './src/lib/remark-docs.mjs';
 import { sectionAssets } from './src/lib/section-assets.mjs';
 import { apxRoot } from './src/lib/sources.mjs';
 
-// GitHub Pages serves a project site from /<repository>/.
-// Override with SITE_URL / SITE_BASE when the site moves to its own domain.
+// The site is served from the root of its address. GitHub Pages serves a project
+// site from /<repository>/: the deploy workflow sets SITE_URL and SITE_BASE for it.
 const siteUrl = process.env.SITE_URL || 'https://alexandr-one.github.io';
-const base = process.env.SITE_BASE || '/apx-gcs-docs-test/';
+const base = process.env.SITE_BASE || '/';
 
 const remarkPlugins = [[remarkDocs, { base }]];
 
@@ -25,7 +25,7 @@ export default defineConfig({
     syntaxHighlight: { type: 'shiki', excludeLangs: ['mermaid'] },
   },
   vite: {
-    // the Markdown sources and their images are outside of this project
+    // with APX_GCS_DIR the Markdown sources and their images are outside of this project
     server: { fs: { allow: ['.', apxRoot] } },
   },
 });

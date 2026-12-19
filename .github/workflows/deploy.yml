@@ -1,12 +1,10 @@
 name: Deploy docs
 
-# Builds the site from the Markdown of the apx-gcs repository and publishes
-# it to GitHub Pages (Settings -> Pages -> Source: GitHub Actions).
+# Builds the site from the content of this repository and publishes it to
+# GitHub Pages (Settings -> Pages -> Source: GitHub Actions).
 #
 # Repository variables (Settings -> Secrets and variables -> Actions -> Variables),
 # all optional:
-#   GCS_REPO   repository with the Markdown sources, default uavos/apx-gcs
-#   GCS_REF    its branch or tag, default main
 #   SITE_URL   origin of the site, default https://<owner>.github.io
 #   SITE_BASE  path of the site, default /<this repository>/
 
@@ -14,10 +12,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      gcs_ref:
-        description: Branch or tag of the sources repository (empty - GCS_REF or main)
-        required: false
 
 permissions:
   contents: read
@@ -35,17 +29,6 @@ jobs:
       - name: Checkout the site
         uses: actions/checkout@v7
 
-      - name: Checkout the documentation sources
-        uses: actions/checkout@v7
-        with:
-          repository: ${{ vars.GCS_REPO || 'uavos/apx-gcs' }}
-          ref: ${{ inputs.gcs_ref || vars.GCS_REF || 'main' }}
-          path: apx-gcs
-          # the pages and the READMEs next to the source code
-          sparse-checkout: |
-            docs
-            src
-
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -56,7 +39,6 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          APX_GCS_DIR: apx-gcs
           SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io', github.repository_owner) }}
           SITE_BASE: ${{ vars.SITE_BASE || format('/{0}/', github.event.repository.name) }}
 

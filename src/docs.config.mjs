@@ -32,7 +32,7 @@ export const site = {
 //                the build of the repository the section comes from
 //
 // Where the pages come from:
-//   gcs      the apx-gcs working tree: docs/pages/*.md and the READMEs under src/
+//   gcs      _gcs/ of this repository, a copy of the apx-gcs pages: docs/pages/*.md and the READMEs under src/
 //            (a README with `page: plugins` is /gcs/plugins/<dir>/, `auto: 'plugins'`
 //            lists them by their folder)
 //   fw, hw   _docs/<name>/ of this repository

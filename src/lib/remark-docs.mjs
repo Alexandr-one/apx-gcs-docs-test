@@ -61,9 +61,14 @@ export function rewriteLink(url, filePath, base) {
     if (e?.page) return page(e);
     const asset = assetPath(resolved);
     if (asset) return `${base}${asset}${hash}`;
+    // a source file or a folder of apx-gcs: only its pages are copied here (_gcs),
+    // so what is not found is taken for a file when it has an extension
     const rel = path.relative(apxRoot, resolved);
-    if (!rel.startsWith('..') && fs.existsSync(resolved)) {
-      const kind = fs.statSync(resolved).isDirectory() ? 'tree' : 'blob';
+    if (!rel.startsWith('..') && byFile(filePath)?.source === 'gcs') {
+      const isDir = fs.existsSync(resolved)
+        ? fs.statSync(resolved).isDirectory()
+        : !path.extname(resolved);
+      const kind = isDir ? 'tree' : 'blob';
       return `${site.repo}/${kind}/${site.branch}/${rel.split(path.sep).join('/')}${hash}`;
     }
     return url;

@@ -1,9 +1,12 @@
 // Finds the Markdown sources and decides which page each one becomes.
 //
 // Two roots are scanned:
-//   gcs   - the apx-gcs working tree (APX_GCS_DIR, by default ../apx-gcs):
-//           docs/pages/*.md and every *.md under src/ that has a front matter
-//           (the rule of the old Jekyll build). They make the `gcs` section.
+//   gcs   - _gcs/ of this repository: a copy of the Ground Control pages of apx-gcs,
+//           with their paths kept (scripts/import-gcs.mjs makes it): docs/pages/*.md
+//           and every *.md under src/ that has a front matter (the rule of the old
+//           Jekyll build). They make the `gcs` section. APX_GCS_DIR points the
+//           section at an apx-gcs working tree instead, to see its pages before
+//           they are imported.
 //   docs  - _docs/ of this repository, laid out as in apx-docs:
 //           _docs/<section>/*.md are the pages of a section, _docs/*.md are
 //           pages of the top level (contacts).
@@ -21,7 +24,7 @@ import YAML from 'yaml';
 import { exclude, overrides, site } from '../docs.config.mjs';
 
 export const siteRoot = process.cwd();
-export const apxRoot = path.resolve(siteRoot, process.env.APX_GCS_DIR || '../apx-gcs');
+export const apxRoot = path.resolve(siteRoot, process.env.APX_GCS_DIR || '_gcs');
 export const docsRoot = path.join(siteRoot, '_docs');
 export const dataRoot = path.join(siteRoot, '_data');
 
