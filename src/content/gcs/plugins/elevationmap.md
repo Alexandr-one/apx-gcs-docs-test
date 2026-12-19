@@ -194,20 +194,3 @@ The same mission after the correction: a waypoint is added over the hill and the
 raised.
 
 ![The mission after the correction](../assets/elevationmap/corrected.webp)
-
-## For developers
-
-The plugin is `apx.tools.elevationmap`: the facts `use`, `open` (the path), `corridor` and
-`agl`, and the properties `active` and `available`.
-
-| Part | What |
-| --- | --- |
-| `ElevationDB`, `ElevationWorker`, `ElevationTile` | Reading of the files in a worker thread; a tile is decoded in parts, not as a whole |
-| `MissionTerrain`, `WaypointTerrain` | The terrain analysis of a mission and of one waypoint: the AGL, the profile, the collision check, the correction |
-| `TerrainProfileItem`, `WaypointMarkersItem` | The chart items, drawn with the Qt Quick scene graph; the QML module is `Apx.Elevation` |
-| `ElevationView.qml` | The chart, added to the main layout by `ElevationPlugin.qml` |
-| `ElevationMapLayer.qml`, `ElevationMapInfo.qml` | The map layer and the value in the info line of the map |
-
-The plugin attaches itself to the mission and to the map and removes everything when it is
-switched off: neither the mission code nor the map knows about it. The highlight on the map
-goes through the options of a waypoint, `alarm` and `pathColor`, which the map reads.

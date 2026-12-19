@@ -209,19 +209,3 @@ The **Unit** button and the right click menu send commands for the point of the 
 The map is extended by other plugins, each described on its own page: *Location* downloads
 and caches the map tiles, *Elevation Map* shows the terrain under the route, *KML overlay*
 draws the airspaces of KML files, *Sites* names the areas the missions belong to.
-
-## For developers
-
-The plugin is `apx.tools.missionplanner`. Its facts: `add` (the objects to add), `unit`
-and `service` (the commands), `prefs`, and the property `clickCoordinate`, the point of the
-last click on the map.
-
-The mission of a vehicle is `apx.fleet.current.mission` with the groups `rw`, `wp`, `pi`,
-`tw` and `geo` and the actions `upload`, `request`, `clear` and `tools`. Its code is in
-[`src/lib/ApxGcs/Mission`](https://github.com/uavos/apx-gcs/tree/main/src/lib/ApxGcs/Mission).
-
-The QML items are registered as UI components and can be reached from another plugin:
-`ui.map` is the map itself, `ui.missionPlanner` the control with the tool bars around it.
-A plugin adds its own map item with `ui.map.addMapItem(item)`. The QML modules of the
-plugin are `Apx.Map.MapControl`, `Apx.Map.Controls`, `Apx.Map.Mission`, `Apx.Map.Fleet`,
-`Apx.Map.Navigation` and `Apx.Map.Common`.

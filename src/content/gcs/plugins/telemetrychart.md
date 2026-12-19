@@ -121,16 +121,3 @@ messages.
 | `*.apxtlm` | A telemetry record with everything it keeps; import and export |
 | `*.csv` | The values as a table for other programs; export only |
 | The XML telemetry files of the old versions of the Ground Control | Import only |
-
-## For developers
-
-The plugin is a Qt Widgets window: `TelemetryFrame` with the tool bars and `TelemetryPlot`,
-the chart built on the [Qwt](https://qwt.sourceforge.io) library, a copy of which is in the
-`qwt` folder of the plugin.
-
-The data is in `apx.fleet.replay.telemetry`, the telemetry of the replay vehicle: `records`
-(the list and the `latest`, `prev`, `next`, `remove` actions), `reader` (the loaded record,
-its `notes` and `reload`), `player` (`play`, `stop`, `rewind`, `time`, `speed`) and `share`
-(export and import). The recorder of a live vehicle is `apx.fleet.current.telemetry.recorder`.
-The code is in [`src/lib/ApxGcs/Telemetry`](https://github.com/uavos/apx-gcs/tree/main/src/lib/ApxGcs/Telemetry), the file format
-in [`src/lib/ApxData/Database`](https://github.com/uavos/apx-gcs/tree/main/src/lib/ApxData/Database).

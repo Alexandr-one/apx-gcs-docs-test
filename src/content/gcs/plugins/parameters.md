@@ -114,14 +114,3 @@ The firmware files themselves are managed by the *Firmware Loader* plugin.
 
 > [!WARNING]
 > A reboot and a firmware update stop the node. Do not use them on a vehicle in flight.
-
-## For developers
-
-The plugin is a Qt Widgets window (`NodesFrame`) around `FactTreeWidget`, the tree view of
-facts from [`src/lib/ApxGcs/TreeModel`](https://github.com/uavos/apx-gcs/tree/main/src/lib/ApxGcs/TreeModel), with the nodes of
-the vehicle as its root.
-
-The data is in `apx.fleet.current.nodes`: the actions `upload`, `search`, `reload`, `stop`
-and `clear`, then a fact for every node with its fields and `tools`. The code is in
-[`src/lib/ApxGcs/Nodes`](https://github.com/uavos/apx-gcs/tree/main/src/lib/ApxGcs/Nodes); the stored configurations are handled
-by `UnitStorage` and `NodeStorage`, the files by `UnitShare`.
