@@ -8,7 +8,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Landing from '../components/Landing.astro';
 import Mermaid from '../components/Mermaid.astro';
-import PageHeader from '../components/PageHeader.astro';
+import DocTitle from '../components/DocTitle.astro';
 import Sidebar from '../components/Sidebar.astro';
 import Toc from '../components/Toc.astro';
 import { fileHref, flat, getNav, groupOf, href, sectionOf } from '../lib/nav';
@@ -38,8 +38,16 @@ const next = at >= 0 && at < order.length - 1 ? order[at + 1] : null;
 const title = entry.data.title ?? src?.title ?? entry.id;
 const description = entry.data.description ?? src?.description ?? undefined;
 const isHome = section?.home?.id === entry.id;
-const crumbs: [string, string][] =
-  section && !section.single && !isHome ? [[section.title, section.href]] : [];
+// the path to the page: section, group, subgroup (plugins)
+const subgroup = group?.subgroups.find((sg) => sg.items.some((i) => i.id === entry.id));
+const crumbs: [string, string?][] =
+  section && !section.single && !isHome
+    ? [
+        [section.title, section.href],
+        ...(group ? [[group.title, group.href] as [string, string?]] : []),
+        ...(subgroup ? [[subgroup.title] as [string, string?]] : []),
+      ]
+    : [['Documentation', href()]];
 
 // what src/data/meta knows about the page (a firmware module)
 const meta = src?.section ? getMeta(src.section, src.label) : null;
@@ -78,61 +86,6 @@ if (documents.length) toc.push({ depth: 2, slug: 'documents', text: 'Documents' 
 {
   !entry.data.landing && (
 <Base title={title} description={description} current={entry.id} searchable>
-  <PageHeader
-    title={title}
-    eyebrow={isHome ? 'Documentation' : (group?.title ?? section?.title)}
-    lead={description}
-    crumbs={crumbs}
-  >
-    {
-      hasBadges && (
-        <dl class="badges" data-pagefind-ignore>
-          {entry.data.node && (
-            <div>
-              <dt>Node</dt>
-              <dd>
-                <code class="chip">{entry.data.badge ?? entry.data.node}</code>
-              </dd>
-            </div>
-          )}
-          {nodes.length > 0 && (
-            <div>
-              <dt>Nodes</dt>
-              <dd>
-                {nodes.map((n) =>
-                  byId(`hw/${n}`) ? (
-                    <a class="chip" href={href(`hw/${n}`)}>
-                      <code>{n}</code>
-                    </a>
-                  ) : (
-                    <code class="chip">{n}</code>
-                  ),
-                )}
-              </dd>
-            </div>
-          )}
-          {meta?.module && (
-            <div>
-              <dt>Module</dt>
-              <dd>
-                <code class="chip">{meta.module}</code>
-              </dd>
-            </div>
-          )}
-          {conf.length > 0 && (
-            <div>
-              <dt>Parameters</dt>
-              <dd>
-                {conf.map((c) => (
-                  <code class="chip">{c}</code>
-                ))}
-              </dd>
-            </div>
-          )}
-        </dl>
-      )
-    }
-  </PageHeader>
 
   <div class:list={['container', 'doc', { 'doc--single': !sidebar }]}>
     {
@@ -144,6 +97,56 @@ if (documents.length) toc.push({ depth: 2, slug: 'documents', text: 'Documents' 
     }
 
     <div class="doc__main">
+      <DocTitle title={title} lead={description} crumbs={crumbs}>
+        {
+          hasBadges && (
+            <dl class="badges" data-pagefind-ignore>
+              {entry.data.node && (
+                <div>
+                  <dt>Node</dt>
+                  <dd>
+                    <code class="chip">{entry.data.badge ?? entry.data.node}</code>
+                  </dd>
+                </div>
+              )}
+              {nodes.length > 0 && (
+                <div>
+                  <dt>Nodes</dt>
+                  <dd>
+                    {nodes.map((n) =>
+                      byId(`hw/${n}`) ? (
+                        <a class="chip" href={href(`hw/${n}`)}>
+                          <code>{n}</code>
+                        </a>
+                      ) : (
+                        <code class="chip">{n}</code>
+                      ),
+                    )}
+                  </dd>
+                </div>
+              )}
+              {meta?.module && (
+                <div>
+                  <dt>Module</dt>
+                  <dd>
+                    <code class="chip">{meta.module}</code>
+                  </dd>
+                </div>
+              )}
+              {conf.length > 0 && (
+                <div>
+                  <dt>Parameters</dt>
+                  <dd>
+                    {conf.map((c) => (
+                      <code class="chip">{c}</code>
+                    ))}
+                  </dd>
+                </div>
+              )}
+            </dl>
+          )
+        }
+      </DocTitle>
       <article class="prose">
         <Content />
 
