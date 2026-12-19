@@ -17,7 +17,7 @@ Use it to:
 - correct such a route automatically;
 - watch the height of the vehicle above the terrain in flight.
 
-> **Screenshot:** `assets/overview.png`: the main window with a mission on the map and the elevation chart open.
+![The main window with a mission on the map and the terrain chart](../assets/elevationmap/overview.webp)
 
 ## Elevation files
 
@@ -50,36 +50,50 @@ The plugin works when it is enabled in the application preferences, switched on 
 found its files. Otherwise everything it adds to the map, to the mission and to the tool
 bar is hidden.
 
+![The menu of the plugin](../assets/elevationmap/settings.webp)
+
 ## On the map
 
-The line of the map with the coordinates of the cursor gets one more value: the elevation
-of the terrain under the cursor above the sea level.
+The info line at the bottom of the map gets one more value: the elevation of the terrain
+under the cursor above the sea level. It is empty where the files have no data. A click on
+it opens the menu of the plugin.
+
+![The terrain elevation under the cursor in the info line of the map](../assets/elevationmap/cursor.webp)
 
 With **Unit AGL** on, the height of the selected vehicle above the terrain is printed
 next to its icon.
 
-A waypoint that is lower than 100 m above the ground, or whose leg passes too close to the
-terrain, is highlighted, and such a leg is drawn in red.
+![The height above the terrain next to the vehicle](../assets/elevationmap/agl.webp)
 
-> **Screenshot:** `assets/map.png`: the map with a mission: the elevation under the cursor in the info line, a highlighted waypoint and a red leg.
+A waypoint that is lower than 100 m above the ground, or whose leg passes too close to the
+terrain, is highlighted in red, and such a leg is drawn in red.
+
+![A waypoint and a leg with a collision on the map](../assets/elevationmap/collision.webp)
 
 ## In the waypoint editor
 
 | Addition | Meaning |
 | --- | --- |
 | The **AGL** field | The height of the waypoint above the ground. The altitude and the AGL are two views of one value: changing either updates the other. The field turns red below 100 m |
-| The elevation next to the altitude | The height of the terrain under the waypoint; `NO` in red when the files do not cover the point |
+| The value next to the name of the AGL field | The elevation of the terrain under the waypoint, in green; `NO` in red when the files do not cover the point |
+| The value next to the name of the altitude field | With a relative altitude: the elevation of the place the mission starts from |
 
 The AGL can be entered in AMSL mode only. A relative altitude is counted from the place of
 the take-off, which is not known in advance, so a height above the ground cannot be kept
 with it.
 
-> **Screenshot:** `assets/waypoint.png`: the editor of a waypoint with the AGL field and the terrain elevation.
+![The editor of a waypoint with the AGL field](../assets/elevationmap/waypoint.webp)
+
+A waypoint that is too low: the field is red, and so are the waypoint and its leg on the
+map.
+
+![A waypoint below the safe height](../assets/elevationmap/waypoint-unsafe.webp)
 
 ## The chart
 
-The plugin adds its button to the widgets of the main window; it opens the chart of the
-terrain along the mission. The button is there only while the plugin works.
+The plugin adds its button to the tool bar at the top of the map; it opens the chart of the
+terrain along the mission in the corner of the map. The button is there only while the
+plugin works.
 
 The chart starts at the first waypoint, the take-off leg is not shown.
 
@@ -100,7 +114,7 @@ The chart starts at the first waypoint, the take-off leg is not shown.
 | Move the cursor | Shows the terrain elevation and the distance at this point |
 | Drag a waypoint mark up or down | Changes the altitude of the waypoint |
 
-> **Screenshot:** `assets/chart.png`: the chart of a mission with a collision: the terrain, the flight altitude line, the waypoint marks, the legend and the Alarm label.
+![The chart of a mission with collisions on the first and on the last leg](../assets/elevationmap/chart.webp)
 
 ## How the route is checked
 
@@ -135,7 +149,11 @@ that the route had no collisions.
 Look at the corrected mission before uploading it: the tool changes altitudes and may add
 waypoints.
 
-> **Screenshot:** `assets/correction.png`: the same mission before and after the correction, or the tool with its two fields.
+![The correction tool next to the chart of a mission that goes below the terrain](../assets/elevationmap/correction.webp)
+
+The same mission after the correction:
+
+![The mission after the correction](../assets/elevationmap/corrected.webp)
 
 ## For developers
 
