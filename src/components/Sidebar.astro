@@ -11,7 +11,7 @@ interface Props {
 }
 const { section, current } = Astro.props;
 const open = groupOf(section, current);
-const cur = (id: string, alias = false) => (id === current && !alias ? 'page' : undefined);
+const cur = (id: string) => (id === current ? 'page' : undefined);
 ---
 
 <nav class="side" aria-label={section.title}>
@@ -62,7 +62,7 @@ const cur = (id: string, alias = false) => (id === current && !alias ? 'page' : 
           ))}
         </ul>
         {g.subgroups.map((sg) => (
-          <details class="sub" open={sg.items.some((i) => i.id === current && !i.alias) || undefined}>
+          <details class="sub" open={sg.items.some((i) => i.id === current) || undefined}>
             <summary>
               {sg.title}
               <Icon name="chevron-right" size={14} />
@@ -70,7 +70,7 @@ const cur = (id: string, alias = false) => (id === current && !alias ? 'page' : 
             <ul role="list">
               {sg.items.map((i) => (
                 <li>
-                  <a href={i.href} aria-current={cur(i.id, i.alias)}>
+                  <a href={i.href} aria-current={cur(i.id)}>
                     {i.title}
                   </a>
                 </li>

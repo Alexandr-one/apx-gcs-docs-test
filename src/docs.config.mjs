@@ -59,16 +59,11 @@ export const sections = [
         subgroups: [
           {
             title: 'Preferences',
-            // { link } leads to a page that lives in another group
             pages: [
               'preferences',
               'preferences-language',
-              { link: 'plugins/joystick', title: 'Joystick' },
-              { link: 'plugins/shortcuts', title: 'Shortcuts' },
-              { link: 'plugins/sounds', title: 'Sounds' },
               'preferences-graphics',
               'preferences-plugins',
-              { link: 'plugins/appupdate', title: 'Updates' },
             ],
           },
         ],

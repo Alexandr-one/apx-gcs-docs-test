@@ -10,8 +10,6 @@ export interface NavItem {
   badge?: string | null;
   /** `order` of the front matter: plugin pages with it go first */
   order?: number;
-  /** a link to a page of another group: that group stays the home of the page */
-  alias?: boolean;
 }
 export interface NavGroup {
   title: string;
@@ -85,14 +83,9 @@ export function getNav(): NavSection[] {
             .map(([title, items]) => ({ title: words(title), items: items.sort(byTitle) }));
           group.href = href(PLUGIN_INDEX);
         } else {
-          const list = (labels: (string | { link: string; title: string })[] = []) => {
+          const list = (labels: string[] = []) => {
             const items: NavItem[] = [];
             for (const label of labels) {
-              if (typeof label !== 'string') {
-                const to = own.find((p) => p.id === `${s.name}/${label.link}`);
-                if (to) items.push({ ...item(to), title: label.title, alias: true });
-                continue;
-              }
               const e = find(label);
               if (!e) continue; // listed, but the file is not there (yet)
               used.add(e.id);
@@ -128,7 +121,7 @@ export const flat = (s: NavSection): NavItem[] => [
   ...(s.home ? [s.home] : []),
   ...s.items,
   ...s.groups.flatMap((g) => [...g.items, ...g.subgroups.flatMap((sg) => sg.items)]),
-].filter((i) => !i.alias);
+];
 
 /** The section a page id belongs to. */
 export function sectionOf(id: string | undefined, nav = getNav()) {
@@ -142,8 +135,8 @@ export function sectionOf(id: string | undefined, nav = getNav()) {
 export const groupOf = (s: NavSection | undefined, id: string) =>
   s?.groups.find(
     (g) =>
-      g.items.some((i) => i.id === id && !i.alias) ||
-      g.subgroups.some((sg) => sg.items.some((i) => i.id === id && !i.alias)) ||
+      g.items.some((i) => i.id === id) ||
+      g.subgroups.some((sg) => sg.items.some((i) => i.id === id)) ||
       (id === PLUGIN_INDEX && g.href === href(PLUGIN_INDEX)),
   );
 
