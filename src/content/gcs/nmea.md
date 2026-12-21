@@ -1,50 +1,51 @@
-# APX NMEA PLD Protocol
+# NMEA format for payloads
 
-## NMEA packet format
+This page describes a simple text format for the exchange between the autopilot, a payload on board
+and a payload computer on the ground. NMEA is the format GPS receivers use: one line of text is one
+message, so it is easy to read and to write in any language.
 
-### Definitions
+> [!NOTE]
+> It is a description of the format, not a setting: there is no NMEA switch in Ground Control 11.2.33.
+> On board a [script](scriptcompiler.md) reads and writes the lines, on the ground a
+> [plugin](plugins.md) made for your project. [Ask us](../contacts.md) before you start.
 
-- `NMEA` - short for National Marine Electronics Association, uses a simple format to transmit data between devices like GPS receivers and navigation systems.
-- `GCS` - [Ground Control Software](https://docs.uavos.com/gcs/index).
-- `AP` - Onboard Autopilot.
-- `PLD` - Onboard Payload.
-- `VCP` - [Virtual Comm Port](https://docs.uavos.com/fw/vcp).
+## What a message looks like
 
-### Structure
+![The parts of a message](assets/diagrams/nmea.svg)
 
-- `Start marker`: Each message begins with a dollar sign (`$`).
-- `Talker ID`: a two-character code that identifies the device sending the message:
-  - `AP` for Autopilot.
-  - `GC` for Ground Control.
-  - `PL` for Payload.
-  - `AX` for auxiliary control device (a dedicated payload PC).
-- `Message ID`: characters specifying the type of data in the message:
-  - `D#` for data values. The `#` sign is a placeholder for dataset number. Data contains a comma separated list of field values (floating point numbers) defined in the Data Set of the corresponding number (`#`).
-  - `S#` for serial data. Data contains a hexadecimal encoded data array. The sign `#` is a placeholder for serial port ID number.
-- `Data Fields`: Comma-separated fields containing the actual data (e.g., coordinates, time, etc.). Empty fields indicate missing data. Can be just one field (f.ex. For serial data).
-- `Checksum` (optional): An asterisk (`*`) followed by a two-character code used for error checking (not all messages have this).
-- `Terminator`: The message ends with a carriage return (`CR`) and line feed (`LF`), or just with `LF`.
-  
-### Key points
+| Part | In the example | What it is |
+| --- | --- | --- |
+| Start | `$` | Every message begins with it |
+| Sender | `AP` | Who sends the message |
+| Type | `D2` | What is inside |
+| Fields | `1.2,3.4,0.1,0.4` | The data, with commas between them. An empty field means there is no data |
+| Checksum | `*66` | A code to find errors, two characters after `*`. It can be left out |
+| End | not visible | CR and LF, or only LF |
 
-- Messages are limited to 400 characters, including the start/end markers.
-- Data is in ASCII format for readability.
-- Checksums, when included, help ensure data integrity during transmission. Checksums can be omitted.
+A message is not longer than 400 characters.
 
-### Message examples
+| Sender | Who it is |
+| --- | --- |
+| `AP` | Autopilot |
+| `GC` | Ground Control |
+| `PL` | Payload |
+| `AX` | Payload computer on the ground |
 
-- `$GCD1,000000.000,1948.5555,1,10131.1111,2,1,08,0.5,45.0,3,4.8,5,0000,0000`
-  
-Telemetry data sent by GCS to the Auxiliary Payload PC. The list of values is defined in the data set number 1.
+## Two types of data
 
-- `$APD2,1.2,3.4,0.1,0.4,99,25987.1`
+| Type | What is inside |
+| --- | --- |
+| `D` and a number | Values: altitude, speed, angles. The number says which set of values it is, you agree on the sets beforehand |
+| `S` and a number | Bytes for a device, written as hexadecimal digits. The number is the port of the autopilot, [VCP](../fw/vcp.md) |
 
-Data values which are sent by AP to PLD. The list of data fields corresponds to data set number 2.
+## Examples
 
-- `$PLS54,0A0BF3040506070809`
+| Message | What it means |
+| --- | --- |
+| `$GCD1,55.75,37.61,120.5` | Ground Control sends the values of set 1 to the payload computer |
+| `$APD2,1.2,3.4,0.1,0.4` | The autopilot sends the values of set 2 to the payload |
+| `$PLS54,0A0BF3040506070809` | The payload sends 9 bytes to the ground through port 54 |
+| `$APS54,01020304050607` | The autopilot gives the payload 7 bytes that came from the ground through port 54 |
 
-PLD sends this packet to AP to transmit arbitrary data to the ground. The VCP number 54 is transparently forwarded to GCS and available as a physical serial port on the GCS PC or via UDP. The mapping between VCP ID 54 and physical port is done by the GCS. I.e. The physical port on the ground will transmit 9 bytes (0A0BF3040506070809). Moreover, the GCS can forward the data to the auxiliary payload control computer as-is (NMEA), and it is configurable.
-
-- `$APS54,01020304050607`
-
-AP sends this packet to PLD to transmit arbitrary data to the payload which was received via physical serial port on the GCS PC or via UDP (received 7 bytes 01020304050607). The 54 is the VCP ID number and is configured on the GCS PC. Moreover, this message can be forwarded to PLD as-is, without any processing, and it is configurable.
+On the ground the bytes of a port come out of a serial or a network port of the computer. It is set
+up in [VCP forwarding](plugins/vcpforwarding.md).

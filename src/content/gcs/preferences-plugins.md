@@ -70,4 +70,4 @@ The reason is written in the console. The most frequent ones:
 | There is no version for this Ground Control | Ask the author to release one |
 | It is already installed | Remove it first |
 
-To make a plugin of your own, see [user plugins](user-plugins.md).
+To make a plugin of your own, see [Making a plugin](plugins.md).

@@ -1,61 +1,59 @@
-# HTTP Server
+# HTTP server
 
-The GCS app has built-in HTTP server (listening on port **9280**).
+Ground Control has a small web server inside. With it another program, a script or just a browser
+can read the values of the vehicle and send commands. The server is on by default, port **9280**.
 
-Server capabilities include:
+![A program and Ground Control](assets/diagrams/http.svg)
 
-* Provide datalink stream to other GCS components;
-* Control any particular Mandala variable;
-* Execute JavaScript commands;
-* Reply requested Mandala variable value;
-* [Google Earth](http://earth.google.com) real-time flight visualization and analysis of telemetry data;
+Open [http://127.0.0.1:9280](http://127.0.0.1:9280) on the computer with Ground Control. If a page
+with the version of the program appears, the server works. From another computer write its address
+instead of `127.0.0.1`.
 
-To see the server welcome message - start the GCS and open this link in browser: [`http://127.0.0.1:9280`](http://127.0.0.1:9280)
+To turn the server off, open **Datalink**, **Server** and turn off **HTTP server**. Other
+[ground stations](datalink.md#several-ground-stations) connect through it too, and they will be
+disconnected.
 
-## Multiple GCS operation
+> [!WARNING]
+> There is no password. Everyone who can reach this computer over the network can send commands to
+> the vehicle. Use the server only in a network you trust, and a VPN over the internet.
 
-The GCS can connect remotely to another GCS datalink through TCP connection. Each GCS instance creates server and accepts external connections.
+## Read values
 
-When GCS finds another server in local network, it appears under menu `Preferences/Datalink/Remote servers` and can be used for datalink connection. Moreover, the direct connection could be set-up with the `Preferences/Datalink/Local Ports`.
+Add `/mandala` to the address, and after the `?` sign the names of the values, with `&` between them.
+The answer is XML. The names are the same as in the [Mandala](plugins/mandalatree.md) window, and the
+values are of the vehicle that is selected in the program.
 
-## VPN Support
+| Address after `http://127.0.0.1:9280` | What you get |
+| --- | --- |
+| `/mandala` | All the values received from the vehicle |
+| `/mandala?est.att.roll` | The roll |
+| `/mandala?est.att.roll&est.pos.altitude` | The roll and the altitude |
+| `/mandala?descr&est.att.roll` | The roll with a description |
 
-Datalink server has the capability to establish connection through internet with another GCS.
+The same from a terminal:
 
-Two or more GCS interfaces could be connected to one or more datalink modems. the connection requires **static ip**, thus VPN connection is recommended.
+```bash
+curl "http://127.0.0.1:9280/mandala?est.att.roll&est.pos.altitude"
+```
 
-To request for online support for tuning or troubleshooting, [contact us](../contacts.md) to receive credentials to access our network.
+## Send commands
 
-## Mandala control
+Try these in the [simulator](sim.md) first: a real vehicle obeys them at once.
 
-The HTTP server will accept any request beginning with `/mandala`. The request parameters are following `?` char, and are optional. Several request parameters can be combined in one request and separated by the `&` sign.
+| Address after `http://127.0.0.1:9280` | What happens |
+| --- | --- |
+| `/mandala?cmd.pos.altitude=1000` | The vehicle is told to go to 1000 m |
+| `/mandala?cmd.proc.mode=proc_mode_TAKEOFF` | The take-off mode is turned on |
+| `/mandala?scr=btn_BRAKE()` | Runs a JavaScript command, here the brakes are turned on or off |
 
-The following parameters are accepted:
+After `scr=` you can write any command that works in the [Terminal](plugins/terminal.md). The ready
+ones, such as `btn_BRAKE()`, are in the file
+[gcs.js](https://github.com/uavos/apx-gcs/blob/main/resources/scripts/gcs.js).
 
-* `<variable name>` - will return it's value, f.ex. `?ctr.str.brake`;
-* `<variable name>=<value>` - will set the new value and send it to UAV;
-* `descr` - variables will be returned with their descriptions;
-* `scr=<JS script>` - will evaluate JS script in the application context;
+## Google Earth
 
-For example, assuming you run GCS on the local machine, the following requests are valid:
+Google Earth can show the view from the vehicle and follow it. Add a network link with the address
+`http://127.0.0.1:9280/kml` and turn on **Chase cam view**. The view is updated every second.
 
-* [http://127.0.0.1:9280/mandala](http://127.0.0.1:9280/mandala) - will return xml list of all variables and their current values;
-* [http://127.0.0.1:9280/mandala?descr](http://127.0.0.1:9280/mandala?descr) - same as above, but will include descriptions;
-* [http://127.0.0.1:9280/mandala?descr&cmd.pos.altitude&est.att.roll](http://127.0.0.1:9280/mandala?descr&md.pos.altitude&est.att.roll) - will return only two values specified, with descriptions;
-* [http://127.0.0.1:9280/mandala?cmd.pos.altitude=1000&est.att.roll](http://127.0.0.1:9280/mandala?cmd.pos.altitude=1000&est.att.roll) - will set commanded altitude to 1km and return current values;
-* [http://127.0.0.1:9280/mandala?cmd.proc.mode=proc_mode_TAKEOFF](http://127.0.0.1:9280/mandala?cmd.proc.mode=proc_mode_TAKEOFF) - this will change current mode to TAKEOFF procedure;
-* [http://127.0.0.1:9280/mandala?scr=cmd.proc.mode=proc_mode_EMG](http://127.0.0.1:9280/mandala?scr=cmd.proc.mode=proc_mode_EMG) - will execute a JS script to change current mode to manual control;
-* [http://127.0.0.1:9280/mandala?scr=ctr.str.brake=trigger(ctr.str.brake,0,1)](http://127.0.0.1:9280/mandala?scr=ctr.str.brake=trigger(ctr.str.brake,0,1)) - toggle parking brakes by script;
-* [http://127.0.0.1:9280/mandala?scr=btn_BRAKE()](http://127.0.0.1:9280/mandala?scr=btn_BRAKE()) - toggle parking brakes by calling function defined in [`gcs.js`](https://github.com/uavos/apx-gcs/blob/main/resources/scripts/gcs.js);
-
-## Google Earth Visualization
-
-Add the following link to Google Earth:
-
-`http://<IP address of GCS machine>:9280/kml`
-
-.. i.e. if you run both the GCS and GoogleEarth on the same machine, use:
-
-`http://127.0.0.1:9280/kml`
-
-![GoogleEarth Visualization](assets/httpservice/googleearth.png)
+The other two items of the link, the flight path and the flight plan, are empty in the present
+version.

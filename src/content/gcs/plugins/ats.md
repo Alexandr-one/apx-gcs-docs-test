@@ -10,6 +10,8 @@ turns after it. You need a ground station with a rotating antenna for it.
 
 ![ATS menu](../assets/plugins/ats.webp)
 
+![How ATS works](../assets/diagrams/ats.svg)
+
 ## Turn it on
 
 1. Press **Tools**, the dot grid button at the top right, and choose **ATS**.

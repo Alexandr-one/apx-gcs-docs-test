@@ -1,108 +1,63 @@
-# Contributing to APX GCS
+# Building from the source
 
-Welcome to the APX Ground Control Software project! We appreciate your interest in contributing to this open-source UAV control system.
+You need this to change the program itself, to make a plugin in C++, or to run Ground Control on a
+system without a ready package. To just use the program, [download it](install.md).
 
-## How to Contribute
+## What to install
 
-### Reporting Issues
+| Tool | Version |
+| --- | --- |
+| [Qt](https://www.qt.io) | The release is built with 6.12 |
+| [CMake](https://cmake.org) | 3.19 or newer |
+| [Ninja](https://ninja-build.org), a C++ compiler, git | Any recent |
+| Python 3 with `jinja2`, `simplejson`, `pyyaml`, `networkx` | Any recent |
+| [GStreamer](https://gstreamer.freedesktop.org) | For the video |
 
-- Use GitHub Issues to report bugs or request features
-- Include detailed information about your environment and steps to reproduce
-- Provide logs, screenshots, or code examples when relevant
-- Check existing issues before creating new ones
+The full list for Linux with the exact names of the packages is in the
+[Dockerfile](https://github.com/uavos/apx-gcs/blob/main/Dockerfile). The releases are built with it.
 
-### Submitting Pull Requests
-
-1. Fork the repository
-2. Create a feature branch from `main`
-3. Make your changes with clear commit messages
-4. Ensure all tests pass
-5. Submit a pull request with detailed description
-
-### Code Style Guidelines
-
-- Follow existing code patterns and conventions
-- Use descriptive variable and function names
-- Include comments for complex logic
-- Maintain consistent formatting
-- Write unit tests for new functionality
-
-## Development Setup
-
-### Prerequisites
-
-- Qt6 development tools (minimum 6.5)
-- CMake 3.19 or higher
-- Ninja build system
-- Python3 for build scripts
-- Git for version control
-
-### Building the Project
+## Build and start
 
 ```bash
 git clone --recurse-submodules https://github.com/uavos/apx-gcs.git
 cd apx-gcs
-cmake -H. -Bbuild -G Ninja
+cmake -B build -G Ninja
 cmake --build build
+./build/out/bin/gcs
 ```
 
-## Code Structure
+The word `--recurse-submodules` is important, without it a part of the code is missing.
 
-### Core Modules
+To build a version you have, not the newest code, choose its tag before `cmake`:
 
-- `src/lib/ApxCore/` - Core data model and communication protocols  
-- `src/lib/ApxData/` - Data handling and storage components
-- `src/lib/ApxFw/` - Firmware management functionality
-- `src/lib/ApxGcs/` - GCS-specific application logic
+```bash
+git checkout release-11.2.33
+git submodule update --init --recursive
+```
 
-### Plugin Architecture
+An AppImage or a DMG, the same as on the download page, is made with
+`cmake --build build --target deploy_package`.
 
-The system uses a plugin-based architecture that allows extending functionality without modifying core code.
+### In Docker
 
-## Testing
+On Linux you can take a ready image with all the tools and install nothing:
 
-We encourage contributors to write tests for new features:
+```bash
+docker pull uavos/apx-gcs-linux:latest
+make docker-run
+```
 
-- Unit tests for core components
-- Integration tests for plugin systems  
-- UI tests where applicable
-- Regression tests to prevent breaking changes
+You get into a terminal inside the image, run the two `cmake` commands there.
 
-## Documentation
+## Send your change
 
-All contributions should include updated documentation:
+1. Make a copy of the repository on GitHub, **Fork**.
+2. Make a branch from `main` and change the code. One branch is for one thing.
+3. Start the program and check your change, best of all in the [simulation](sim.md).
+4. Open a pull request. Write what was wrong and how it works now.
 
-- Code comments for new functions/methods
-- API documentation for public interfaces
-- User guides for new features
-- Architecture documentation for significant changes
+## Report an error
 
-## Community Guidelines
-
-### Code of Conduct
-
-This project follows the standard open-source community guidelines:
-
-- Be respectful and considerate
-- Focus on constructive feedback
-- Help others learn and grow
-- Follow project maintainers' decisions
-
-### Communication
-
-- Use GitHub Issues for discussions
-- Engage with the community through pull requests
-- Ask questions in appropriate channels
-- Share your experiences and improvements
-
-## License
-
-By contributing to this project, you agree that your contributions will be licensed under the MIT license included in the repository.
-
-## Questions?
-
-If you have any questions about contributing or development, please:
-
-1. Check existing issues and documentation
-2. Open a new issue for clarification
-3. Reach out through GitHub discussions
+Open [Issues](https://github.com/uavos/apx-gcs/issues) and check whether the error is already there.
+In a new one write the version of the program, the system, and what to do to see the error. Attach the
+log from `Documents/UAVOS/Logs`.

@@ -46,7 +46,7 @@ On the onboard network and between [nodes](../hw/index.md) the data is synchroni
 
 Some special mandala fields are synchronized by [bundles](https://github.com/uavos/apx-lib/blob/main/mandala/MandalaBundles.h). This happens when to have atomic data packages is required. F.ex., for IMU sensors data packages or to set commanded position vector (lat,lon).
 
-The fields beyond `cmd.env` group do not have any value associated with them, but are used as UIDs of data packets to implement different [protocols](../gcs/protocols.md) for data transfer.
+The fields beyond `cmd.env` group do not have any value associated with them, but are used as UIDs of data packets to implement different [protocols](../gcs/architecture.md) for data transfer.
 
 ## Data structure
 

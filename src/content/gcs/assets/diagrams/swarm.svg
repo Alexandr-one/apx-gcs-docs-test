@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 210" width="900" height="210" role="img"><title>The master sends its flight data to Ground Control, which passes it to the other vehicles</title><defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2b6cb0"/></marker></defs><rect width="900" height="210" fill="#fff"/>
+<line x1="554" y1="105" x2="716" y2="37" stroke="#2b6cb0" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#h)"/>
+<line x1="554" y1="105" x2="716" y2="105" stroke="#2b6cb0" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#h)"/>
+<line x1="554" y1="105" x2="716" y2="173" stroke="#2b6cb0" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#h)"/>
+<line x1="194" y1="105" x2="346" y2="105" stroke="#2b6cb0" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#h)"/>
+<rect x="10" y="69" width="180" height="72" rx="10" fill="#0f2a44" stroke="#0f2a44" stroke-width="2"/>
+<text x="100.0" y="102.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#fff" text-anchor="middle">Master</text>
+<text x="100.0" y="124.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#c9d8e8" text-anchor="middle">you control it</text>
+<rect x="350" y="69" width="200" height="72" rx="10" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
+<text x="450.0" y="102.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0f2a44" text-anchor="middle">Ground Control</text>
+<text x="450.0" y="124.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7b" text-anchor="middle">Swarm is on</text>
+<rect x="720" y="10" width="170" height="54" rx="10" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
+<text x="805.0" y="43.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0f2a44" text-anchor="middle">Vehicle 2</text>
+<rect x="720" y="78" width="170" height="54" rx="10" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
+<text x="805.0" y="111.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0f2a44" text-anchor="middle">Vehicle 3</text>
+<rect x="720" y="146" width="170" height="54" rx="10" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
+<text x="805.0" y="179.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0f2a44" text-anchor="middle">Vehicle 4</text>
+<text x="270.0" y="95.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7b" text-anchor="middle">speed, altitude</text>
+</svg>

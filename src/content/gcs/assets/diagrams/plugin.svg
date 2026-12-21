@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 200" width="900" height="200" role="img"><title>A QML file goes to the Plugins folder at once, a C++ plugin is built first</title><defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2b6cb0"/></marker></defs><rect width="900" height="200" fill="#fff"/>
+<line x1="174" y1="46" x2="426" y2="88" stroke="#2b6cb0" stroke-width="2.5" marker-end="url(#h)"/>
+<line x1="174" y1="154" x2="231" y2="154" stroke="#2b6cb0" stroke-width="2.5" marker-end="url(#h)"/>
+<line x1="369" y1="154" x2="426" y2="114" stroke="#2b6cb0" stroke-width="2.5" marker-end="url(#h)"/>
+<line x1="634" y1="100" x2="706" y2="100" stroke="#2b6cb0" stroke-width="2.5" marker-end="url(#h)"/>
+<rect x="10" y="10" width="160" height="72" rx="10" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
+<text x="90.0" y="43.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0f2a44" text-anchor="middle">QML</text>
+<text x="90.0" y="65.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7b" text-anchor="middle">a text file</text>
+<rect x="10" y="118" width="160" height="72" rx="10" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
+<text x="90.0" y="151.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0f2a44" text-anchor="middle">C++</text>
+<text x="90.0" y="173.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7b" text-anchor="middle">source code</text>
+<rect x="235" y="118" width="130" height="72" rx="10" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
+<text x="300.0" y="160.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0f2a44" text-anchor="middle">Build</text>
+<rect x="430" y="64" width="200" height="72" rx="10" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
+<text x="530.0" y="97.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0f2a44" text-anchor="middle">Plugins folder</text>
+<text x="530.0" y="119.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7b" text-anchor="middle">Documents/UAVOS</text>
+<rect x="710" y="64" width="180" height="72" rx="10" fill="#0f2a44" stroke="#0f2a44" stroke-width="2"/>
+<text x="800.0" y="97.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#fff" text-anchor="middle">Ground Control</text>
+<text x="800.0" y="119.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#c9d8e8" text-anchor="middle">loads at the start</text>
+</svg>

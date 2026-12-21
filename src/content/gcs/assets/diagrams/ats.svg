@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 130" width="900" height="130" role="img"><title>The vehicle sends its position, Ground Control passes it to the antenna, which turns after the vehicle</title><defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2b6cb0"/></marker></defs><rect width="900" height="130" fill="#fff"/>
+<line x1="207.33333333333334" y1="68.0" x2="349.33333333333337" y2="68.0" stroke="#2b6cb0" stroke-width="2.5" marker-end="url(#h)"/>
+<line x1="550.6666666666667" y1="68.0" x2="692.6666666666667" y2="68.0" stroke="#2b6cb0" stroke-width="2.5" marker-end="url(#h)"/>
+<rect x="10.0" y="32" width="193.33333333333334" height="72" rx="10" fill="#0f2a44" stroke="#0f2a44" stroke-width="2"/>
+<text x="106.66666666666667" y="74.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#fff" text-anchor="middle">Vehicle</text>
+<text x="278.33333333333337" y="58.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7b" text-anchor="middle">position</text>
+<rect x="353.33333333333337" y="32" width="193.33333333333334" height="72" rx="10" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
+<text x="450.00000000000006" y="65.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0f2a44" text-anchor="middle">Ground Control</text>
+<text x="450.00000000000006" y="87.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7b" text-anchor="middle">ATS is on</text>
+<text x="621.6666666666667" y="58.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7b" text-anchor="middle">where to look</text>
+<rect x="696.6666666666667" y="32" width="193.33333333333334" height="72" rx="10" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
+<text x="793.3333333333334" y="65.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0f2a44" text-anchor="middle">Antenna</text>
+<text x="793.3333333333334" y="87.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7b" text-anchor="middle">turns after it</text>
+</svg>

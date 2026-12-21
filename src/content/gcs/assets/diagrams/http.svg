@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 130" width="900" height="130" role="img"><title>A program asks Ground Control for a value and gets the answer; a command goes to the vehicle</title><defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2b6cb0"/></marker></defs><rect width="900" height="130" fill="#fff"/>
+<line x1="194" y1="48" x2="396" y2="48" stroke="#2b6cb0" stroke-width="2.5" marker-end="url(#h)"/>
+<line x1="396" y1="84" x2="194" y2="84" stroke="#2b6cb0" stroke-width="2.5" marker-end="url(#h)"/>
+<line x1="604" y1="48" x2="726" y2="48" stroke="#2b6cb0" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#h)"/>
+<line x1="726" y1="84" x2="604" y2="84" stroke="#2b6cb0" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#h)"/>
+<rect x="10" y="25" width="180" height="80" rx="10" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
+<text x="100.0" y="62.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0f2a44" text-anchor="middle">Your program</text>
+<text x="100.0" y="84.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7b" text-anchor="middle">browser, script</text>
+<rect x="400" y="25" width="200" height="80" rx="10" fill="#0f2a44" stroke="#0f2a44" stroke-width="2"/>
+<text x="500.0" y="62.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#fff" text-anchor="middle">Ground Control</text>
+<text x="500.0" y="84.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#c9d8e8" text-anchor="middle">port 9280</text>
+<rect x="730" y="25" width="160" height="80" rx="10" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
+<text x="810.0" y="71.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0f2a44" text-anchor="middle">Vehicle</text>
+<text x="295.0" y="38.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7b" text-anchor="middle">what is the roll?</text>
+<text x="295.0" y="104.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7b" text-anchor="middle">-7.2 deg</text>
+<text x="665.0" y="38.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7b" text-anchor="middle">commands</text>
+<text x="665.0" y="104.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7b" text-anchor="middle">values</text>
+</svg>

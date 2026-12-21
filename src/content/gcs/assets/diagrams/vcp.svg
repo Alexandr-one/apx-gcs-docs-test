@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 130" width="900" height="130" role="img"><title>The device on board is connected to its program through the autopilot and Ground Control</title><defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2b6cb0"/></marker></defs><rect width="900" height="130" fill="#fff"/>
+<line x1="177.0" y1="68.0" x2="245.0" y2="68.0" stroke="#2b6cb0" stroke-width="2.5" marker-start="url(#h)" marker-end="url(#h)"/>
+<line x1="416.0" y1="68.0" x2="484.0" y2="68.0" stroke="#2b6cb0" stroke-width="2.5" marker-start="url(#h)" marker-end="url(#h)"/>
+<line x1="655.0" y1="68.0" x2="723.0" y2="68.0" stroke="#2b6cb0" stroke-width="2.5" marker-start="url(#h)" marker-end="url(#h)"/>
+<rect x="10.0" y="32" width="163.0" height="72" rx="10" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
+<text x="91.5" y="65.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0f2a44" text-anchor="middle">Device</text>
+<text x="91.5" y="87.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7b" text-anchor="middle">on board</text>
+<text x="211.0" y="58.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7b" text-anchor="middle">cable</text>
+<rect x="249.0" y="32" width="163.0" height="72" rx="10" fill="#0f2a44" stroke="#0f2a44" stroke-width="2"/>
+<text x="330.5" y="65.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#fff" text-anchor="middle">Autopilot</text>
+<text x="330.5" y="87.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#c9d8e8" text-anchor="middle">VCP port</text>
+<text x="450.0" y="58.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7b" text-anchor="middle">radio</text>
+<rect x="488.0" y="32" width="163.0" height="72" rx="10" fill="#0f2a44" stroke="#0f2a44" stroke-width="2"/>
+<text x="569.5" y="65.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#fff" text-anchor="middle">Ground Control</text>
+<text x="569.5" y="87.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#c9d8e8" text-anchor="middle">forwarding is on</text>
+<text x="689.0" y="58.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7b" text-anchor="middle">port</text>
+<rect x="727.0" y="32" width="163.0" height="72" rx="10" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
+<text x="808.5" y="65.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0f2a44" text-anchor="middle">Its program</text>
+<text x="808.5" y="87.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7b" text-anchor="middle">on your computer</text>
+</svg>

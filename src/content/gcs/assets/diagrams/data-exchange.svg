@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 270" width="900" height="270" role="img"><title>Your device, the autopilot, Ground Control and your program exchange data</title><defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2b6cb0"/></marker></defs><rect width="900" height="270" fill="#fff"/>
+<rect x="10" y="10" width="385" height="250" rx="14" fill="#f3f6fa" stroke="#c5d0dc" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="505" y="10" width="385" height="250" rx="14" fill="#f3f6fa" stroke="#c5d0dc" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="179" y1="136" x2="231" y2="136" stroke="#2b6cb0" stroke-width="2.5" marker-start="url(#h)" marker-end="url(#h)"/>
+<line x1="379" y1="136" x2="521" y2="136" stroke="#2b6cb0" stroke-width="2.5" stroke-dasharray="7 6" marker-start="url(#h)" marker-end="url(#h)"/>
+<line x1="679" y1="124" x2="731" y2="98" stroke="#2b6cb0" stroke-width="2.5" marker-start="url(#h)" marker-end="url(#h)"/>
+<line x1="679" y1="150" x2="731" y2="192" stroke="#2b6cb0" stroke-width="2.5" marker-start="url(#h)" marker-end="url(#h)"/>
+<text x="28" y="38" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#5b6b7b" text-anchor="start">On board</text>
+<text x="523" y="38" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#5b6b7b" text-anchor="start">On the ground</text>
+<rect x="35" y="100" width="140" height="72" rx="10" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
+<text x="105.0" y="133.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0f2a44" text-anchor="middle">Your device</text>
+<text x="105.0" y="155.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7b" text-anchor="middle">camera, sensor</text>
+<rect x="235" y="100" width="140" height="72" rx="10" fill="#0f2a44" stroke="#0f2a44" stroke-width="2"/>
+<text x="305.0" y="142.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#fff" text-anchor="middle">Autopilot</text>
+<rect x="525" y="100" width="150" height="72" rx="10" fill="#0f2a44" stroke="#0f2a44" stroke-width="2"/>
+<text x="600.0" y="142.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#fff" text-anchor="middle">Ground Control</text>
+<rect x="735" y="55" width="140" height="72" rx="10" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
+<text x="805.0" y="88.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0f2a44" text-anchor="middle">Your program</text>
+<text x="805.0" y="110.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7b" text-anchor="middle">or a browser</text>
+<rect x="735" y="165" width="140" height="72" rx="10" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
+<text x="805.0" y="198.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0f2a44" text-anchor="middle">Second</text>
+<text x="805.0" y="220.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7b" text-anchor="middle">ground station</text>
+<text x="450.0" y="126.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7b" text-anchor="middle">radio</text>
+</svg>

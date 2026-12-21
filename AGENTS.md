@@ -27,6 +27,8 @@ built from the Markdown kept in this repository. README.md says how it is run an
   `[the radio](../hw/com.md)`): the site turns it into the address. A link to the source
   code is a full link to the repository on GitHub.
 - A picture goes to the `assets` folder of the section and is referenced by a relative path.
+- The diagrams of the Ground Control pages are drawn by `python3 screens-src/diagrams/draw.py` into
+  `src/content/gcs/assets/diagrams/`: add a function there, all of them keep one style.
 - Notes are written as `> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]`,
   `> [!CAUTION]`; diagrams as a `mermaid` code block.
 - Keep the Liquid tags the old pages use (`{{ site.time }}`, `{% include ... %}`) as they are.

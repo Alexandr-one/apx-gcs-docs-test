@@ -7,6 +7,8 @@ group: Tools
 Swarm makes several vehicles fly after one of them, the master. You control only the master, and the
 ground control passes its flight commands to all the others.
 
+![How Swarm works](../assets/diagrams/swarm.svg)
+
 ## Turn it on
 
 1. Connect all the vehicles and check that they are in the list of vehicles.

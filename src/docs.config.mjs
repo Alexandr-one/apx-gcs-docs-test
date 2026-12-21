@@ -74,19 +74,10 @@ export const sections = [
       },
       { title: 'Plugins', auto: 'plugins' },
       { title: 'Simulation', pages: ['sim', 'sim-ex'] },
-      { title: 'Data exchange', pages: ['nmea', 'altnav', 'httpservice', 'scriptcompiler'] },
+      { title: 'Data exchange', pages: ['data-exchange', 'httpservice', 'scriptcompiler', 'altnav', 'nmea'] },
       {
         title: 'Development',
-        pages: [
-          'architecture',
-          'plugins',
-          'user-plugins',
-          'protocols',
-          'mandala',
-          'database',
-          'api',
-          'contributing',
-        ],
+        pages: ['development', 'plugins', 'architecture', 'contributing'],
       },
       // a page that is not listed is still built and shows up under "More"
     ],

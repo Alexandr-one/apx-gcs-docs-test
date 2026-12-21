@@ -8,6 +8,8 @@ A device on board, for example a payload, often has its own program for the comp
 connects them through the radio link of the vehicle, as if the device was plugged into your
 computer. VCP means *virtual communication port*, it is a port of the autopilot the device uses.
 
+![How a port is forwarded](../assets/diagrams/vcp.svg)
+
 Press **Tools**, the dot grid button at the top right, and choose **VCP forwarding**. There are two ways to connect, **Serial** and **UDP**:
 
 ![Serial forwarding](../assets/plugins/vcp.webp)

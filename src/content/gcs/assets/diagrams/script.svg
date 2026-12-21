@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 92" width="900" height="92" role="img"><title>The text of the script is compiled in Ground Control and uploaded to the autopilot</title><defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2b6cb0"/></marker></defs><rect width="900" height="92" fill="#fff"/>
+<line x1="201.0" y1="46.0" x2="237.0" y2="46.0" stroke="#2b6cb0" stroke-width="2.5" marker-end="url(#h)"/>
+<line x1="432.0" y1="46.0" x2="468.0" y2="46.0" stroke="#2b6cb0" stroke-width="2.5" marker-end="url(#h)"/>
+<line x1="663.0" y1="46.0" x2="699.0" y2="46.0" stroke="#2b6cb0" stroke-width="2.5" marker-end="url(#h)"/>
+<rect x="10.0" y="10" width="187.0" height="72" rx="10" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
+<text x="103.5" y="43.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0f2a44" text-anchor="middle">Your text</text>
+<text x="103.5" y="65.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7b" text-anchor="middle">C++</text>
+<rect x="241.0" y="10" width="187.0" height="72" rx="10" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
+<text x="334.5" y="43.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0f2a44" text-anchor="middle">Compiler</text>
+<text x="334.5" y="65.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7b" text-anchor="middle">on the computer</text>
+<rect x="472.0" y="10" width="187.0" height="72" rx="10" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
+<text x="565.5" y="43.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0f2a44" text-anchor="middle">Unit Parameters</text>
+<text x="565.5" y="65.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7b" text-anchor="middle">press Upload</text>
+<rect x="703.0" y="10" width="187.0" height="72" rx="10" fill="#0f2a44" stroke="#0f2a44" stroke-width="2"/>
+<text x="796.5" y="43.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#fff" text-anchor="middle">Autopilot</text>
+<text x="796.5" y="65.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#c9d8e8" text-anchor="middle">runs the script</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 92" width="900" height="92" role="img"><title>Vehicle, datalink, protocol, Mandala, plugins</title><defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2b6cb0"/></marker></defs><rect width="900" height="92" fill="#fff"/>
+<line x1="154.8" y1="46.0" x2="190.8" y2="46.0" stroke="#2b6cb0" stroke-width="2.5" marker-start="url(#h)" marker-end="url(#h)"/>
+<line x1="339.6" y1="46.0" x2="375.6" y2="46.0" stroke="#2b6cb0" stroke-width="2.5" marker-start="url(#h)" marker-end="url(#h)"/>
+<line x1="524.4000000000001" y1="46.0" x2="560.4000000000001" y2="46.0" stroke="#2b6cb0" stroke-width="2.5" marker-start="url(#h)" marker-end="url(#h)"/>
+<line x1="709.2" y1="46.0" x2="745.2" y2="46.0" stroke="#2b6cb0" stroke-width="2.5" marker-start="url(#h)" marker-end="url(#h)"/>
+<rect x="10.0" y="10" width="140.8" height="72" rx="10" fill="#0f2a44" stroke="#0f2a44" stroke-width="2"/>
+<text x="80.4" y="52.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#fff" text-anchor="middle">Vehicle</text>
+<rect x="194.8" y="10" width="140.8" height="72" rx="10" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
+<text x="265.20000000000005" y="43.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0f2a44" text-anchor="middle">Datalink</text>
+<text x="265.20000000000005" y="65.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7b" text-anchor="middle">bytes</text>
+<rect x="379.6" y="10" width="140.8" height="72" rx="10" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
+<text x="450.0" y="43.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0f2a44" text-anchor="middle">Protocol</text>
+<text x="450.0" y="65.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7b" text-anchor="middle">packets</text>
+<rect x="564.4000000000001" y="10" width="140.8" height="72" rx="10" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
+<text x="634.8000000000001" y="43.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0f2a44" text-anchor="middle">Mandala</text>
+<text x="634.8000000000001" y="65.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7b" text-anchor="middle">values</text>
+<rect x="749.2" y="10" width="140.8" height="72" rx="10" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
+<text x="819.6" y="43.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0f2a44" text-anchor="middle">Plugins</text>
+<text x="819.6" y="65.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7b" text-anchor="middle">the screen</text>
+</svg>

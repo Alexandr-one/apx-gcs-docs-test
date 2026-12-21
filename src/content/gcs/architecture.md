@@ -1,83 +1,61 @@
-# System Architecture
+# How it works inside
 
-## Overview
+Ground Control is written in C++ and QML with the [Qt 6](https://www.qt.io) library. The core of the
+program is small: it keeps the values and the connection. Almost everything you see is
+[plugins](plugins.md).
 
-The APX Ground Control Software (GCS) is a modular, cross-platform application designed for unmanned aerial vehicle (UAV) command and control. Built on Qt6 with C++ and QML, it provides a flexible framework for UAV operations with extensible plugin architecture.
+## The way of the data
 
-## High-Level Components
+![The way of the data in the program](assets/diagrams/architecture.svg)
 
-### Core Modules
+| Part | What it does | In the program |
+| --- | --- | --- |
+| Datalink | Receives and sends the bytes: a serial port, a network, Bluetooth | [Datalink](datalink.md) |
+| Protocol | Turns the bytes into values and back. The protocol of APX vehicles is `papx`, and it is a plugin too | [Datalink Inspector](plugins/datalinkinspector.md) shows its packets |
+| Mandala | The tree of all the values of a vehicle. Every vehicle has its own | [Mandala](plugins/mandalatree.md) |
+| Windows and plugins | Show the values and send the commands | Everything on the screen |
 
-- **ApxCore**: Provides fundamental data structures and communication protocols
-- **ApxData**: Handles data management and storage operations  
-- **ApxFw**: Firmware-related functionality and updates
-- **ApxGcs**: GCS-specific application logic and UI components
+For a vehicle that speaks another language you write a new protocol. The base classes are in
+[ApxData/Protocols](https://github.com/uavos/apx-gcs/tree/main/src/lib/ApxData/Protocols), and the
+example is [PApx](https://github.com/uavos/apx-gcs/tree/main/src/Plugins/Protocols/PApx).
 
-### Application Structure
+## Fact
 
+The main brick of the program is `Fact`. It is one item of a tree: it has a name, a title, a value
+and children. A setting, a menu, a button, a value of the vehicle are all facts. When a value
+changes, everything that shows it is updated by itself.
+
+You can see the whole tree in the [System tree](plugins/treefacts.md) window. From JavaScript a fact
+is available by its path, for example in the [Terminal](plugins/terminal.md):
+
+```js
+apx.fleet.current.mandala.est.att.roll.value
 ```
-src/
-├── main/              # Main application entry point
-├── lib/               # Core libraries
-│   ├── ApxCore/       # Core data model and communication
-│   ├── ApxData/       # Data handling and storage
-│   ├── ApxFw/         # Firmware management
-│   └── ApxGcs/        # GCS application logic
-└── Plugins/           # Extensible plugin system
-```
 
-## Communication Architecture
+## Source code
 
-### Data Flow
+| Folder | What is there |
+| --- | --- |
+| `src/main` | The start of the program and the main window |
+| `src/lib/ApxCore` | Facts, settings, the loading of plugins |
+| `src/lib/ApxData` | Mandala, protocols, the database |
+| `src/lib/ApxGcs` | Vehicles, missions, datalink, telemetry |
+| `src/lib/ApxFw` | Firmware packages |
+| `src/lib/ApxApp` | Plugins and updates from GitHub |
+| `src/Plugins` | All the plugins |
+| `shared` | The code shared with the autopilot, a separate repository [apx-lib](https://github.com/uavos/apx-lib) |
 
-1. **Hardware Interface**: Serial/USB communication with UAVs
-2. **Protocol Layer**: Abstraction layer for different communication protocols  
-3. **Data Model**: Fact-based data structure (using Mandala pattern)
-4. **UI Layer**: QML-based user interface components
-5. **Plugin System**: Extensible functionality through plugins
+## Files of the user
 
-### Protocol Abstraction
+Everything is in `Documents/UAVOS`:
 
-The system supports multiple communication protocols through a plugin architecture:
+| Folder | What is there |
+| --- | --- |
+| `Storage` | Flight records and two SQLite databases: `storage.db` and `nodes.db` with the settings of vehicles |
+| `Missions`, `Configs` | Files of missions and settings |
+| `Preferences` | Settings of the program's panels |
+| `Plugins`, `Scripts` | Your plugins and onboard scripts |
+| `Logs` | Logs, useful when you report an error |
 
-- Serial communication
-- TCP/IP connections  
-- NMEA protocol support
-- Custom UAV protocols
-
-## Plugin System
-
-The GCS uses a flexible plugin architecture that allows extending functionality without modifying core code:
-
-### Plugin Types
-
-- **Communication Plugins**: Handle different connection types
-- **Data Processing Plugins**: Process telemetry data  
-- **UI Plugins**: Extend user interface capabilities
-- **Mission Plugins**: Handle mission planning and execution
-
-### Plugin Integration
-
-Plugins are dynamically loaded at runtime, providing:
-
-- Easy extension without recompilation
-- Version compatibility handling
-- Runtime plugin management
-
-## Data Model Architecture
-
-The system uses a Fact-based data model pattern (Mandala) for consistent data handling:
-
-### Key Concepts
-
-- **Facts**: Atomic data elements with type information
-- **Fact Trees**: Hierarchical organization of facts  
-- **Fact Properties**: Metadata and validation rules
-- **Fact Events**: Change notifications and callbacks
-
-This architecture enables:
-
-- Consistent data representation across components
-- Easy data binding in UI layer
-- Extensible data types
-- Real-time data synchronization
+If a folder with the version in its name exists, such as `Plugins.11.2.33`, the program of that version
+uses it instead of the usual one. This way two versions can work on one computer.

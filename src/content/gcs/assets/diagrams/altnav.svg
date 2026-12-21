@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 290" width="900" height="290" role="img"><title>The navigation device talks to a script on board, the script to the flight control</title><defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2b6cb0"/></marker></defs><rect width="900" height="290" fill="#fff"/>
+<rect x="10" y="10" width="590" height="270" rx="14" fill="#f3f6fa" stroke="#c5d0dc" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="690" y="10" width="200" height="270" rx="14" fill="#f3f6fa" stroke="#c5d0dc" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="204" y1="100" x2="286" y2="100" stroke="#2b6cb0" stroke-width="2.5" marker-start="url(#h)" marker-end="url(#h)"/>
+<line x1="424" y1="100" x2="446" y2="100" stroke="#2b6cb0" stroke-width="2.5" marker-start="url(#h)" marker-end="url(#h)"/>
+<line x1="355" y1="144" x2="355" y2="181" stroke="#2b6cb0" stroke-width="2.5" marker-start="url(#h)" marker-end="url(#h)"/>
+<line x1="589" y1="220" x2="701" y2="220" stroke="#2b6cb0" stroke-width="2.5" stroke-dasharray="7 6" marker-start="url(#h)" marker-end="url(#h)"/>
+<line x1="790" y1="181" x2="790" y2="144" stroke="#2b6cb0" stroke-width="2.5" marker-start="url(#h)" marker-end="url(#h)"/>
+<text x="28" y="38" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#5b6b7b" text-anchor="start">Vehicle</text>
+<text x="708" y="38" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#5b6b7b" text-anchor="start">Ground</text>
+<rect x="30" y="60" width="170" height="80" rx="10" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
+<text x="115.0" y="97.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0f2a44" text-anchor="middle">Navigation device</text>
+<text x="115.0" y="119.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7b" text-anchor="middle">finds the position</text>
+<rect x="290" y="60" width="130" height="80" rx="10" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
+<text x="355.0" y="97.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0f2a44" text-anchor="middle">Script</text>
+<text x="355.0" y="119.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7b" text-anchor="middle">yours</text>
+<rect x="450" y="60" width="135" height="80" rx="10" fill="#0f2a44" stroke="#0f2a44" stroke-width="2"/>
+<text x="517.5" y="97.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#fff" text-anchor="middle">Flight control</text>
+<text x="517.5" y="119.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#c9d8e8" text-anchor="middle">checks, flies</text>
+<rect x="290" y="185" width="295" height="70" rx="10" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
+<text x="437.5" y="226.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0f2a44" text-anchor="middle">Radio of the autopilot</text>
+<rect x="705" y="60" width="170" height="80" rx="10" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
+<text x="790.0" y="106.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#0f2a44" text-anchor="middle">Payload operator</text>
+<rect x="705" y="185" width="170" height="70" rx="10" fill="#0f2a44" stroke="#0f2a44" stroke-width="2"/>
+<text x="790.0" y="217.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" fill="#fff" text-anchor="middle">Ground Control</text>
+<text x="790.0" y="239.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#c9d8e8" text-anchor="middle">with a plugin</text>
+<text x="245.0" y="90.0" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6b7b" text-anchor="middle">serial port</text>
+</svg>
