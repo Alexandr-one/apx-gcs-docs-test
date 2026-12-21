@@ -40,17 +40,22 @@ export const sections = [
     groups: [
       {
         title: 'Getting started',
-        pages: [
-          'install',
-          // a page for every version, the newest first
-          'whatsnew-11-2-33',
-          'whatsnew-11-2-32',
-          'whatsnew-11-2-31',
-          'whatsnew-11-2-30',
-          'whatsnew-11-2-29',
-          'whatsnew-11-2-28',
-          'whatsnew-11-2-27',
-          'whatsnew-11-2-26',
+        pages: ['install'],
+        subgroups: [
+          {
+            title: 'Releases',
+            // a page for every version, the newest first
+            pages: [
+              'whatsnew-11-2-33',
+              'release-11-2-32',
+              'release-11-2-31',
+              'release-11-2-30',
+              'release-11-2-29',
+              'release-11-2-28',
+              'release-11-2-27',
+              'release-11-2-26',
+            ],
+          },
         ],
       },
       {

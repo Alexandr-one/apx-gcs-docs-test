@@ -1,4 +1,4 @@
-# What's new in 11.2.27
+# Release 11.2.27
 
 Released on August 15, 2026. [Download](https://github.com/uavos/apx-gcs/releases/tag/release-11.2.27) it for Linux or macOS.
 

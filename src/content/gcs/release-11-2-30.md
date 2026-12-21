@@ -1,4 +1,4 @@
-# What's new in 11.2.30
+# Release 11.2.30
 
 Released on October 6, 2026. [Download](https://github.com/uavos/apx-gcs/releases/tag/release-11.2.30) it for Linux or macOS.
 
