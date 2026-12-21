@@ -38,7 +38,7 @@ export const sections = [
     icon: 'monitor',
     groups: [
       { title: 'Getting started', pages: ['install', 'whatsnew'] },
-      { title: 'Main window', pages: ['numbers'] },
+      { title: 'Main window', pages: ['efis', 'datalink', 'numbers'] },
       { title: 'Simulation', pages: ['sim', 'sim-ex'] },
       { title: 'Data exchange', pages: ['nmea', 'altnav', 'httpservice', 'scriptcompiler'] },
       {
