@@ -6,7 +6,7 @@ landing:
   headline: Plan the mission, fly it, look at it again
   lead: The operator software of the APX Autopilot. Mission planning on the map, live telemetry, configuration of the vehicle and simulation in one application for Linux and macOS. Open source and free to download.
   shot: assets/screens/main.webp
-  alt: The main window of APX Ground Control in flight, with a mission on the map and the radar of the aircraft nearby
+  alt: The main window of APX Ground Control in flight, with the flight instruments, the commands, the messages and a mission on the map
   actions:
     - label: Download
       icon: download

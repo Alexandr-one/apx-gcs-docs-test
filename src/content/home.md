@@ -5,8 +5,8 @@ landing:
   eyebrow: UAVOS™ flight control
   headline: One autopilot for every vehicle you build
   lead: APX is a complete flight control system for unmanned vehicles from under 15 kg to 4,000 kg take-off weight. Onboard avionics, firmware and open-source ground control software, working as one.
-  image: assets/hero.jpg
-  alt: A tandem-wing solar high-altitude platform above the clouds
+  image: assets/hero-helicopter.jpg
+  alt: An unmanned helicopter in flight in front of a forested hillside
   actions:
     - label: Does it fit my vehicle?
       href: '#fit'
