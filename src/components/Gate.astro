@@ -1,0 +1,111 @@
+---
+// The sign-in window of a test copy: login and password from `access` of src/docs.config.mjs.
+// GitHub Pages gives out only files, so the check is made in the browser. It keeps out casual
+// visitors, it is no protection: the text of the pages is still in their source.
+// The page is hidden by `class="locked"` of <html>; Base.astro removes it in <head> when the
+// browser has signed in before.
+import { site } from '../docs.config.mjs';
+---
+
+<form class="gate" id="gate" data-key={site.access} data-pagefind-ignore>
+  <p class="title">Sign in</p>
+  <p class="about">This is a test copy of the documentation.</p>
+  <label>Login <input name="login" autocomplete="username" autocapitalize="none" required /></label>
+  <label>
+    Password <input name="password" type="password" autocomplete="current-password" required />
+  </label>
+  <p class="wrong" role="alert"></p>
+  <button class="btn" type="submit">Sign in</button>
+  <noscript>JavaScript is needed to sign in.</noscript>
+</form>
+
+<script>
+  const gate = document.querySelector<HTMLFormElement>('#gate')!;
+  const root = document.documentElement;
+  if (root.classList.contains('locked')) gate.querySelector('input')!.focus();
+  gate.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = new FormData(gate);
+    const text = `${String(data.get('login')).trim().toLowerCase()}:${data.get('password')}`;
+    const sum = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    const key = [...new Uint8Array(sum)].map((b) => b.toString(16).padStart(2, '0')).join('');
+    if (key !== gate.dataset.key) {
+      gate.querySelector('.wrong')!.textContent = 'Wrong login or password.';
+      gate.querySelector<HTMLInputElement>('[name=password]')!.select();
+      return;
+    }
+    localStorage.setItem('docs-access', key);
+    // loaded again: diagrams are not drawn right on a hidden page
+    location.reload();
+  });
+</script>
+
+<style is:global>
+  html.locked body {
+    background: var(--navy);
+    min-height: 100vh;
+  }
+
+  html.locked body > :not(#gate),
+  html:not(.locked) #gate {
+    display: none !important;
+  }
+</style>
+
+<style>
+  .gate {
+    background: var(--white);
+    color: var(--ink);
+    border-radius: var(--radius-2);
+    gap: 0.9rem;
+    width: min(100% - 2rem, 24rem);
+    margin: 2rem auto;
+    padding: 1.6rem;
+    display: grid;
+  }
+
+  .title {
+    font-size: var(--step-1);
+    font-weight: 700;
+  }
+
+  .about {
+    color: var(--ink-2);
+    font-size: var(--step--1);
+    margin-top: -0.6rem;
+  }
+
+  label {
+    font-size: var(--step--1);
+    font-weight: 600;
+    gap: 0.35rem;
+    display: grid;
+  }
+
+  input {
+    font: inherit;
+    font-weight: 400;
+    font-size: 1rem;
+    color: var(--ink);
+    background: var(--white);
+    border: 1px solid var(--line-2);
+    border-radius: var(--radius);
+    padding: 0.6rem 0.75rem;
+  }
+
+  .wrong {
+    color: #b3261e;
+    font-size: var(--step--1);
+  }
+
+  .wrong:empty {
+    display: none;
+  }
+
+  .btn {
+    color: var(--white);
+    background: var(--navy);
+    justify-content: center;
+    cursor: pointer;
+  }
+</style>

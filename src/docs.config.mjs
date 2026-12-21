@@ -20,6 +20,10 @@ export const site = {
   company: 'https://www.uavos.com',
   // A test copy must not get into search engines. Set to false on the real site.
   noindex: true,
+  // The sign-in window of a test copy: SHA-256 of `login:password`, made by
+  //   printf 'login:password' | sha256sum
+  // Set to null on the real site: no window then.
+  access: '2176e16a27e3dbb1faba44ba279b4021041842ffd4e85784558abe77f2c4a7fb',
 };
 
 // Sections of the top menu.

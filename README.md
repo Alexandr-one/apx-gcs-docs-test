@@ -86,6 +86,10 @@ GitHub Pages.
 While `noindex` is set in `src/docs.config.mjs` the pages ask search engines not to index them:
 this is a test copy.
 
+`access` in the same file turns on the sign-in window. It is checked in the browser, because GitHub
+Pages gives out only files: it stops casual visitors, but the text is still in the source of the pages.
+On the real site set `noindex` to `false` and `access` to `null`.
+
 ## Not carried over from apx-docs
 
 - the subscription form (`/subscribe`, a third party mailing service) and Google Analytics;

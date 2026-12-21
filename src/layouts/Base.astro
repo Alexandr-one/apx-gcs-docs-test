@@ -5,6 +5,7 @@ import '../styles/docs.css';
 import ReleaseBar from '../components/ReleaseBar.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Gate from '../components/Gate.astro';
 import { href, site } from '../lib/nav';
 
 interface Props {
@@ -21,14 +22,22 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class:list={{ locked: site.access }}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {site.noindex && <meta name="robots" content="noindex, nofollow" />}
+    {site.noindex && <meta name="robots" content="noindex, nofollow, noarchive, noimageindex" />}
+    {
+      site.access && (
+        <script is:inline define:vars={{ access: site.access }}>
+          if (localStorage.getItem('docs-access') === access)
+            document.documentElement.classList.remove('locked');
+        </script>
+      )
+    }
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href={`${href()}favicon.ico`} sizes="32x32" />
     <link rel="icon" href={`${href()}favicon.svg`} type="image/svg+xml" />
@@ -40,6 +49,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={canonical} />
   </head>
   <body>
+    {site.access && <Gate />}
     <a class="skip" href="#main">Skip to content</a>
     <ReleaseBar />
     <Header current={current} />
