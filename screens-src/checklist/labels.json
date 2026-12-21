@@ -1,0 +1,46 @@
+{
+  "window": {
+    "size": 17,
+    "labels": [
+      {
+        "text": "Steps",
+        "at": [
+          180,
+          430
+        ],
+        "to": [
+          170,
+          345
+        ]
+      },
+      {
+        "text": "Who does the check",
+        "at": [
+          640,
+          112
+        ],
+        "to": [
+          800,
+          72
+        ]
+      },
+      {
+        "text": "Answer to go to the next step",
+        "at": [
+          600,
+          535
+        ],
+        "to": [
+          470,
+          476
+        ]
+      }
+    ],
+    "crop": [
+      0,
+      0,
+      935,
+      585
+    ]
+  }
+}

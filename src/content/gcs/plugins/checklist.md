@@ -4,161 +4,151 @@ group: Tools
 
 # Checklist
 
-Aircraft check procedure driven by a Markdown file with embedded JS snippets.
+The plugin leads the operator through the checks before a flight, step by step. A step can show a
+picture, read the values of the vehicle, ask a question and pass by itself when everything is in
+order. No step can be skipped unnoticed, and every check is written to a file.
 
-Procedures are the `*.md` files in `<Documents>/UAVOS/Checklists/`. The file is picked by
-the callsign of the current unit: its name must be the beginning of the callsign, case
-insensitive (`Borey-123` opens `borey.md`; when several names match the first one by name
-is used). While a procedure exists and the check can be started, a Checklist button is
-shown in the task bar; it opens the window with the procedure. No file, no button.
+![The window of the checklist](../assets/checklist/window.webp)
 
-A plugin may carry procedures in its resources. While it is loaded, it adds their folder to
-the `ui.checklists` list:
+## How to go through it
 
-```qml
-AppPlugin {
-    Component.onCompleted: ui.checklists = (ui.checklists || []).concat("qrc:/<Name>/checklists")
-}
+1. Select the vehicle and switch it to **TAXI**. The checklist button, a clipboard with a tick,
+   appears in the row above the map. Press it.
+2. Enter your name. Without a name the check does not start.
+3. Choose a camera if you want a photo after every step, or press **No camera**.
+4. Press **Start** and do what the steps say.
+
+| Button | When it is there | What it does |
+| --- | --- | --- |
+| Retry | The step has failed | Does the step again |
+| Continue | The step has failed | Goes on. The whole check will be marked as failed |
+| Repeat step | You opened a passed step | Does it again and returns to the current one |
+
+At the end you see **CHECK PASSED** or **CHECK FAILED**. If you close the window earlier, the check is
+stopped.
+
+There is no button? Look at three things: there is a checklist for this vehicle, the vehicle is on
+the ground in TAXI, and sending commands is allowed (**Read only** is off in [Datalink](../datalink.md)).
+
+## The record of the check
+
+Every check makes its own folder in `Documents/UAVOS/Checklists`. The date, the vehicle and the name
+of the operator are in the name of the folder. Inside are a text file with every step, answer and
+the time, and the photos, if the camera was on.
+
+## Make your own checklist
+
+A checklist is a text file in `Documents/UAVOS/Checklists`. Its name says which vehicle it is for:
+`borey.md` is opened for the vehicles `Borey`, `Borey-123` and so on. Capital letters do not matter.
+
+```md
+# Preflight check
+
+What the operator reads before the start.
+
+## Outside inspection
+
+Walk around the aircraft. The hatches are closed.
+The propeller has no cracks.
+
+## Pitot tube
+
+Take the cover off and look at the holes.
+
+![](pictures/pitot.png)
 ```
 
-The folders of plugins are looked up first, in the order of the list, the user's folder
-after them. So the procedure of a plugin goes before the user's file for the same callsign,
-and the units the plugin has no procedure for keep the files of the user's folder. The
-tooltip of the Checklist button names the file in use (`:/<Name>/checklists/...` for a
-procedure of a plugin). The records are always written to `<Documents>/UAVOS/Checklists/`.
+`#` is the name of the checklist, `##` begins a new step. The text under it is shown to the operator.
+A step like this has one button, **Confirm**.
 
-The check is started on the ground only: the button and **Start** are available while the
-unit is in TAXI, not in the air (`cmd.ins.inair`, `est.sys.mode`) and the uplink is enabled;
-otherwise the window names the reason. A running check is never interrupted by the engine:
-mode changes and the takeoff are left to the procedure (its steps switch EMG, RPV, TAKEOFF
-themselves, and may end the check with the launch). A procedure that must keep the aircraft
-on the ground while it runs blocks the takeoff itself (see the guard example below). The
-main layout flag `checklistAuto` (set by the lite
-profile, `resources/layouts/lite/GroundControl.qml`) opens the checklist by itself when
-the unit enters TAXI; the stock layout only shows the button.
+A picture is taken from the folder of the checklist. Several pictures in a row, without empty lines
+between them, are turned over with arrows.
 
-Every check is recorded. The window opens with the start page: the operator enters their
-full name (mandatory, nothing starts without it) and answers the camera question - picks
-one of the video inputs and agrees, or declines; the name and the answer are the first
-lines of the record.
-The record is the folder `<Documents>/UAVOS/Checklists/<run>/`, `<run>` in the telemetry
-file name style plus the operator (`261030_1304_08119W4-BOREY-Ivanov_I_I`): `<run>.log`
-gets a timestamped line for
-everything that happens (start, each step started/passed/failed with its message, answers,
-form values, info messages, `step.log` notes, snapshots, the result), and `<run>-NNN.jpg` is
-the camera snapshot taken after every step when the camera is on. Step starts, results and
-`step.log` notes also go to the telemetry file as msg events (src `gcs/checklist`).
+To see the changes, close the window of the checklist and open it again.
 
-Steps run strictly in order: the current step is highlighted, only the steps already
-reached can be opened, none can be skipped. A failed step is retried with **Retry** or
-passed over with **Continue**, a passed step is repeated with **Repeat step** (the check
-returns to the current step afterwards). A running step offers no restart button of its
-own: the script adds one when it makes sense (`restart: true` in `step.ask`). Closing the
-window aborts the check.
+## Steps that check by themselves
 
-Files, loaded in stages so that nothing exists before it is needed:
+Add a script in JavaScript to the step. This one waits up to 10 seconds until the battery gives 20 V,
+and shows the voltage meanwhile:
 
-- `ChecklistPlugin.qml` - stage 1, always present: finds the procedure file of the current
-  unit and loads the launcher while one exists;
-- `ChecklistLauncher.qml` - stage 2, the task bar button; loads the checklist on press;
-- `Checklist.qml` - stage 3, the engine and its window, destroyed when the window is closed.
-  Reachable from QML and scripts as `ui.checklist` (`phase`, `result`) while open; `result`
-  is `""` until the check has finished, then `"passed"` (every step ok) or `"failed"`;
-- `ChecklistRecord.qml` - the record of a run: folder, text log, snapshots;
-  `ChecklistCamera.qml` - the snapshot camera (QtMultimedia), `ui/ChecklistCameraPage.qml`
-  the consent page;
-- `ChecklistParser.js` - the Markdown parser, `parse(text)` returns
-  `{title, intro, steps: [{title, body, code}]}`;
-- `ui/` - the window and its widgets. The window shows what the engine exposes
-  (`doc`, `results`, `buttons`, `form`, `message`) and knows nothing about Markdown;
-  colors and sizes are in `ui/ChecklistTheme.qml`, button kinds in `ui/ChecklistButton.qml`.
+````md
+## Battery
 
-Markdown format, nothing else is parsed:
+Turn on the power. The voltage must be 20 V or more.
 
-- `# Title` - procedure title, the text below it is the description;
-- `## Step` - a step, the text below it is shown to the operator;
-- `{{expression}}` is replaced by the value of the JS expression, evaluated in the global
-  scope. Everything is expanded when the procedure is loaded, and an expression that cannot
-  be evaluated yet is kept as typed; the step body is expanded again when the step becomes
-  current, so it sees whatever the scripts of the earlier steps have declared - any variable
-  or function, not just a config object (an error at that point is shown in place). Titles
-  are not re-expanded, dynamic values belong in the body or in `step.info`;
-- a ```` ```js ```` block in a step is the step script. All scripts run in the global scope
-  of the GCS JS engine, the same as the Terminal console (`cmd.proc.mode`, `sns.pwr.vsys`,
-  `apx`...): what a step declares stays visible to the following steps, so thresholds and
-  helpers used by several steps are declared in the first step that needs them, and a value
-  chosen in one step (`mode = answer`) can be checked in a later one (`if(mode === ...)`). Names of
-  GCS globals are write-protected; a top-level `return` is not allowed. The script uses the
-  global `step` object:
-  - `step.ask(["A", {text: "B", kind: "danger"}], function(answer){})` - buttons for the
-    operator; kind picks the color: ok (default), primary, danger, warn, neutral;
-    `{text: "Restart", kind: "warn", restart: true}` restarts the step instead of
-    calling the handler; `when: function(values){}` shows the button only while the
-    condition is true - `values` are the live values of the form on screen, re-checked
-    on every edit (without a form the condition sees `{}` and is checked once);
-  - `step.restart()` - run the step from the beginning;
-  - `step.form({"Label": field}, function(values, button){}, buttons)` - form fields, one
-    per label, in the order written; a field is a text input (`"Label": "default"`), a
-    drop-down (`{select: ["a", "b"], value: "a"}`) or a checkbox (`{checkbox: true}`);
-    `values` holds the entered strings, a checkbox comes back as a bool. `buttons`
-    (optional) replace the stock **Apply**: the same descriptors as in `step.ask`, the
-    pressed one submits the form and comes to the handler as the second argument, and
-    its `when(values)` condition follows the fields as the operator edits them - so a
-    button shown only when every checkbox is ticked is
-    `{text: "Done", when: function(v){ return v["A"] && v["B"] }}`;
-  - `step.poll(function(){ return cond }, seconds, then)` - wait for a condition,
-    timeout fails the step, `then` is optional (default: pass);
-  - `step.info("text")` - live message under the description;
-  - `step.log("text")` - note recorded into the telemetry file (a `msg` event with
-    src `gcs/checklist`) while telemetry is recording; not shown in the console;
-  - `step.cleanup(function(){})` - called when the step ends for any reason;
-  - `step.watch("cmd.proc.stage", function(value, fact){})` - subscribe to the changes of a
-    mandala variable of the current unit. Unlike everything else here the subscription
-    belongs to the check, not to the step: it stays after the step and after the check has
-    finished, until **Start** is pressed again or the window is closed, and moves to the
-    new unit when another one is selected. One handler per variable: watching it again
-    replaces the handler (so a restarted step does not subscribe twice), no handler removes
-    it. A handler that returns `true` is called again every second until it returns anything
-    else - for a command that must be repeated until the aircraft obeys;
-  - `step.pass(msg)` / `step.fail(msg)` - finish the step; a script that returns
-    with nothing pending passes.
-
-A step without a script shows a single Confirm button.
-
-Images: `![alt](url)` in the step body is shown below the text, centered; a relative
-path is relative to the procedure file folder. Adjacent image lines (nothing between
-them, not even a blank line) make a slider - one image at a time with left/right
-arrows and a position counter; image lines separated by a blank line stay separate:
-
-    ![](one.png)
-    ![](two.png)   <- a slider of two
-
-    ![](one.png)
-
-    ![](two.png)   <- two separate images
-
-Blocking the takeoff until the check has passed: the aircraft reports the progress of the
-takeoff in `cmd.proc.stage` and ignores what is written there, the takeoff is cancelled with
-`cmd.proc.action = proc_action_reset` (the CANCEL button). So a guard watches the stage and
-the mode, and cancels every takeoff attempt whatever started it (button, shortcut, joystick,
-another GCS). It is a cancellation, not a lock: the aircraft has already entered the first
-stage by the time the cancel command reaches it. Declared in the first step:
-
-````
 ```js
-function takeoffGuard() {
-    if (cmd.proc.mode !== proc_mode_TAKEOFF || cmd.proc.stage <= 0) return false
-    if (ui.checklist.result === "passed") return false
+step.poll(function(){
+    step.info("Voltage: " + sns.pwr.vsys.toFixed(1) + " V")
+    return sns.pwr.vsys >= 20
+}, 10)
+```
+````
+
+This one asks the operator:
+
+````md
+## Pitot tube
+
+Take the cover off and look at the holes.
+
+```js
+step.ask(["Clean", {text: "Damaged", kind: "danger"}], function(answer){
+    if(answer === "Clean") step.pass("the tube is clean")
+    else step.fail("replace the tube")
+})
+```
+````
+
+The names of the values are the same as in the [Mandala](mandalatree.md) window.
+
+| Command | What it does |
+| --- | --- |
+| `step.ask(buttons, function)` | Shows buttons and gives the answer to the function |
+| `step.form(fields, function, buttons)` | Shows fields to fill in: a text, a list, a tick |
+| `step.poll(condition, seconds, function)` | Waits for the condition. The step fails if the time is over, 0 means wait forever |
+| `step.info(text)` | Shows a message under the text of the step |
+| `step.log(text)` | Writes a line to the record |
+| `step.pass(text)`, `step.fail(text)` | Finishes the step |
+| `step.restart()` | Begins the step again |
+| `step.cleanup(function)` | Is called when the step ends for any reason, to turn off what was turned on |
+| `step.watch(name, function)` | Is called at every change of the value, until the window is closed |
+
+Every button has a color, `kind`: `ok` is green, `primary` blue, `danger` red, `warn` orange,
+`neutral` grey. With `restart: true` the button begins the step again. With `when` it appears only
+when the form is filled in as needed:
+
+```js
+step.form({
+    "Battery number": "",
+    "Wind": {select: ["calm", "up to 5 m/s", "stronger"]},
+    "The hatches are closed": {checkbox: false},
+}, function(values){
+    step.pass("battery " + values["Battery number"])
+}, [{
+    text: "Done",
+    when: function(v){ return v["The hatches are closed"] }
+}])
+```
+
+What one script has declared is seen by the scripts of the next steps. A value can be put into the
+text of a step too: `{{sns.pwr.vsys}}`.
+
+## Do not let the vehicle take off before the check
+
+Put this into the script of the first step. While the window is open, every attempt to take off is
+cancelled until the check has passed:
+
+```js
+function takeoffGuard(){
+    if(cmd.proc.mode !== proc_mode_TAKEOFF) return false
+    if(cmd.proc.stage <= 0) return false
+    if(ui.checklist.result === "passed") return false
     cmd.proc.action = proc_action_reset
-    console.warn("takeoff cancelled: the checklist is not passed")
-    step.log("takeoff cancelled: the checklist is not passed")
-    return true   // repeat every second until the stage is back to 0
+    return true   // repeat every second until the takeoff is cancelled
 }
 step.watch("cmd.proc.stage", takeoffGuard)
 step.watch("cmd.proc.mode", takeoffGuard)
 ```
-````
 
-The guard works from the step that declares it until the window is closed, a failed check
-included; a procedure with a step that launches the aircraft lets the takeoff through with
-its own flag instead of `result`. Closing the window removes the guard.
+It is not a lock: the command reaches the vehicle a moment after the takeoff has begun, and it works
+only while the window of the checklist is open.

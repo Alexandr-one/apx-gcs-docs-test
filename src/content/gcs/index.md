@@ -60,10 +60,11 @@ landing:
           text: The map with the vehicle and its mission, the flight instruments, the numbers that matter and the list of vehicles on the air. Warnings of the autopilot are read out loud.
           points:
             - Several vehicles on one station
+            - Aircraft nearby on the map, in a list and on a radar
             - Voice messages and alarm sounds
             - Keyboard shortcuts and joysticks for the commands
           image: assets/screens/flight.webp
-          alt: Several vehicles in flight on the map of one ground station
+          alt: The main window in flight with the instruments, the map and the list of the aircraft nearby
         - eyebrow: Planning
           icon: route
           title: Missions drawn on the map
@@ -114,7 +115,7 @@ landing:
             - Hardware in the loop scenarios with external sensors
             - Ready aircraft models for X-Plane on GitHub
           image: assets/screens/simulation.webp
-          alt: The Simulator menu with X-Plane selected
+          alt: A simulated flight in Ground Control and the same flight in X-Plane
           link:
             label: Simulation quickstart
             href: sim.md
@@ -123,7 +124,7 @@ landing:
           title: Checklists that check themselves
           text: A preflight procedure is a text file. Its steps read the vehicle data and pass by themselves when the condition is met, and every run is recorded.
           image: assets/screens/checklist.webp
-          alt: The checklist window at the pitot tube step, with a picture, the live airspeed and the buttons
+          alt: The checklist window at the pitot tube step, with a picture and the buttons
           link:
             label: Checklist
             href: plugins/checklist.md

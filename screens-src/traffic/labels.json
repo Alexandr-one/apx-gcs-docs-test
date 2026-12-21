@@ -1,0 +1,138 @@
+{
+  "map": {
+    "size": 23,
+    "labels": [
+      {
+        "text": "Aircraft around the vehicle",
+        "at": [
+          815,
+          240
+        ],
+        "to": [
+          985,
+          215
+        ]
+      },
+      {
+        "text": "Panels: list and radar",
+        "at": [
+          1360,
+          455
+        ],
+        "to": [
+          1508,
+          368
+        ]
+      },
+      {
+        "text": "Click an aircraft to see its data",
+        "at": [
+          430,
+          630
+        ],
+        "to": [
+          660,
+          585
+        ]
+      },
+      {
+        "text": "Border of an airspace",
+        "at": [
+          1330,
+          850
+        ],
+        "to": [
+          1290,
+          793
+        ]
+      }
+    ]
+  },
+  "radar": {
+    "size": 15,
+    "labels": [
+      {
+        "text": "Range",
+        "at": [
+          400,
+          60
+        ],
+        "to": [
+          486,
+          18
+        ]
+      },
+      {
+        "text": "Height above the vehicle, m",
+        "at": [
+          165,
+          165
+        ],
+        "to": [
+          262,
+          203
+        ]
+      },
+      {
+        "text": "All around or only ahead",
+        "at": [
+          190,
+          352
+        ],
+        "to": [
+          50,
+          322
+        ]
+      },
+      {
+        "text": "Your vehicle",
+        "at": [
+          420,
+          330
+        ],
+        "to": [
+          292,
+          310
+        ]
+      }
+    ]
+  },
+  "3d": {
+    "size": 20,
+    "labels": [
+      {
+        "text": "Where the aircraft may fly",
+        "at": [
+          230,
+          330
+        ],
+        "to": [
+          330,
+          200
+        ]
+      },
+      {
+        "text": "Where your vehicle may fly",
+        "at": [
+          410,
+          470
+        ],
+        "to": [
+          600,
+          330
+        ]
+      },
+      {
+        "text": "Your vehicle",
+        "at": [
+          830,
+          470
+        ],
+        "to": [
+          655,
+          430
+        ]
+      }
+    ]
+  }
+}

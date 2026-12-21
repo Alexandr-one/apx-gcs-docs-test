@@ -60,7 +60,11 @@ settings of the simulator before the start.
 ## Fly
 
 Press **TAKEOFF**, then **NEXT** to go to the next stage. The aircraft takes off, flies the
-waypoints and lands by itself. Press **Stop** in the menu of the simulator when you have finished.
+waypoints and lands by itself.
+
+![A simulated flight](assets/sim/flight.webp)
+
+Press **Stop** in the menu of the simulator when you have finished.
 
 ## Without X-Plane
 
