@@ -6,7 +6,7 @@ landing:
   headline: Plan the mission, fly it, look at it again
   lead: The operator software of the APX Autopilot. Mission planning on the map, live telemetry, configuration of the vehicle and simulation in one application for Linux and macOS. Open source and free to download.
   shot: assets/screens/main.webp
-  alt: The main window of APX Ground Control with a mission on the map and the terrain under it
+  alt: The main window of APX Ground Control in flight, with a mission on the map and the radar of the aircraft nearby
   actions:
     - label: Download
       icon: download
@@ -61,6 +61,7 @@ landing:
           points:
             - Several vehicles on one station
             - Aircraft nearby on the map, in a list and on a radar
+            - Video from the onboard camera, with recording
             - Voice messages and alarm sounds
             - Keyboard shortcuts and joysticks for the commands
           image: assets/screens/flight.webp
@@ -68,9 +69,8 @@ landing:
         - eyebrow: Planning
           icon: route
           title: Missions drawn on the map
-          text: Waypoints, runways, taxiways and points of interest are placed on the map and sent to the vehicle. The terrain under the route is known before the take-off.
+          text: Waypoints, runways, taxiways and points of interest are placed on the map and sent to the vehicle.
           points:
-            - Terrain elevation and safe altitude along the route
             - Map tiles cached for work without a network
             - Airspaces and geofences from KML and KMZ files
             - Named sites kept between the missions
@@ -79,6 +79,19 @@ landing:
           link:
             label: Mission planner
             href: plugins/missionplanner.md
+        - eyebrow: Terrain
+          icon: mountain
+          title: The ground under the route
+          text: The elevation map draws the profile of the terrain along the whole mission. A leg that passes too close to the ground is red on the map and on the chart.
+          points:
+            - Altitude of a waypoint set as a height above the ground
+            - Unsafe legs corrected automatically
+            - Works from files on the computer, without a network
+          image: assets/screens/elevation.webp
+          alt: A mission on the map and the terrain chart, a leg that meets a hill is red
+          link:
+            label: Elevation map
+            href: plugins/elevationmap.md
         - eyebrow: Analysis
           icon: chart-line
           title: Telemetry you can come back to
@@ -128,15 +141,6 @@ landing:
           link:
             label: Checklist
             href: plugins/checklist.md
-        - eyebrow: Payload
-          icon: video
-          title: Video from the vehicle
-          text: A low-latency picture from the onboard camera with the gimbal controls and recording.
-          image: assets/screens/video.webp
-          alt: A portable ground station with the live video of a vehicle at almost 15 km
-          link:
-            label: Video streaming
-            href: plugins/videostreaming.md
 
     - type: tiles
       eyebrow: Integration

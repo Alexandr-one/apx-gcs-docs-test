@@ -72,11 +72,15 @@ The **km** button at the top changes the units to nautical miles, feet and knots
 
 ## Radar
 
+The radar opens at the top right of the main window, in the place of the terminal.
+
+![Where the radar is](../assets/traffic/window.webp)
+
 Your vehicle is at the bottom and the direction of the flight is up. The numbers show how much
 higher or lower the aircraft is, the small arrow next to them shows if it climbs or descends. The
 blue arrow is the direction of its flight.
 
-![The radar](../assets/traffic/radar.webp)
+![The radar closer](../assets/traffic/radar.webp)
 
 A dangerous aircraft is a red square or a yellow circle, the others are white. Aircraft on the ground
 are not shown.

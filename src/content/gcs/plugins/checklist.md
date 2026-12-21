@@ -18,6 +18,8 @@ order. No step can be skipped unnoticed, and every check is written to a file.
 3. Choose a camera if you want a photo after every step, or press **No camera**.
 4. Press **Start** and do what the steps say.
 
+![The two windows before the check](../assets/checklist/start.webp)
+
 | Button | When it is there | What it does |
 | --- | --- | --- |
 | Retry | The step has failed | Does the step again |

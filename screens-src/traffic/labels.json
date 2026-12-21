@@ -98,39 +98,66 @@
     ]
   },
   "3d": {
-    "size": 20,
+    "size": 26,
     "labels": [
       {
         "text": "Where the aircraft may fly",
         "at": [
-          230,
-          330
+          340,
+          378
         ],
         "to": [
-          330,
-          200
+          440,
+          248
         ]
       },
       {
         "text": "Where your vehicle may fly",
         "at": [
-          410,
-          470
+          520,
+          518
         ],
         "to": [
-          600,
-          330
+          710,
+          378
         ]
       },
       {
         "text": "Your vehicle",
         "at": [
-          830,
-          470
+          940,
+          518
         ],
         "to": [
-          655,
-          430
+          765,
+          478
+        ]
+      }
+    ]
+  },
+  "window": {
+    "size": 24,
+    "labels": [
+      {
+        "text": "The radar, in the place of the terminal",
+        "at": [
+          1180,
+          455
+        ],
+        "to": [
+          1263,
+          330
+        ]
+      },
+      {
+        "text": "Opens the radar",
+        "at": [
+          1420,
+          520
+        ],
+        "to": [
+          1529,
+          366
         ]
       }
     ]

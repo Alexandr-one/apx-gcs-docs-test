@@ -1,46 +1,59 @@
 {
   "window": {
-    "size": 17,
+    "size": 20,
     "labels": [
       {
         "text": "Steps",
         "at": [
-          180,
-          430
+          285,
+          470
         ],
         "to": [
-          170,
-          345
+          275,
+          385
         ]
       },
       {
         "text": "Who does the check",
         "at": [
-          640,
-          112
+          745,
+          152
         ],
         "to": [
-          800,
-          72
+          905,
+          112
         ]
       },
       {
         "text": "Answer to go to the next step",
         "at": [
-          600,
-          535
+          705,
+          575
         ],
         "to": [
-          470,
-          476
+          575,
+          516
         ]
       }
-    ],
-    "crop": [
-      0,
-      0,
-      935,
-      585
+    ]
+  },
+  "start": {
+    "size": 22,
+    "labels": [
+      {
+        "text": "1. Enter your name",
+        "at": [
+          310,
+          42
+        ]
+      },
+      {
+        "text": "2. Choose a camera or go without it",
+        "at": [
+          946,
+          42
+        ]
+      }
     ]
   }
 }
