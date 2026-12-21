@@ -68,6 +68,7 @@ const tone = (b: any) => `section--${b.tone ?? tones[b.type]}`;
           loading="eager"
           fetchpriority="high"
           class="hero__img"
+          style={data.focus && `object-position: ${data.focus}`}
         />
         <div class="hero__shade" />
       </>

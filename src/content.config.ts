@@ -114,6 +114,8 @@ const landing = z.object({
   actions: z.array(action).optional(),
   // a photograph behind the hero
   image: z.string().optional(),
+  // the part of the photograph that is never cut off, as CSS object-position: `60% 0%`
+  focus: z.string().optional(),
   alt: z.string().optional(),
   // a screenshot beside the hero text; skipped while the file is not there
   shot: z.string().optional(),

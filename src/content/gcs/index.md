@@ -5,7 +5,8 @@ landing:
   eyebrow: APX Ground Control
   headline: Plan the mission, fly it, look at it again
   lead: 'The operator software of the APX Autopilot: mission planning, live telemetry, vehicle setup and simulation. Open source and free, for Linux and macOS.'
-  image: assets/hero-winter.webp
+  image: assets/hero-clouds.webp
+  focus: 60% 0%
   shot: assets/screens/main.webp
   alt: The main window of APX Ground Control in flight, with the flight instruments, the commands, the messages and a mission on the map
   actions:
