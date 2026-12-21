@@ -165,12 +165,8 @@
 }
 
 .callout__title {
-  font-size: var(--step--2);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--accent);
   font-weight: 650;
-  font-stretch: 125%;
 }
 
 .callout--tip {
@@ -198,6 +194,26 @@
 
 .prose table {
   width: max-content;
+}
+
+/* the same letters as in the text around: no capitals, no wide or small type */
+.prose th {
+  font-size: inherit;
+  font-stretch: 100%;
+  font-weight: 650;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+
+/* a table of many columns keeps the smaller type, to fit the page */
+.prose table:not(:has(th:nth-child(6))) {
+  font-size: inherit;
+}
+
+.prose table code {
+  font-family: inherit;
+  font-size: inherit;
 }
 
 /* ---------- search (Pagefind UI), dressed in the site tokens ---------- */
