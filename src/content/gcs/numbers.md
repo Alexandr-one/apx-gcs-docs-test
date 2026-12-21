@@ -4,7 +4,7 @@ Numbers are the small fields with live values in the main window: altitude, spee
 RPM, anything the vehicle sends. You choose what to show, and a number can change color and
 sound an alert when its value is wrong.
 
-![The numbers in the main window](assets/numbers/panels.webp)
+![The numbers of the instruments and the list of sets](assets/numbers/sets.webp)
 
 ## Where they are
 
@@ -23,6 +23,8 @@ sound an alert when its value is wrong.
 5. Enter a short **Title**, such as `ALT`.
 6. Press **Add**, then **Save** or **Select and save**.
 
+![A set of numbers](assets/numbers/set.webp)
+
 Nothing is kept until you save. To change a number, click it in the list. To change the order,
 drag the numbers. To delete one, open it and press **Remove**.
 
@@ -39,6 +41,8 @@ the file to move the set to another computer.
 
 ## Settings of a number
 
+![The settings of a number](assets/numbers/number.webp)
+
 | Setting | What it does |
 | --- | --- |
 | Binding | The value to show, chosen from the list |
@@ -52,6 +56,10 @@ the file to move the set to another computer.
 | Action | A command to run when the number is clicked |
 | Average | Shows the average instead of the current value, for values that jump |
 | Average window | How many seconds are averaged, 5 by default |
+
+The three colors on the numbers of the map:
+
+![Warning, alarm and advisory on the map](assets/numbers/colors.webp)
 
 If several conditions are true, the alarm goes first, then the warning, then the advisory.
 Warnings and alarms sound only while the vehicle is connected or a flight is replayed. With

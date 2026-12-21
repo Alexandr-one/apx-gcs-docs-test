@@ -1,8 +1,24 @@
 {
-  "panels": {"size": 30, "labels": [
-    {"text": "Numbers of the instruments", "at": [1130, 200], "to": [910, 110]},
-    {"text": "Add or change", "at": [1010, 290], "to": [846, 166]},
-    {"text": "Numbers of the map", "at": [560, 900], "to": [530, 1005]},
-    {"text": "Change", "at": [130, 930], "to": [226, 1010]}
+  "sets": {"size": 17, "labels": [
+    {"text": "Numbers", "at": [715, 40], "to": [801, 62]},
+    {"text": "1. Press the + button", "at": [860, 300], "to": [816, 143]},
+    {"text": "2. Choose a set", "at": [340, 235], "to": [477, 155]}
+  ]},
+  "set": {"size": 17, "labels": [
+    {"text": "Add a number", "at": [310, 85], "to": [444, 117]},
+    {"text": "Click a number to change it", "at": [270, 235], "to": [444, 212]},
+    {"text": "Save the set", "at": [500, 392], "to": [606, 360]}
+  ]},
+  "number": {"size": 17, "labels": [
+    {"text": "What to show", "at": [310, 120], "to": [445, 97]},
+    {"text": "When to warn", "at": [310, 240], "to": [445, 223]},
+    {"text": "Smooth the value", "at": [300, 335], "to": [445, 326]},
+    {"text": "The warning is on", "at": [690, 19], "to": [803, 41]}
+  ]},
+  "colors": {"size": 17, "labels": [
+    {"text": "Edit button", "at": [310, 315], "to": [405, 373]},
+    {"text": "Warning", "at": [480, 298], "to": [538, 369]},
+    {"text": "Alarm", "at": [800, 270], "to": [690, 369]},
+    {"text": "Advisory", "at": [865, 322], "to": [772, 370]}
   ]}
 }
