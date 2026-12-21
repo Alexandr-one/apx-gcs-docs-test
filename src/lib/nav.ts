@@ -8,6 +8,8 @@ export interface NavItem {
   title: string;
   href: string;
   badge?: string | null;
+  /** `order` of the front matter: plugin pages with it go first */
+  order?: number;
 }
 export interface NavGroup {
   title: string;
@@ -40,11 +42,12 @@ export const fileHref = (p: string) => `${base}${p.replace(/^\//, '')}`;
 export const PLUGIN_INDEX = 'gcs/plugin-reference';
 
 const words = (s: string) => s.replace(/([a-z])([A-Z])/g, (_, a, b) => `${a} ${b.toLowerCase()}`);
-const byTitle = (a: NavItem, b: NavItem) => a.title.localeCompare(b.title);
+const byTitle = (a: NavItem, b: NavItem) =>
+  (a.order ?? 100) - (b.order ?? 100) || a.title.localeCompare(b.title);
 
 export function getNav(): NavSection[] {
   const pages = getPages() as any[];
-  const item = (e: any): NavItem => ({ id: e.id, title: e.title, href: href(e.id), badge: e.badge });
+  const item = (e: any): NavItem => ({ id: e.id, title: e.title, href: href(e.id), badge: e.badge, order: e.fm.order });
 
   return (sections as any[]).map((s) => {
     const sec: NavSection = {

@@ -11,6 +11,8 @@ export const site = {
   // The source code of Ground Control: the links of the footer.
   repo: 'https://github.com/uavos/apx-gcs',
   branch: 'main',
+  // The latest release: the strip above the header. `notes` is the id of the page about it.
+  release: { version: '11.2.33', notes: 'gcs/whatsnew' },
   releases: 'https://github.com/uavos/apx-gcs/releases/latest',
   // An absolute link (/subscribe) to a page this site does not have goes to
   // the old documentation site.
@@ -35,7 +37,8 @@ export const sections = [
     title: 'Ground Control',
     icon: 'monitor',
     groups: [
-      { title: 'Getting started', pages: ['install'] },
+      { title: 'Getting started', pages: ['install', 'whatsnew'] },
+      { title: 'Main window', pages: ['numbers'] },
       { title: 'Simulation', pages: ['sim', 'sim-ex'] },
       { title: 'Data exchange', pages: ['nmea', 'altnav', 'httpservice', 'scriptcompiler'] },
       {

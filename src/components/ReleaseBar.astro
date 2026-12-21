@@ -1,0 +1,41 @@
+---
+// A strip above the header: the latest release, what is new in it and where to get it.
+// The version is `release` of src/docs.config.mjs.
+import { href, site } from '../lib/nav';
+
+const { version, notes } = site.release;
+---
+
+<aside class="release" aria-label="Latest release">
+  <div class="container">
+    <span>Latest version: <strong>Ground Control {version}</strong></span>
+    <a href={href(notes)}>What's new</a>
+    <a href={site.releases} rel="noopener">Download</a>
+  </div>
+</aside>
+
+<style>
+  .release {
+    background: var(--navy);
+    color: var(--on-dark);
+    font-size: var(--step--1);
+  }
+
+  .release .container {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.2rem 1.4rem;
+    padding-block: 0.55rem;
+    display: flex;
+  }
+
+  .release strong {
+    color: inherit;
+  }
+
+  .release a {
+    color: var(--white);
+    font-weight: 600;
+    text-underline-offset: 0.2em;
+  }
+</style>

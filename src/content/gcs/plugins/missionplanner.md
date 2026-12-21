@@ -1,5 +1,6 @@
 ---
 group: MapView
+order: 1
 ---
 
 # Mission Planner
@@ -44,6 +45,17 @@ Click the waypoint twice, or click it twice in the list on the left.
 
 Other objects are edited in the same way.
 
+## Several runways
+
+A mission can have two or more runways, for example a main one and a spare one. The autopilot
+uses the current runway. The dashed line from the last waypoint shows the way to the landing:
+
+- **blue** for the current runway;
+- **orange** for another runway, when you click it. So you can compare the ways before the
+  flight.
+
+To change the runway, click it twice and press **Set as current**.
+
 ## Checking the route
 
 The color of a line tells if the vehicle can fly it.
@@ -55,13 +67,39 @@ The color of a line tells if the vehicle can fly it.
 | Yellow | The leg is too short for a comfortable turn |
 | Red | The waypoint cannot be reached, or the leg crosses a no-fly zone |
 
-A no-fly zone is a geofence with the `deny` role.
+## Zones
+
+A geofence marks a zone on the map. It can be a circle, a polygon or a line, with a top and
+a bottom altitude. The **Role** sets what the zone is and its color:
+
+| Role | Color | Meaning |
+| --- | --- | --- |
+| `safe` | Green | A safe zone |
+| `deny` | Red | A no-fly zone, the route is checked against it |
+| `term` | Dark gray | A flight termination zone |
+| `aux` | Blue | An auxiliary zone |
 
 ![A route through a no-fly zone](../assets/missionplanner/denyzone.webp)
 
 > [!WARNING]
 > A mission that crosses a no-fly zone can still be uploaded. The Ground Control only shows
 > a warning, so check the route before the flight.
+
+### Saving and loading zones
+
+Zones can be kept in a file and used in other missions.
+
+1. Press the mission button, then the button with three dots, then **Share**.
+2. To save, press **Export Mission** and choose the **GEOFENCE format** in the file window.
+   Only the zones are written, to a `.geofence` file.
+3. To load, press **Import Mission** and choose a `.geofence` file.
+
+The zones from the file are added to the mission on the screen, the route stays as it is. A
+zone that is already at the same place is not added twice.
+
+To only look at zones from Google Earth files, use the [KML overlay](kmloverlay.md). Such zones
+are a picture on the map: they are not a part of the mission and the route is not checked
+against them.
 
 ## Sending the mission to the vehicle
 

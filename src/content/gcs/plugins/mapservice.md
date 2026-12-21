@@ -2,7 +2,7 @@
 group: MapView
 ---
 
-# Location Service
+# Map Service
 
 Loads the map and keeps it on the computer, so that the places you have already looked at are
 shown without the Internet too.
@@ -15,17 +15,26 @@ Open **Preferences** of the Mission Planner and choose **Tiles provider** and **
 
 | Provider | Map types | Key |
 | --- | --- | --- |
-| `esri` | hybrid, satellite, street, dark | not needed |
+| `eox` | hybrid, satellite, street, terrain, light, bluemarble, blackmarble | not needed |
+| `esri` | hybrid, satellite, street, dark | Esri API key |
 | `google` | hybrid, satellite, roadmap, terrain | Google API key |
 
-The default map is `esri` `hybrid`. It is also shown while the chosen provider is not
-available.
+The default map is `eox` `hybrid`. It is free and works at once, but it is not detailed: 10 m
+per pixel. To see buildings and small roads, choose `esri` or `google` and enter your key.
+
+The default map is also shown while the chosen provider is not available.
 
 ## API keys
 
-Google maps need your own Google Maps Platform key with the Map Tiles API enabled. Enter it
-in **API keys**, one key works for all Google maps. Google asks for a billing account, so set
-a daily quota for the key. The key is stored in the system keychain and is sent only to Google.
+Enter the key in **API keys**. One key works for all maps of the provider.
+
+- **Esri**: an ArcGIS Location Platform key from
+  [location.arcgis.com](https://location.arcgis.com/credentials/) with the Basemaps
+  privileges, including Static basemap tiles.
+- **Google**: a Google Maps Platform key with the Map Tiles API enabled. Google asks for a
+  billing account, so set a daily quota for the key.
+
+The key is stored in the system keychain and is sent only to its provider.
 
 ## Working offline
 

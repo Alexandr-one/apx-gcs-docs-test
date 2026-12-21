@@ -2,6 +2,7 @@
 // Page shell: head, site header and footer.
 import '../styles/uavos.css';
 import '../styles/docs.css';
+import ReleaseBar from '../components/ReleaseBar.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { href, site } from '../lib/nav';
@@ -40,6 +41,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
+    <ReleaseBar />
     <Header current={current} />
     <main id="main" data-pagefind-body={searchable ? '' : undefined}>
       <slot />

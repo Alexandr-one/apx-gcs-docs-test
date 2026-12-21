@@ -1,0 +1,8 @@
+{
+  "panels": {"size": 30, "labels": [
+    {"text": "Numbers of the instruments", "at": [1130, 200], "to": [910, 110]},
+    {"text": "Add or change", "at": [1010, 290], "to": [846, 166]},
+    {"text": "Numbers of the map", "at": [560, 900], "to": [530, 1005]},
+    {"text": "Change", "at": [130, 930], "to": [226, 1010]}
+  ]}
+}
