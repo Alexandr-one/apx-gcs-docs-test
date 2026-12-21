@@ -4,7 +4,7 @@ description: APX Ground Control is the open-source operator software of the APX 
 landing:
   eyebrow: APX Ground Control
   headline: Plan the mission, fly it, look at it again
-  lead: 'The operator software of the APX Autopilot: mission planning, live telemetry, vehicle setup and simulation. Open source and free, for Linux and macOS.'
+  lead: Mission planning, live telemetry, vehicle setup and simulation for the APX Autopilot. Open source and free, for Linux and macOS.
   image: assets/hero-clouds.webp
   focus: 60% 0%
   shot: assets/screens/main.webp
