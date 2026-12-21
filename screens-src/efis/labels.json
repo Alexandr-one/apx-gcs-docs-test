@@ -23,5 +23,23 @@
     {"text": "Set altitude", "at": [812, 20], "to": [630, 20]},
     {"text": "Vertical speed", "at": [812, 186], "to": [708, 186]},
     {"text": "Altitude", "at": [812, 300], "to": [612, 210]}
+  ]},
+  "messages": {"size": 19, "crop": [84, 10, 824, 380], "pad": [185, 66, 150, 78], "labels": [
+    {"text": "Flaps, power", "at": [-98, 57], "to": [2, 57]},
+    {"text": "Voltage", "at": [-98, 214], "to": [2, 214]},
+    {"text": "Rescue system", "at": [-98, 262], "to": [2, 262]},
+    {"text": "Temperature", "at": [-98, 300], "to": [2, 298]},
+    {"text": "GPS", "at": [-98, 344], "to": [2, 344]},
+    {"text": "Control modes", "at": [90, -42], "to": [172, 3]},
+    {"text": "Compass", "at": [288, -42], "to": [288, 1]},
+    {"text": "Position", "at": [70, 414], "to": [120, 367]},
+    {"text": "Airspeed", "at": [185, 414], "to": [174, 367]},
+    {"text": "Engine", "at": [290, 414], "to": [240, 367]},
+    {"text": "Voltage", "at": [400, 414], "to": [428, 367]},
+    {"text": "Pressure", "at": [505, 414], "to": [492, 368]},
+    {"text": "Warnings", "at": [440, 110], "to": [357, 148]},
+    {"text": "Height source", "at": [812, 146], "to": [590, 146]},
+    {"text": "Wind", "at": [812, 270], "to": [464, 270]},
+    {"text": "Glide ratio", "at": [812, 352], "to": [736, 352]}
   ]}
 }

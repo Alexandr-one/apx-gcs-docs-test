@@ -34,20 +34,34 @@ arrow at the bottom right shows the wind and its speed.
 ## Messages
 
 Short words appear on the display only when there is something to say. White is information,
-yellow is a warning, blinking red is a failure.
+yellow is a warning, blinking red is a failure. Here all of them are shown at once:
+
+![All messages of the EFIS](assets/efis/messages.webp)
+
+To see this on your screen, open **Preferences** and turn on **Highlight instruments** in the
+**Graphics** section. It is only a preview: the colors do not mean real failures. The switch
+goes off when the program is restarted.
 
 | Message | What it is about |
 | --- | --- |
-| GPS, LPS | Global and local position |
-| INS, ATT, POS | Navigation: the system itself, the attitude, the position |
-| MAG | Magnetometer |
-| PITOT, BARO | Airspeed and pressure sensors |
-| EMI | Interference with the GPS signal |
-| STALL | The vehicle is close to a stall |
-| BAT | Battery |
-| ENG | The engine power is off |
-| ERS | The rescue system |
 | FLAPS, BRAKE, ABR | Flaps, brakes and airbrakes are in use, in percent |
+| ERS, REL | The rescue system is launched, released |
+| ENG, PYLD | The engine power is off, the payload power is on |
+| HOVER, TECS | Hover control, the balance between speed and altitude control |
+| MAG | Magnetometer |
+| PH | Pitot heater |
+| Vs, Vm, Vp, V | Voltage of the servos, the engine controller, the payload and the system |
+| AT, RT | Temperature of the air outside and inside |
+| EMI | Interference with the GPS signal |
+| GPS, LPS | Satellites used / visible, global and local position |
+| STALL | The vehicle is close to a stall |
+| INS, ATT, POS, GYRO, ACC | Navigation: the system itself, attitude, position, gyroscopes, accelerometers |
+| BAT | Battery |
+| RC | Manual control is on |
+| TAS, PITOT, BARO | Airspeed and pressure sensors |
+| AIR | The autopilot does not consider the vehicle to be flying |
+| AT REST | The vehicle does not move |
+| MSL, LD | Altitude of the home point above the sea, glide ratio |
 
 Hold the mouse over an element to see its full name.
 
