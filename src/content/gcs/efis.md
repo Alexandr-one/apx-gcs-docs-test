@@ -1,7 +1,11 @@
-# EFIS
+# EFIS flight display
 
-EFIS is the flight display at the top of the main window. It shows how the vehicle flies now
-and what it is told to do: attitude, speed, altitude, heading and flight mode.
+EFIS stands for Electronic Flight Instrument System. It is the flight display at the top of the
+main window, made like the main screen in the cockpit of an airplane: the horizon is in the
+middle, the speed is on the left, the altitude is on the right and the heading is at the top.
+
+One look is enough to see how the vehicle flies now and what it is told to do. All values come
+from the vehicle itself, and in a replay from the recorded flight.
 
 ![The place of the EFIS in the main window](assets/efis/window.webp)
 
@@ -9,6 +13,9 @@ White is the current value, magenta is the set value, the one the autopilot must
 the magenta mark is level with the white one, the vehicle does what it was told.
 
 ## What is where
+
+The blue part is the sky, the orange part is the ground. The mark of the aircraft in the middle
+never moves: the horizon turns and shifts behind it, as if you were looking out of the cockpit.
 
 ![The elements of the EFIS](assets/efis/efis.webp)
 

@@ -1,0 +1,16 @@
+{
+  "list": {"size": 19, "labels": [
+    {"text": "Click to open the list", "at": [455, 100], "to": [582, 74]},
+    {"text": "How many times", "at": [720, 210], "to": [599, 204]},
+    {"text": "Clear the list", "at": [400, 452], "to": [506, 424]},
+    {"text": "Settings", "at": [720, 440], "to": [598, 424]}
+  ]},
+  "keywords": {"size": 16, "labels": [
+    {"text": "Words to look for", "at": [470, 235], "to": [490, 154]}
+  ]},
+  "bubble": {"size": 19, "labels": [
+    {"text": "Warnings button", "at": [735, 80], "to": [650, 163]},
+    {"text": "Bubble", "at": [740, 375], "to": [690, 306]},
+    {"text": "Words to look for", "at": [225, 350], "to": [322, 262]}
+  ]}
+}

@@ -1,8 +1,13 @@
-# Numbers
+# Numbers panel
 
 Numbers are the small fields with live values in the main window: altitude, speed, engine
 RPM, anything the vehicle sends. You choose what to show, and a number can change color and
-sound an alert when its value is wrong.
+sound an alert when its value is wrong. Such an alert also gets into the
+[warnings panel](warnings.md).
+
+The flight display shows what every flight needs. The numbers are for the rest: the temperature
+of the engine, the fuel, the voltage of the payload, whatever matters for your vehicle and your
+task.
 
 ![The numbers of the instruments and the list of sets](assets/numbers/sets.webp)
 

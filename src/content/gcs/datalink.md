@@ -1,7 +1,12 @@
-# Datalink
+# Datalink connection
 
-Datalink is the connection between the program and the vehicle. Its state is always visible at
-the top left of the main window, and a click there opens the settings.
+Datalink is the connection between the program and the vehicle. Everything goes through it:
+the telemetry comes down from the vehicle, and the commands and the mission go up to it. The
+link can be a radio modem on a USB port, a network, Bluetooth, or another ground station.
+
+The state of the link is always visible at the top left of the main window, and a click there
+opens the settings. To look inside the packets, use the
+[Datalink Inspector](plugins/datalinkinspector.md).
 
 ## Is there a connection
 
