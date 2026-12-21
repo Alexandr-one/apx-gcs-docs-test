@@ -21,9 +21,9 @@ restart is needed, the page of the setting says so.
 | Section | Page | What it is for |
 | --- | --- | --- |
 | Interface | [Language](preferences-language.md) | The language of the program and how to add a new one |
-| Interface | [Joystick](preferences-joystick.md) | Flying with a joystick, its axes and buttons |
-| Interface | [Shortcuts](preferences-shortcuts.md) | Commands on the keys of the keyboard |
-| Interface | [Sounds](preferences-sounds.md) | Alarms and the voice |
+| Interface | [Joystick](plugins/joystick.md) | Flying with a joystick, its axes and buttons |
+| Interface | [Shortcuts](plugins/shortcuts.md) | Commands on the keys of the keyboard |
+| Interface | [Sounds](plugins/sounds.md) | Alarms and the voice |
 | Graphics | [Graphics](preferences-graphics.md) | The size of the interface, animations, effects |
 | Application | [Plugins](preferences-plugins.md) | Parts of the program you can turn off, and plugins from GitHub |
-| Application | [Updates](preferences-updates.md) | New versions of the program |
+| Application | [Updates](plugins/appupdate.md) | New versions of the program |

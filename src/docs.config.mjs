@@ -45,19 +45,21 @@ export const sections = [
         subgroups: [
           {
             title: 'Preferences',
+            // { link } leads to a page that lives in another group
             pages: [
               'preferences',
               'preferences-language',
-              'preferences-joystick',
-              'preferences-shortcuts',
-              'preferences-sounds',
+              { link: 'plugins/joystick', title: 'Joystick' },
+              { link: 'plugins/shortcuts', title: 'Shortcuts' },
+              { link: 'plugins/sounds', title: 'Sounds' },
               'preferences-graphics',
               'preferences-plugins',
-              'preferences-updates',
+              { link: 'plugins/appupdate', title: 'Updates' },
             ],
           },
         ],
       },
+      { title: 'Plugins', auto: 'plugins' },
       { title: 'Simulation', pages: ['sim', 'sim-ex'] },
       { title: 'Data exchange', pages: ['nmea', 'altnav', 'httpservice', 'scriptcompiler'] },
       {
@@ -73,7 +75,6 @@ export const sections = [
           'contributing',
         ],
       },
-      { title: 'Plugins', auto: 'plugins' },
       // a page that is not listed is still built and shows up under "More"
     ],
   },
