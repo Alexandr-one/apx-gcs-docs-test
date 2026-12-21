@@ -20,7 +20,7 @@ sound an alert when its value is wrong.
 2. Click a set, or press **Add set** to make a new one.
 3. Press **Add new item**.
 4. Choose the value in **Binding**. The **Expression** field is filled in by itself.
-5. Enter a short **Title**, such as `ALT`.
+5. Enter a short **Title**, such as ALT.
 6. Press **Add**, then **Save** or **Select and save**.
 
 ![A set of numbers](assets/numbers/set.webp)
@@ -73,13 +73,22 @@ In a condition, `value` is the value of this number. The names of all values are
 | Field | Example | Result |
 | --- | --- | --- |
 | Alarm | `value<50` | Red when the value is below 50 |
-| Warning | <code>value>1.8 &#124;&#124; (value>0 && value<1)</code> | Orange outside of the normal range |
-| Expression | `(Math.abs(cmd.rc.roll)+Math.abs(cmd.rc.pitch))/2` | One number made of two values |
+| Warning | `value>30` | Orange when the value is above 30 |
+| Expression | `(Math.abs(cmd.rc.roll) + Math.abs(cmd.rc.pitch)) / 2` | One number made of two values |
 | Action | `cmd.proc.action=proc_action_reset` | A click resets the current maneuver |
 
-**Example: a low altitude alarm.** Choose `est.pos.agl` in **Binding**, enter `AGL` in
-**Title**, `0` in **Precision**, `value<100` in **Warning** and `value<50` in **Alarm**. Turn
-**Visible** off, and the number appears only when the vehicle is low.
+### Example: low altitude alarm
+
+This number appears only when the vehicle is low: orange below 100 m, red below 50 m.
+
+| Setting | Enter |
+| --- | --- |
+| Binding | `est.pos.agl` |
+| Title | AGL |
+| Precision | 0 |
+| Warning | `value<100` |
+| Alarm | `value<50` |
+| Visible | Off |
 
 > [!WARNING]
 > **Action** sends a real command to the vehicle at the first click, without a question.

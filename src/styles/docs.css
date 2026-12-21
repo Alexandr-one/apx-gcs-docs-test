@@ -90,14 +90,14 @@
 
 /* ---------- code ---------- */
 
+/* a name or a value inside the text: the type of the text, told apart by the color only,
+   so that the line stays even */
 .prose :not(pre) > code {
-  font-family: var(--font-mono);
-  font-size: 0.86em;
-  color: var(--blue-3);
-  background: var(--tint);
-  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 500;
+  color: var(--blue);
   overflow-wrap: anywhere;
-  padding: 0.12em 0.4em;
 }
 
 .prose a > code {
@@ -208,12 +208,12 @@
 
 /* a table of many columns keeps the smaller type, to fit the page */
 .prose table:not(:has(th:nth-child(6))) {
-  font-size: inherit;
+  font-size: 0.94em;
 }
 
+/* a column is never narrower than its longest word: words are not cut in the middle */
 .prose table code {
-  font-family: inherit;
-  font-size: inherit;
+  overflow-wrap: break-word;
 }
 
 /* ---------- search (Pagefind UI), dressed in the site tokens ---------- */
