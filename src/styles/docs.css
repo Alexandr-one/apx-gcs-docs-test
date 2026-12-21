@@ -159,10 +159,6 @@
 
 /* ---------- images ---------- */
 
-.prose img {
-  border: 1px solid var(--line);
-}
-
 .prose a:has(> img) {
   display: inline-block;
 }

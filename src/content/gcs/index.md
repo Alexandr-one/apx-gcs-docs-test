@@ -122,8 +122,8 @@ landing:
           icon: list-checks
           title: Checklists that check themselves
           text: A preflight procedure is a text file. Its steps read the vehicle data and pass by themselves when the condition is met, and every run is recorded.
-          image: assets/diagrams/checklist.svg
-          alt: A step reads the values, checks the condition and passes; everything is recorded
+          image: assets/screens/checklist.webp
+          alt: The checklist window at the pitot tube step, with a picture, the live airspeed and the buttons
           link:
             label: Checklist
             href: plugins/checklist.md

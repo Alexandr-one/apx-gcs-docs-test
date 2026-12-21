@@ -19,7 +19,7 @@ interface Props {
 const { data, src } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
-const images = import.meta.glob<ImageMetadata>('/src/content/**/*.{png,jpg,jpeg,webp,avif,svg}', {
+const images = import.meta.glob<ImageMetadata>('/src/content/**/*.{png,jpg,jpeg,webp,avif}', {
   eager: true,
   import: 'default',
 });
@@ -576,18 +576,10 @@ const tone = (b: any) => `section--${b.tone ?? tones[b.type]}`;
     display: flex;
   }
 
+  /* pictures have straight corners, no frame and no shadow: a screenshot stays sharp to its edge */
   .hero__shot,
   .screen {
-    border-radius: 10px;
     margin: 0;
-    overflow: hidden;
-  }
-
-  .hero__shot {
-    border: 1px solid #ffffff2e;
-    box-shadow:
-      0 30px 80px #00000073,
-      0 4px 14px #0000004d;
   }
 
   .hero__shot :global(img),
@@ -921,12 +913,6 @@ const tone = (b: any) => `section--${b.tone ?? tones[b.type]}`;
 
   .row__text p {
     color: var(--ink-2);
-  }
-
-  .screen {
-    border: 1px solid var(--line);
-    box-shadow: var(--shadow);
-    background: var(--navy-2);
   }
 
   .wanted {

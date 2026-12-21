@@ -562,10 +562,6 @@ a:hover .more svg {
   font-style: italic;
 }
 
-.prose img {
-  border-radius: var(--radius);
-}
-
 .prose p:has(>img) {
   gap: 1rem;
   display: grid;
