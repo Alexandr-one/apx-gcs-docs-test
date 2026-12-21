@@ -1,0 +1,75 @@
+{
+  "simulator": {
+    "size": 14,
+    "pad": [0, 0, 170, 0],
+    "labels": [
+      {"text": "X-Plane or apx-fdm", "at": [400, 82], "to": [315, 82]},
+      {"text": "How many vehicles", "at": [400, 56], "to": [315, 56]},
+      {"text": "Starts the flight", "at": [400, 250], "to": [317, 250]}
+    ]
+  },
+  "ats": {
+    "size": 14,
+    "pad": [0, 0, 180, 0],
+    "labels": [
+      {"text": "Which vehicle to follow", "at": [408, 84], "to": [314, 84]},
+      {"text": "Mode of every antenna", "at": [408, 109], "to": [314, 109]},
+      {"text": "The beam on the map", "at": [408, 135], "to": [314, 135]}
+    ]
+  },
+  "vcp": {
+    "size": 14,
+    "pad": [0, 0, 170, 0],
+    "labels": [
+      {"text": "Port of the autopilot", "at": [400, 82], "to": [314, 82]},
+      {"text": "Port of the computer", "at": [400, 109], "to": [314, 109]}
+    ]
+  },
+  "video": {
+    "size": 14,
+    "pad": [0, 0, 180, 0],
+    "labels": [
+      {"text": "Where the video is from", "at": [408, 57], "to": [316, 57]},
+      {"text": "Turns the video on", "at": [408, 108], "to": [313, 108]},
+      {"text": "Writes it to a file", "at": [408, 134], "to": [313, 134]},
+      {"text": "Camera commands", "at": [408, 303], "to": [317, 303]}
+    ]
+  },
+  "ekf": {
+    "size": 19,
+    "labels": [
+      {"text": "Watch for changes", "at": [560, 48], "to": [385, 72]},
+      {"text": "Green: working", "at": [325, 500], "to": [128, 463]},
+      {"text": "Yellow: attention", "at": [330, 765], "to": [182, 716]},
+      {"text": "One filter or three", "at": [540, 815], "to": [630, 850]}
+    ]
+  },
+  "signals": {
+    "size": 14,
+    "crop": [0, 0, 389, 145],
+    "pad": [0, 0, 0, 34],
+    "zoom": 1,
+    "labels": [
+      {"text": "Speed of the chart", "at": [270, 72], "to": [366, 28]},
+      {"text": "Pages", "at": [110, 164], "to": [100, 143]},
+      {"text": "Set up your own charts", "at": [290, 164], "to": [286, 143]}
+    ]
+  },
+  "mandala": {
+    "size": 18,
+    "labels": [
+      {"text": "Value now", "at": [400, 347], "to": [196, 404]},
+      {"text": "Find a value", "at": [300, 567], "to": [76, 569]}
+    ]
+  },
+  "parameters": {
+    "size": 20,
+    "crop": [0, 34, 912, 312],
+    "pad": [0, 48, 0, 0],
+    "labels": [
+      {"text": "Send to the vehicle", "at": [115, -26], "to": [18, 4]},
+      {"text": "Saved configurations", "at": [370, -26], "to": [172, 6]},
+      {"text": "Groups of parameters", "at": [590, 180], "to": [372, 180]}
+    ]
+  }
+}
