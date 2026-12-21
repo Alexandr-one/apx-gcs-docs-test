@@ -61,7 +61,7 @@ const tone = (b: any) => `section--${b.tone ?? tones[b.type]}`;
       <>
         <Image
           src={heroImage}
-          alt={data.alt ?? ''}
+          alt={heroShot ? '' : (data.alt ?? '')}
           widths={[768, 1200, 1920, 2300]}
           quality={90}
           sizes="100vw"
@@ -531,7 +531,7 @@ const tone = (b: any) => `section--${b.tone ?? tones[b.type]}`;
   }
 
   .hero__inner--split {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
     align-items: center;
   }
 
@@ -559,10 +559,6 @@ const tone = (b: any) => `section--${b.tone ?? tones[b.type]}`;
     max-width: 16ch;
     color: var(--white);
     font-size: clamp(2.3rem, 1.4rem + 4.2vw, 4.8rem);
-  }
-
-  .hero__inner--split h1 {
-    font-size: clamp(2.1rem, 1.4rem + 3vw, 3.7rem);
   }
 
   .hero .lead {
