@@ -31,6 +31,8 @@ mission and the configuration of the nodes at that moment.
 The window is opened by its button in the launcher of the main window and remembers
 whether it was open.
 
+![Telemetry](../assets/plugins/telemetry.webp)
+
 | Part | What |
 | --- | --- |
 | Tool bar | Choosing a record, the view switches, files, the replay, the notes and the presets of curves |

@@ -71,5 +71,66 @@
       {"text": "Saved configurations", "at": [370, -26], "to": [172, 6]},
       {"text": "Groups of parameters", "at": [590, 180], "to": [372, 180]}
     ]
+  },
+  "console": {
+    "size": 18,
+    "labels": [
+      {"text": "Port of the autopilot", "at": [125, 125], "to": [90, 75]},
+      {"text": "Text or numbers", "at": [330, 150], "to": [260, 75]},
+      {"text": "Write to a file", "at": [560, 125], "to": [550, 72]},
+      {"text": "What to send", "at": [130, 275], "to": [130, 322]},
+      {"text": "End of the line", "at": [400, 275], "to": [405, 322]}
+    ]
+  },
+  "compass": {
+    "size": 18,
+    "pad": [0, 0, 0, 44],
+    "labels": [
+      {"text": "Choose the compass", "at": [300, 98], "to": [130, 78]},
+      {"text": "Bias and scale", "at": [560, 90], "to": [505, 118]},
+      {"text": "Points are drawn here", "at": [335, 365], "to": [335, 312]}
+    ]
+  },
+  "servo": {
+    "size": 19,
+    "labels": [
+      {"text": "Port of the autopilot", "at": [180, 58], "to": [380, 59]},
+      {"text": "Type of the servo", "at": [280, 150], "to": [375, 108]},
+      {"text": "Number on the servo", "at": [700, 195], "to": [735, 145]},
+      {"text": "New address", "at": [330, 266], "to": [182, 266]}
+    ]
+  },
+  "systree": {
+    "size": 19,
+    "labels": [
+      {"text": "Find by name", "at": [560, 51], "to": [95, 51]},
+      {"text": "What it is", "at": [590, 152], "to": [458, 156]}
+    ]
+  },
+  "jstree": {
+    "size": 20,
+    "pad": [0, 0, 0, 46],
+    "labels": [
+      {"text": "Name", "at": [60, 430], "to": [60, 396]},
+      {"text": "Value", "at": [250, 430], "to": [250, 396]},
+      {"text": "Kind of the object", "at": [610, 430], "to": [610, 396]}
+    ]
+  },
+  "telemetry": {
+    "size": 21,
+    "labels": [
+      {"text": "Play the flight", "at": [150, 170], "to": [45, 100]},
+      {"text": "Choose the values to draw", "at": [880, 250], "to": [1072, 275]},
+      {"text": "Time of the flight, seconds", "at": [560, 540], "to": [500, 585]}
+    ]
+  },
+  "inspector": {
+    "size": 15,
+    "pad": [112, 0, 0, 0],
+    "labels": [
+      {"text": "Received", "at": [-60, 215], "to": [2, 215]},
+      {"text": "Sent", "at": [-60, 268], "to": [2, 268]},
+      {"text": "Click to hide", "at": [590, 160], "to": [575, 102]}
+    ]
   }
 }
