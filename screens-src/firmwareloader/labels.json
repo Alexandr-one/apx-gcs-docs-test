@@ -1,0 +1,51 @@
+{
+ "path": {
+  "size": 15,
+  "labels": [
+   {
+    "text": "1. Choose the device",
+    "at": [
+     190,
+     140
+    ],
+    "to": [
+     190,
+     92
+    ]
+   },
+   {
+    "text": "2. Open its Tools, Maintenance",
+    "at": [
+     570,
+     266
+    ],
+    "to": [
+     570,
+     232
+    ]
+   },
+   {
+    "text": "3. Updates",
+    "at": [
+     250,
+     341
+    ],
+    "to": [
+     150,
+     341
+    ]
+   },
+   {
+    "text": "4. Firmware",
+    "at": [
+     660,
+     336
+    ],
+    "to": [
+     500,
+     336
+    ]
+   }
+  ]
+ }
+}

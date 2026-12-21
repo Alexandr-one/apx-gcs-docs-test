@@ -61,8 +61,6 @@ The info line at the bottom of the map gets one more value: the elevation of the
 under the cursor above the sea level. It is empty where the files have no data. A click on
 it opens the menu of the plugin.
 
-![The terrain elevation under the cursor in the info line of the map](../assets/elevationmap/cursor.webp)
-
 With **Unit AGL** on, the height of the selected vehicle above the terrain is printed
 next to its icon.
 
@@ -70,8 +68,6 @@ next to its icon.
 
 A waypoint that is lower than 100 m above the ground, or whose leg passes too close to the
 terrain, is highlighted in red, and such a leg is drawn in red.
-
-![A waypoint and a leg with a collision on the map](../assets/elevationmap/collision.webp)
 
 ## In the waypoint editor
 
@@ -94,8 +90,6 @@ with it.
 
 A waypoint that is too low: the field is red, and so are the waypoint and its leg on the
 map.
-
-![A waypoint below the safe height](../assets/elevationmap/waypoint-unsafe.webp)
 
 ## The chart
 
@@ -188,7 +182,4 @@ waypoints.
 
 ![The correction tool next to the chart of a mission that goes below the terrain](../assets/elevationmap/correction.webp)
 
-The same mission after the correction: a waypoint is added over the hill and the last one is
-raised.
-
-![The mission after the correction](../assets/elevationmap/corrected.webp)
+After the correction a waypoint is added over the hill and the last one is raised.
