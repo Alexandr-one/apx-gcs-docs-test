@@ -40,13 +40,12 @@ export const sections = [
     groups: [
       {
         title: 'Getting started',
-        pages: ['install'],
+        pages: ['install', 'whatsnew-11-2-33'],
         subgroups: [
           {
             title: 'Releases',
-            // a page for every version, the newest first
+            // the versions before the latest one, the newest first
             pages: [
-              'whatsnew-11-2-33',
               'release-11-2-32',
               'release-11-2-31',
               'release-11-2-30',
