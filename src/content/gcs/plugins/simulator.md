@@ -8,7 +8,9 @@ The plugin starts a flight without a real vehicle. The autopilot program runs on
 same one that works on board, and a simulator plays the aircraft and the air around it. In the
 ground control everything looks and works as in a real flight.
 
-How to make the first flight step by step is on the [Simulation](../sim.md) page.
+This page is about the menu of the plugin and its settings. The first flight step by step is on the
+[Simulation](../sim.md) page, and how to connect your own program or sensor is in the
+[Simulation scenarios](../sim-ex.md).
 
 ## Two simulators
 

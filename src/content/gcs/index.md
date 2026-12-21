@@ -108,11 +108,11 @@ landing:
         - eyebrow: Training
           icon: play
           title: Fly it in the simulator first
-          text: Ground Control finds the X-Plane flight simulator, installs the aircraft models and starts the simulated autopilot. The mission is flown at the desk before it is flown in the air.
+          text: Ground Control finds the X-Plane flight simulator, connects to it and starts the simulated autopilot. The mission is flown at the desk before it is flown in the air.
           points:
             - Software in the loop, no hardware needed
             - Hardware in the loop scenarios with external sensors
-            - Aircraft models come with the application
+            - Ready aircraft models for X-Plane on GitHub
           image: assets/screens/simulation.png
           alt: Ground Control next to the X-Plane flight simulator
           link:

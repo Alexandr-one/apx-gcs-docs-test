@@ -1,113 +1,146 @@
 # Simulation scenarios
 
-APX simulation scenarios are described in this article.  A flight simulator called X-Plane (https://www.x-plane.com) is used in the examples. Instead of it you can use [apx-fdm](plugins/simulator.md#apx-fdm), it exchanges the same data. Simulator launches on the same PC as the autopilot, but it can also be launched separately if necessary.
+This page is for those who connect their own program or device to the simulation. It shows which
+programs take part in it and what data they send to each other.
 
-Simulation sends data to the autopilot (`sensors`) and receives data from the autopilot (`controls`). UDP sockets are used for all communications between the simulator and autopilot. Additionally, the simulated autopilot uses UDP sockets to communicate with the GCS (telemetry and commands).
+If you only want to fly, you do not need it:
 
-Data is sent in binary format, which is defined in the source code. Typically, data is sent in the form of a structure, which is defined in the header file. Additionally, the stream is packetized and error-detected using [COBS](https://github.com/uavos/apx-lib/tree/main/xbus/serial).
+| Page | What it is about |
+| --- | --- |
+| [Simulation](sim.md) | The first flight step by step |
+| [Simulator](plugins/simulator.md) | The menu of the plugin, its settings, X-Plane and apx-fdm |
+| Simulation scenarios, this page | How the parts are connected, and how to add your own |
 
-The following scenarios are provided as examples and are not limited to them. The user can create other scenarios by modifying the source code of the GCS or developing custom plugins or stand-alone applications which interact with the autopilot, GCS or some other simulator via UDP sockets. The whole data structures and protocols used in the APX system are open and published in the [apx-lib](https://github.com/uavos/apx-lib) and [apx-gcs](https://github.com/uavos/apx-gcs) repositories.
+## Parts of the simulation
 
-## Simple SIL simulation
+| Part | What it does |
+| --- | --- |
+| Ground control | Starts the other parts, shows the flight and sends commands |
+| Autopilot | The [autopilot program](../hw/sim.md) on the computer, `sim-linux` or `sim-darwin`. It comes with the [firmware](https://github.com/uavos/apx-ap/releases/latest) |
+| Simulator | [X-Plane or apx-fdm](plugins/simulator.md#two-simulators), it plays the aircraft. Both use the same data |
 
-This simulation is the simplest and does not require any additional hardware. The autopilot (APX) and the simulator (X-Plane) are launched on the same PC. The simulator sends data to the autopilot (`sensors`) and receives data from the autopilot (`controls`).
+They talk over the network, UDP, so they can also run on different computers:
 
-The `APX Autopilot App` on the PC simulates the behavior of the autopilot and precisely reflects the behavior of the real autopilot. This application is part of the `APX Ground Control App` and is launched automatically when the simulation is launched from the GCS menu. Although the application is part of the GCS, it does not require a graphical interface and can be launched in the background from the command line.
+| Data | From | To | Port |
+| --- | --- | --- | --- |
+| Sensors | Simulator | Autopilot | 9233 |
+| Controls | Autopilot | Simulator | 9231 |
+| Commands | Ground control | Autopilot | 9225 |
+| Telemetry | Autopilot | Ground control | 9223 |
 
-- `sensors` - data from the simulator (X-Plane) to the autopilot (APX), the data structure and the principle of operation are illustrated in the [xplane plugin source](https://github.com/uavos/apx-gcs/blob/main/src/Plugins/System/Simulator/xplane/plugin.cpp);
-- `controls` - data from the autopilot (APX) to the simulator (X-Plane);
-- `telemetry` and `commands` - data-link from the autopilot (APX) to the GCS (APX). Exactly the same stream is transferred over the radio channel to the real UAV. The telemetry format is published [here](https://github.com/uavos/apx-lib/tree/main/xbus/telemetry).
+The telemetry and the commands are the same as over the radio with a real vehicle. The data is
+binary, the formats are open: [telemetry](https://github.com/uavos/apx-lib/tree/main/xbus/telemetry),
+[packets](https://github.com/uavos/apx-lib/tree/main/xbus/serial),
+[sensors and controls](https://github.com/uavos/apx-gcs/tree/main/src/Plugins/System/Simulator/xplane).
 
-```mermaid
-flowchart TB
-    subgraph pc["Linux/Mac PC"]
-        direction TB
-        subgraph xplane["X-Plane Simulator App"]
-            xpl[["X-Plane Plugin"]]
-        end
+## 1. Usual simulation
 
-        gcs["APX Ground Control App"]
-        shiva["APX Autopilot App"]
-    end
-
-    xpl-- sensors -->shiva
-    shiva-- controls -->xpl
-
-    shiva-- telemetry -->gcs
-    gcs-- commands -->shiva
-
-```
-
-## SIL simulation with data modifications
-
-For this simulation, the user application is used, which is launched on the same PC as the autopilot. The user application receives UDP datagrams from the simulator, modifies it, and sends it to the autopilot (`sensors mod`).
-
-The user application must be able to deal with the binary data format, which is illustrated in the [xplane plugin source](https://github.com/uavos/apx-gcs/blob/main/src/Plugins/System/Simulator/xplane/plugin.cpp).
+Everything runs on one computer, nothing else is needed. This is what starts when you press
+**Start** in the [Simulator](plugins/simulator.md) menu.
 
 ```mermaid
 flowchart TB
-    subgraph pc["Linux/Mac PC"]
+    subgraph pc["Computer"]
         direction TB
-        subgraph xplane["X-Plane Simulator App"]
-            xpl[["X-Plane Plugin"]]
-        end
-
-        gcs["APX Ground Control App"]
-        shiva["APX Autopilot App"]
-
-        usr["User App"]
+        sim["Simulator: X-Plane or apx-fdm"]
+        ap["Autopilot"]
+        gcs["Ground control"]
     end
 
-    xpl-- sensors -->usr
-    usr-- sensors mod -->shiva
-    shiva-- controls -->xpl
+    sim-- sensors -->ap
+    ap-- controls -->sim
 
-    shiva-- telemetry -->gcs
-    gcs-- commands -->shiva
-
+    ap-- telemetry -->gcs
+    gcs-- commands -->ap
 ```
 
-## HIL simulation with external sensors
+## 2. Changed sensor data
 
-External physical sensor is connected to PC machine via USB/RS232 serial port. F.ex. a Vision Navigation System (VNS) which observes the screen of simulated 3D world, generated by X-plane, to get velocity vector or global position estimate.
+Here the data of the sensors is changed on the way to the autopilot, for example to see what it
+does when the GPS is wrong. The simplest changes are built into the ground control: **Simulator**,
+**Jamming**.
 
-The sensor data is sent to the autopilot via the virtual serial port. The GCS [Serial Port to VCP Plugin](https://github.com/uavos/apx-gcs/tree/main/src/Plugins/Tools/VcpForwarding) is used to forward physical serial port on the PC to the [VCP port](../fw/ports_vcp.md) of the autopilot.
-
-The autopilot runs user script in its [Virtual Machine engine](../fw/script.md) to process sensor data from the VCP port (managing specific protocol). The script then provides fixes for the decoded sensor data to the autopilot via internal API.
-
-The behavior of the Virtual Machine of the autopilot and the VCP data processing is simulated by the `APX Autopilot App` on the PC and precisely reflects the behavior of the real autopilot. This also allows to debug the user script on the PC without the need to upload it to the autopilot hardware. The user script task is to decode the external sensor protocol, extract the sensor data and provide fixes for the autopilot.
-
-The script can also provide some extra data to the VNS via the same VCP port channel. F.ex. the current attitude of the UAV can be updated, so that VNS sensor can improve its position estimate.
+| Setting | What it does |
+| --- | --- |
+| Enable Jamming | The sensors go through the ground control first |
+| Autopilot port | Where the changed data is sent. The autopilot must listen on this port |
+| GPS Spoofing | Shifts the position and the altitude, or makes the speed swing |
+| Enable External JSON mods | Sends the data to your own program and takes the answer |
 
 ```mermaid
 flowchart TB
-    subgraph pc["Linux/Mac PC"]
+    subgraph pc["Computer"]
         direction TB
-        subgraph xplane["X-Plane Simulator App"]
-            xpl[["X-Plane Plugin"]]
-        end
-
-        subgraph gcs["APX Ground Control App"]
-            gcs.vcp[["Serial Port to VCP Plugin"]]
-        end
-
-        subgraph shiva["APX Autopilot App"]
-            shiva.vcp[["VCP Port"]]
-            vm[["Virtual Machine"]]
-        end
+        sim["Simulator: X-Plane or apx-fdm"]
+        gcs["Ground control, Jamming"]
+        usr["Your program"]
+        ap["Autopilot"]
     end
 
-    xpl -- sensors --> shiva
-    shiva -- controls --> xpl
-    
-    shiva.vcp == VNS data ==> vm
-
-    shiva <-- datalink ---> gcs
-
-
-    subgraph lps["Vision Navigation System (VNS)"]
-        lps.video["Video Camera"]
-    end
-    pc <== USB/RS232 ==> lps
-
+    sim-- sensors -->gcs
+    gcs-- JSON -->usr
+    usr-- changed JSON -->gcs
+    gcs-- changed sensors -->ap
+    ap-- controls -->sim
 ```
+
+Your program gets the data as JSON text on the port 9237, changes what it needs and sends **all** the
+fields back to the port 9239, as in this example:
+
+```json
+{
+  "att_deg": [0, 2.5, 180], "gyro_deg": [0, 0, 0],
+  "acc_ned": [0, 0, -9.81],
+  "lat_deg": 47.46, "lon_deg": -122.31, "hmsl": 132, "agl": 1,
+  "vel_ned": [0, 0, 0], "airspeed": 0, "slip": 0, "rpm": 900,
+  "baro_mbar": 997, "air_temp": 14, "room_temp": 34
+}
+```
+
+If the program does not answer for 2 seconds, the autopilot gets the data without it. The ports and
+the time are changed in the same menu.
+
+## 3. A real sensor
+
+A real device is connected to the computer with a USB or serial cable, and the simulated autopilot
+works with it as if it were on board. For example, a vision navigation system looks at the picture of
+X-Plane on the screen and tells the autopilot where the aircraft is. This scenario needs X-Plane,
+since apx-fdm has no picture.
+
+1. Connect the sensor to the computer.
+2. In the ground control open **Tools**, **VCP forwarding**, choose the serial port and the number of
+   the [virtual port](../fw/ports_vcp.md) of the autopilot, turn on **Enable**.
+3. Load a [script](../fw/script.md) into the autopilot. It reads the data of the sensor from the
+   virtual port and gives it to the autopilot. It can also send data back to the sensor, for example
+   the attitude of the aircraft.
+
+```mermaid
+flowchart TB
+    cam["Sensor: vision navigation"]
+
+    subgraph pc["Computer"]
+        direction TB
+        sim["X-Plane"]
+        gcs["Ground control, VCP forwarding"]
+        subgraph ap["Autopilot"]
+            vcp["Virtual port"]
+            vm["Script"]
+        end
+    end
+
+    cam <== USB or serial ==> gcs
+    gcs <-- datalink --> vcp
+    vcp <--> vm
+    sim -- sensors --> ap
+    ap -- controls --> sim
+```
+
+The script works here in the same way as on board, so you can write and check it without the real
+autopilot.
+
+## Your own scenario
+
+You can replace any part with your own program, if it uses the same ports and data. The formats are
+in the open repositories [apx-lib](https://github.com/uavos/apx-lib) and
+[apx-gcs](https://github.com/uavos/apx-gcs). An example of a small simulator that does this is
+[apx-fdm](https://github.com/uavos/apx-gcs/tree/main/src/Plugins/System/Simulator/apx-fdm), its protocol is described there.
