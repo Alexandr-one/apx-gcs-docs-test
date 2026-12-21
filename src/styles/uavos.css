@@ -55,7 +55,7 @@
   --step-4: clamp(1.9rem, 1.45rem + 2vw, 3.05rem);
   --step-5: clamp(2.3rem, 1.6rem + 3.2vw, 4.3rem);
   --gutter: clamp(1rem, .4rem + 2.6vw, 2.5rem);
-  --section: clamp(4rem, 2.8rem + 5vw, 7.5rem);
+  --section: clamp(2.5rem, 2rem + 1.8vw, 3.75rem);
   --max: 1240px;
   --header: 4.5rem;
   --radius: 4px;
@@ -239,6 +239,12 @@ strong {
   position: relative;
 }
 
+/* two sections of one color in a row: one distance between them, not two */
+.section--white+.section--white,
+.section--mist+.section--mist {
+  padding-top: 0;
+}
+
 .section--mist {
   background: var(--mist);
 }
@@ -305,22 +311,10 @@ strong {
 }
 
 .eyebrow {
-  font-size: var(--step--2);
-  letter-spacing: .14em;
-  text-transform: uppercase;
+  font-size: var(--step-0);
   color: var(--blue);
-  align-items: center;
-  gap: .7em;
-  font-weight: 650;
-  font-stretch: 125%;
-  display: inline-flex;
-}
-
-.eyebrow:before {
-  content: "";
-  background: currentColor;
-  width: 1.6rem;
-  height: 2px;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 .section--navy .eyebrow {
@@ -489,12 +483,9 @@ a:hover .more svg {
 }
 
 .meta {
-  font-size: var(--step--2);
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  font-size: var(--step--1);
   color: var(--ink-3);
   font-weight: 600;
-  font-stretch: 112%;
 }
 
 .num,
@@ -502,7 +493,6 @@ a:hover .more svg {
   font-variant-numeric: tabular-nums lining-nums;
   color: var(--ink);
   font-weight: 600;
-  font-stretch: 76%;
 }
 
 @media (prefers-reduced-motion:no-preference) {

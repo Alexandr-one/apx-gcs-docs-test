@@ -203,5 +203,17 @@ def ats():
     d.save()
 
 
-for f in (install, data_exchange, http, nmea, altnav, script, architecture, plugin, swarm, vcp, ats):
+def checklist():
+    global W
+    W = 640  # stands beside the text, so it is narrower than the others
+    d = D('checklist', 250, 'A step reads the values of the vehicle, checks the condition and passes; everything goes to the record')
+    chain(d, 30, [('Step', 'reads the values'), ('Condition', 'is it met?', True), ('Next step', 'opens by itself')],
+          labels=('', 'yes'))
+    d.box(231, 165, 178, 60, 'Record', 'time and result')
+    d.arrow((320, 106), (320, 161))
+    d.save()
+    W = 900
+
+
+for f in (install, data_exchange, http, nmea, altnav, script, architecture, plugin, swarm, vcp, ats, checklist):
     f()

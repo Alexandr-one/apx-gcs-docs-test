@@ -5,8 +5,8 @@ landing:
   eyebrow: APX Ground Control
   headline: Plan the mission, fly it, look at it again
   lead: The operator software of the APX Autopilot. Mission planning on the map, live telemetry, configuration of the vehicle and simulation in one application for Linux and macOS. Open source and free to download.
-  shot: assets/screens/main.png
-  alt: The main window of APX Ground Control in flight
+  shot: assets/screens/main.webp
+  alt: The main window of APX Ground Control with a mission on the map and the terrain under it
   actions:
     - label: Download
       icon: download
@@ -20,7 +20,7 @@ landing:
       items:
         - value: Linux · macOS
           label: Platforms
-          note: AppImage and DMG, automatic updates
+          note: AppImage and DMG
         - value: LGPL v3
           label: License
           note: the source code is public
@@ -48,7 +48,7 @@ landing:
         items:
           - '**Your autopilot speaks MAVLink.** Ground Control implements the APX protocol; another protocol needs a plugin written for it.'
           - '**The station must run on Windows.** There are no Windows releases.'
-          - '**A phone or a tablet is the only station.** The Android application is a maintenance companion, not a ground station.'
+          - '**A phone or a tablet is the only station.** Ground Control needs a computer with Linux or macOS.'
 
     - type: features
       eyebrow: The flight
@@ -62,8 +62,8 @@ landing:
             - Several vehicles on one station
             - Voice messages and alarm sounds
             - Keyboard shortcuts and joysticks for the commands
-          image: assets/screens/main.png
-          alt: The main window with the map, the flight instruments and the telemetry numbers
+          image: assets/screens/flight.webp
+          alt: Several vehicles in flight on the map of one ground station
         - eyebrow: Planning
           icon: route
           title: Missions drawn on the map
@@ -73,8 +73,8 @@ landing:
             - Map tiles cached for work without a network
             - Airspaces and geofences from KML and KMZ files
             - Named sites kept between the missions
-          image: assets/screens/mission.png
-          alt: A mission with waypoints and the terrain elevation profile
+          image: assets/screens/mission.webp
+          alt: A mission on the map with a runway, waypoints and a no-fly zone
           link:
             label: Mission planner
             href: plugins/missionplanner.md
@@ -86,7 +86,7 @@ landing:
             - Telemetry charts of any recorded value
             - Flight replay
             - Live signals with filters for tuning
-          image: assets/screens/telemetry.png
+          image: assets/screens/telemetry.webp
           alt: Telemetry charts of a recorded flight
           link:
             label: Telemetry chart
@@ -100,7 +100,7 @@ landing:
             - Firmware update of the nodes
             - Compass calibration and servo configuration
             - Onboard scripts written, compiled and uploaded
-          image: assets/screens/parameters.png
+          image: assets/screens/parameters.webp
           alt: The parameters tree of a vehicle
           link:
             label: Parameters
@@ -113,8 +113,8 @@ landing:
             - Software in the loop, no hardware needed
             - Hardware in the loop scenarios with external sensors
             - Ready aircraft models for X-Plane on GitHub
-          image: assets/screens/simulation.png
-          alt: Ground Control next to the X-Plane flight simulator
+          image: assets/screens/simulation.webp
+          alt: The Simulator menu with X-Plane selected
           link:
             label: Simulation quickstart
             href: sim.md
@@ -122,8 +122,8 @@ landing:
           icon: list-checks
           title: Checklists that check themselves
           text: A preflight procedure is a text file. Its steps read the vehicle data and pass by themselves when the condition is met, and every run is recorded.
-          image: assets/screens/checklist.png
-          alt: A preflight checklist window
+          image: assets/diagrams/checklist.svg
+          alt: A step reads the values, checks the condition and passes; everything is recorded
           link:
             label: Checklist
             href: plugins/checklist.md
@@ -131,8 +131,8 @@ landing:
           icon: video
           title: Video from the vehicle
           text: A low-latency picture from the onboard camera with the gimbal controls and recording.
-          image: assets/screens/video.png
-          alt: The video window with the gimbal controls
+          image: assets/screens/video.webp
+          alt: A portable ground station with the live video of a vehicle at almost 15 km
           link:
             label: Video streaming
             href: plugins/videostreaming.md
@@ -147,7 +147,7 @@ landing:
           text: In C++, QML or JavaScript. A plugin can add a tool or replace the main layout.
         - icon: globe
           title: HTTP server
-          text: Telemetry for other programs, commands and a Google Earth view.
+          text: Other programs read the telemetry and send commands.
         - icon: terminal
           title: Terminal and scripts
           text: Every value and command of the vehicle is available to JavaScript.
@@ -155,8 +155,8 @@ landing:
           title: Joysticks
           text: Axes, buttons and hats mapped to the controls of the vehicle.
         - icon: cable
-          title: Payload protocols
-          text: A documented NMEA protocol for payloads and alternative navigation devices.
+          title: Your equipment
+          text: Onboard scripts connect payloads, sensors and alternative navigation devices.
         - icon: download
           title: Plugins from GitHub
           text: A third-party plugin is installed by the address of its repository.

@@ -93,14 +93,17 @@ const cur = (id: string) => (id === current ? 'page' : undefined);
 <style>
   .side {
     font-size: var(--step--1);
-    gap: 0.35rem;
     padding-right: 0.5rem;
     display: grid;
   }
 
-  details {
-    border-top: 1px solid var(--line);
-    padding-bottom: 0.3rem;
+  /* the pages of an open group stand a little to the right of its title */
+  details > :not(summary) {
+    margin-left: 0.65rem;
+  }
+
+  details[open] {
+    padding-bottom: 0.4rem;
   }
 
   summary {
@@ -108,7 +111,8 @@ const cur = (id: string) => (id === current ? 'page' : undefined);
     cursor: pointer;
     justify-content: space-between;
     align-items: center;
-    padding: 0.6rem 0.65rem;
+    border-radius: var(--radius);
+    padding: 0.45rem 0.65rem;
     font-weight: 600;
     line-height: 1.35;
     list-style: none;
@@ -121,6 +125,7 @@ const cur = (id: string) => (id === current ? 'page' : undefined);
 
   summary:hover {
     color: var(--blue);
+    background: var(--mist);
   }
 
   summary :global(svg) {
@@ -165,12 +170,14 @@ const cur = (id: string) => (id === current ? 'page' : undefined);
     font-weight: 650;
   }
 
-  /* the section home, as the bold first row of the old sidebar */
+  /* the section home: the title of the column, the only line is under it */
   .home {
     color: var(--ink);
     font-size: var(--step-0);
-    margin-bottom: 0.25rem;
-    padding-block: 0.5rem;
+    border-bottom: 1px solid var(--line-2);
+    border-radius: 0;
+    margin-bottom: 0.6rem;
+    padding-block: 0.4rem 0.75rem;
     font-weight: 700;
   }
 
@@ -187,8 +194,7 @@ const cur = (id: string) => (id === current ? 'page' : undefined);
   }
 
   /* groups of the plugins: folded lists inside a folded list */
-  .sub {
-    border-top: 0;
+  .sub[open] {
     padding-bottom: 0;
   }
 
