@@ -27,7 +27,9 @@ const { version, notes } = site.release;
   .card {
     background: linear-gradient(155deg, var(--blue), var(--navy) 75%);
     color: var(--white);
-    border-radius: 10px;
+    /* no light frame of the common .card, straight corners as the pictures have */
+    border: 0;
+    border-radius: 0;
     padding: 1.15rem;
     font-size: var(--step--1);
     line-height: 1.35;
@@ -71,7 +73,7 @@ const { version, notes } = site.release;
   .get {
     background: var(--white);
     color: var(--navy);
-    border-radius: var(--radius-2);
+    border-radius: var(--radius);
     justify-content: center;
     align-items: center;
     gap: 0.45rem;
