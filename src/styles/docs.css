@@ -192,8 +192,14 @@
   list-style: none;
 }
 
+/* every table is as wide as the text, like a picture */
 .prose table {
-  width: max-content;
+  width: 100%;
+  display: table;
+}
+
+.table-box {
+  overflow-x: auto;
 }
 
 /* the same letters as in the text around: no capitals, no wide or small type */

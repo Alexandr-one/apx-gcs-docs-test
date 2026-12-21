@@ -8,7 +8,7 @@
 //   - GitHub alerts (`> [!NOTE]`) become callouts.
 
 import path from 'node:path';
-import { visit } from 'unist-util-visit';
+import { SKIP, visit } from 'unist-util-visit';
 import { site } from '../docs.config.mjs';
 import { assetPath, byFile, byId, byLabel, getMeta } from './sources.mjs';
 import { treeHtml } from './tree.mjs';
@@ -126,5 +126,14 @@ export function remarkDocs({ base = '/' } = {}) {
       node.url = rewriteLink(node.url, filePath, base);
     });
     visit(tree, 'blockquote', callout);
+    // a table fills the width of the page; its box scrolls when the screen is too narrow
+    visit(tree, 'table', (node, index, parent) => {
+      parent.children[index] = {
+        type: 'tableBox',
+        data: { hName: 'div', hProperties: { className: ['table-box'] } },
+        children: [node],
+      };
+      return SKIP;
+    });
   };
 }
