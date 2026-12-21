@@ -14,3 +14,5 @@ The shortcuts configuration is split in two parts:
 * User shortcuts - completely configured by user;
 
 Additional JS functions can be defined in `Documents/UAVOS/Scripts/gcs.js` user file.
+
+The list of keys and how to turn them off are on the [Shortcuts](../preferences-shortcuts.md) page.

@@ -28,6 +28,7 @@ export const site = {
 //           index.md of the folder is /<name>/
 //   doc     the section is a single page (src/content/<doc>.md)
 //   groups  sidebar of the section, in groups; `pages` are file names without .md;
+//           `subgroups` are folded lists inside the group, with `title` and `pages`;
 //           `auto: 'plugins'` lists the pages of the plugins folder of the section
 //           by `group` of their front matter
 //   (no groups)  the sidebar is the `pages` list of src/data/<name>.yml
@@ -38,7 +39,25 @@ export const sections = [
     icon: 'monitor',
     groups: [
       { title: 'Getting started', pages: ['install', 'whatsnew'] },
-      { title: 'Main window', pages: ['efis', 'datalink', 'numbers', 'warnings'] },
+      {
+        title: 'Main window',
+        pages: ['efis', 'datalink', 'numbers', 'warnings'],
+        subgroups: [
+          {
+            title: 'Preferences',
+            pages: [
+              'preferences',
+              'preferences-language',
+              'preferences-joystick',
+              'preferences-shortcuts',
+              'preferences-sounds',
+              'preferences-graphics',
+              'preferences-plugins',
+              'preferences-updates',
+            ],
+          },
+        ],
+      },
       { title: 'Simulation', pages: ['sim', 'sim-ex'] },
       { title: 'Data exchange', pages: ['nmea', 'altnav', 'httpservice', 'scriptcompiler'] },
       {

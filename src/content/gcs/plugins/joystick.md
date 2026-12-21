@@ -4,7 +4,8 @@ group: System
 
 # Joystick interface
 
-The plugin makes joystick controls (axes, buttons, hats) available to the UAV control logic.
+The plugin makes joystick controls (axes, buttons, hats) available to the UAV control logic. How to set up a joystick is on the
+[Joystick](../preferences-joystick.md) page.
 
 Devices are accessed through operating system services, without external libraries:
 

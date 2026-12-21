@@ -45,7 +45,7 @@ yellow is a warning, blinking red is a failure. Here all of them are shown at on
 
 ![All messages of the EFIS](assets/efis/messages.webp)
 
-To see this on your screen, open **Preferences** and turn on **Highlight instruments** in the
+To see this on your screen, open [Preferences](preferences.md) and turn on **Highlight instruments** in the
 **Graphics** section. It is only a preview: the colors do not mean real failures. The switch
 goes off when the program is restarted.
 

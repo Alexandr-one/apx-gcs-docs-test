@@ -4,7 +4,7 @@ group: System
 
 # Application updates
 
-Automatic application updates support. The plugin is checking for the new releases of the software and performs automatic updates. The following platforms are supported:
+Checks for new releases of the application on GitHub. On macOS it also installs them, on Linux it
+leads to the download page.
 
-* MacOS via [Sparkle](https://sparkle-project.org/);
-* Linux via [AppImage](https://appimage.org);
+How to use it is described on the [Updates](../preferences-updates.md) page.

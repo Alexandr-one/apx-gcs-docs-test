@@ -83,12 +83,20 @@ export function getNav(): NavSection[] {
             .map(([title, items]) => ({ title: words(title), items: items.sort(byTitle) }));
           group.href = href(PLUGIN_INDEX);
         } else {
-          for (const label of g.pages ?? []) {
-            const e = find(label);
-            if (!e) continue; // listed, but the file is not there (yet)
-            used.add(e.id);
-            group.items.push(item(e));
-          }
+          const list = (labels: string[] = []) => {
+            const items: NavItem[] = [];
+            for (const label of labels) {
+              const e = find(label);
+              if (!e) continue; // listed, but the file is not there (yet)
+              used.add(e.id);
+              items.push(item(e));
+            }
+            return items;
+          };
+          group.items = list(g.pages);
+          group.subgroups = (g.subgroups ?? [])
+            .map((sg: any) => ({ title: sg.title, items: list(sg.pages) }))
+            .filter((sg: any) => sg.items.length);
         }
         if (group.items.length || group.subgroups.length) sec.groups.push(group);
       }

@@ -1,0 +1,67 @@
+{
+  "menu": {"size": 18, "labels": [
+    {"text": "Open Preferences", "at": [715, 230], "to": [596, 157]}
+  ]},
+  "preferences": {"size": 19, "labels": [
+    {"text": "Language, controls, sound", "at": [800, 173], "to": [634, 173]},
+    {"text": "How the program looks", "at": [785, 318], "to": [634, 318]},
+    {"text": "Plugins and updates", "at": [770, 437], "to": [634, 437]}
+  ]},
+  "language": {"size": 13, "zoom": 2, "crop": [315, 62, 633, 226], "pad": [30, 12, 160, 12], "labels": [
+    {"text": "Choose a language", "at": [398, 72], "to": [316, 72]}
+  ]},
+  "graphics": {"size": 13, "zoom": 2, "crop": [315, 226, 633, 397], "pad": [20, 12, 170, 12], "labels": [
+    {"text": "Size of everything", "at": [402, 28], "to": [316, 28]},
+    {"text": "Smooth movement", "at": [402, 80], "to": [316, 80]},
+    {"text": "Transparency, shadows", "at": [402, 131], "to": [316, 131]}
+  ]},
+  "joystick": {"size": 19, "labels": [
+    {"text": "Turn joysticks on", "at": [775, 98], "to": [624, 119]},
+    {"text": "Saved configurations", "at": [790, 147], "to": [626, 147]},
+    {"text": "To a file and back", "at": [775, 211], "to": [628, 211]}
+  ]},
+  "joystick-list": {"size": 19, "labels": [
+    {"text": "Make a new one", "at": [765, 112], "to": [628, 119]},
+    {"text": "Open and edit", "at": [760, 168], "to": [628, 161]}
+  ]},
+  "joystick-edit": {"size": 20, "labels": [
+    {"text": "Name and device", "at": [170, 88], "to": [310, 88]},
+    {"text": "How many controls", "at": [162, 153], "to": [310, 153]},
+    {"text": "Sticks and throttle", "at": [162, 260], "to": [310, 260]},
+    {"text": "Buttons", "at": [215, 496], "to": [310, 496]},
+    {"text": "Hat switch", "at": [200, 860], "to": [310, 860]}
+  ]},
+  "shortcuts": {"size": 28, "labels": [
+    {"text": "Add your own", "at": [1080, 75], "to": [910, 88]},
+    {"text": "Pause all the keys", "at": [1110, 135], "to": [908, 114]},
+    {"text": "Turn off the built-in keys", "at": [1150, 246], "to": [908, 246]},
+    {"text": "Key and its command", "at": [390, 455], "to": [598, 455]},
+    {"text": "On or off", "at": [1040, 470], "to": [893, 455]}
+  ]},
+  "sounds": {"size": 19, "labels": [
+    {"text": "Turn the sound off", "at": [770, 135], "to": [624, 147]},
+    {"text": "Who speaks", "at": [735, 200], "to": [[624, 174], [624, 200], [624, 225]]},
+    {"text": "Speed and tone", "at": [755, 265], "to": [[624, 252], [624, 278]]},
+    {"text": "Phrase to try the voice", "at": [790, 325], "to": [626, 305]}
+  ]},
+  "plugins": {"size": 19, "labels": [
+    {"text": "Turned on / all", "at": [820, 75], "to": [645, 46]},
+    {"text": "Plugins from GitHub", "at": [215, 84], "to": [362, 84]},
+    {"text": "On or off", "at": [780, 196], "to": [672, 189]}
+  ]},
+  "github": {"size": 19, "labels": [
+    {"text": "Add a plugin", "at": [735, 128], "to": [610, 134]},
+    {"text": "Update without asking", "at": [780, 176], "to": [608, 176]},
+    {"text": "Look for new versions", "at": [775, 262], "to": [612, 242]}
+  ]},
+  "github-install": {"size": 19, "labels": [
+    {"text": "Address of the plugin", "at": [770, 155], "to": [616, 161]},
+    {"text": "Only for a private plugin", "at": [785, 203], "to": [[616, 190], [616, 214]]},
+    {"text": "Download and turn on", "at": [775, 272], "to": [618, 255]}
+  ]},
+  "updates": {"size": 19, "labels": [
+    {"text": "Check at every start", "at": [765, 185], "to": [620, 192]},
+    {"text": "Check now", "at": [735, 295], "to": [620, 283]},
+    {"text": "Open the releases on GitHub", "at": [300, 350], "to": [440, 294]}
+  ]}
+}
