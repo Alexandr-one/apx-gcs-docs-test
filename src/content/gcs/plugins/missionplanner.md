@@ -4,208 +4,88 @@ group: MapView
 
 # Mission Planner
 
-The map of the Ground Control and the mission editor on it. The plugin is the main view of
-the application: it shows the vehicles, their flight paths and the mission of the selected
-vehicle, and lets the operator build the mission by placing objects on the map and send it
+The main map of the Ground Control. Here you see the vehicles, plan the mission and send it
 to the autopilot.
 
-Use it to:
+![A mission on the map](../assets/missionplanner/overview.webp)
 
-- see where every vehicle is, where it is going and where it has been;
-- plan a mission: the route, the runways, the taxiways, the points to observe and the airspace limits;
-- upload the mission to the vehicle and read back the one it flies;
-- command the vehicle from the map: fly to a point, look at a point.
+Every vehicle has its own mission. The map shows the mission of the selected vehicle.
 
-## The screen
+## Planning a mission
 
-The plugin takes the whole main window; the other instruments are laid over it.
+Press the plus button, choose an object and click the map where it must be. A right click
+on the map opens a menu with the same objects.
 
-| Where | What |
+![Adding an object](../assets/missionplanner/add.webp)
+
+| Object | What it is for |
 | --- | --- |
-| Top left | The mission button with the mission title and its size, the download, upload and import buttons, then the **Add object** and **Unit** buttons of the map |
-| Left | The list of the mission objects in the order they are flown |
-| Bottom left | The wind arrow (when the wind is estimated), the coordinates under the cursor, the mission site, the state of the map tiles download, the distance travelled |
-| Bottom | The row of numbers of the map (`ALT` by default), edited in place |
-| On the map | The vehicles, the mission, the home point, the commanded position and the loiter circle of the selected vehicle |
+| **Waypoint** | A point of the route |
+| **Point of interest** | A point to circle around or to keep the camera on |
+| **Runway** | Take-off and landing |
+| **Taxiway** | The path on the ground |
+| **Geofence** | A zone on the map, such as a no-fly zone |
+| **Site** | A label with the name of the place, see [Sites](sites.md) |
 
-## Moving around the map
+To move an object, click it, then drag it.
 
-| Action | Result |
-| --- | --- |
-| Drag | Moves the map |
-| Wheel | Zooms at the cursor |
-| Double click with the left / right button | Zooms in / out one level |
-| Zoom in / zoom out keys of the system | Zoom one level |
-| Click on the mission button | Shows the whole mission on the map |
-| Right click or a long press on the map | Opens the menu of the plugin at this point |
+## Editing a waypoint
 
-Following a vehicle keeps it in the center of the map; moving the map by hand stops the
-following.
+Click the waypoint twice, or click it twice in the list on the left.
 
-## Mission objects
+![The editor of a waypoint](../assets/missionplanner/waypoint.webp)
 
-A mission belongs to a vehicle: every vehicle in the fleet has its own, and the map shows
-the mission of the selected one. A mission consists of five groups of objects.
+- **Altitude** is counted from the take-off place. With **AMSL mode** on it is counted from
+  the sea level.
+- **Line tracking** keeps the vehicle on the line between the waypoints.
+- **Altitude tracking** changes the altitude evenly along the way to the waypoint.
+- **Actions** set the speed, the camera shots, the point of interest or a script.
+- **Set as current** makes the autopilot go to this waypoint.
 
-| Object | Purpose |
-| --- | --- |
-| **Runway** | Take-off and landing: the touchdown point, the direction, the approach |
-| **Waypoint** | A point of the route, with the altitude and the actions to perform there |
-| **Point of interest** | A point to loiter around or to keep the camera on |
-| **Taxiway** | A point of the path on the ground |
-| **Geofence** | An airspace limit: a circle, a polygon or a line |
+Other objects are edited in the same way.
 
-### Adding an object
+## Checking the route
 
-1. Press **Add object** and choose the kind of the object. The cursor gets its icon.
-2. Click on the map where the object must be.
-
-The same list opens by a right click on the map: the object is then placed at the point of
-the click. A chosen tool is cancelled by a right click or by pressing its button again.
-
-### Editing an object
-
-- Click an object to select it; a selected object is moved by dragging.
-- Click a selected object to open its editor: the fields listed below, **Remove** and,
-  for the objects the autopilot goes through one by one, **Set as current**: the autopilot
-  switches to this object.
-- The same editor opens from the list on the left: the first click selects the object, the
-  second opens the editor and centers the map on the object.
-
-Every object has the **Order** field, its sequence number, and the **Position**.
-
-### Waypoint
-
-| Field | Meaning |
-| --- | --- |
-| Altitude | Altitude of the waypoint, m: above the ground, or above the sea level in AMSL mode |
-| AMSL mode | The altitude is given above the mean sea level |
-| Altitude tracking | The altitude changes linearly along the leg |
-| Line tracking | The vehicle keeps the line of the leg instead of flying straight to the point |
-| Actions | What happens at the waypoint, see below |
-
-Actions of a waypoint:
-
-| Action | Meaning |
-| --- | --- |
-| Speed | Speed to fly to the waypoint with, m/s; `off` keeps the current one |
-| POI | The point of interest linked to the waypoint; `off` for none |
-| Script | The function of the onboard script (`@function`) to call at the waypoint |
-| Cam | Camera shots: `off`, `single`, `dist` (every *Dist* meters), `time` (every *Time* milliseconds) |
-
-The path to every waypoint is drawn as the vehicle will fly it, with its turn radius, and
-its color tells what the planner thinks of it:
+The color of a line tells if the vehicle can fly it.
 
 | Color | Meaning |
 | --- | --- |
-| Green | The path from the start to the first waypoint |
-| Cyan | A normal leg; blue when line tracking is on |
-| Yellow | The leg is short compared to the turn of the vehicle |
-| Red | The waypoint cannot be reached with this turn radius, or the leg crosses a deny zone |
+| Green | The way to the first waypoint |
+| Cyan, blue | A normal leg. Blue means that line tracking is on |
+| Yellow | The leg is too short for a comfortable turn |
+| Red | The waypoint cannot be reached, or the leg crosses a no-fly zone |
 
-Hovering a waypoint shows the length of the leg and of the route up to it, the flight time
-and the altitude.
+A no-fly zone is a geofence with the `deny` role.
 
-### Runway
+![A route through a no-fly zone](../assets/missionplanner/denyzone.webp)
 
-| Field | Meaning |
-| --- | --- |
-| Type | Landing pattern: `left` or `right` |
-| Approach length | Length of the final approach, m |
-| HMSL | Altitude of the runway above the mean sea level, m |
-| Delta North, Delta East | The second point of the runway, which sets its direction, m from the first |
+> [!WARNING]
+> A mission that crosses a no-fly zone can still be uploaded. The Ground Control only shows
+> a warning, so check the route before the flight.
 
-On the map the direction and the approach are set by dragging the end point and the
-approach point of a selected runway.
+## Sending the mission to the vehicle
 
-### Point of interest
+The mission button at the top left turns yellow when you change the mission. It is green again
+after the mission is sent to the vehicle or saved to a file.
 
-| Field | Meaning |
-| --- | --- |
-| HMSL | Altitude of the object above the mean sea level, m; `ground` for the terrain level |
-| Radius | Loiter radius, m; a negative radius means a counterclockwise turn |
-| Orbits | Number of orbits to loiter; `default` leaves it to the autopilot |
-| Time | Loiter time, min; `default` leaves it to the autopilot |
+Press the up arrow next to it to send the mission to the vehicle, or the down arrow to load
+the mission from the vehicle. Loading replaces the mission on the screen. The arrows are
+hidden when the mission is the same in both places.
 
-### Geofence
+## Mission menu
 
-| Field | Meaning |
-| --- | --- |
-| Role | `safe`, `deny`, `term` or `aux`; the color of the zone on the map follows the role |
-| Shape | `circle`, `polygon` or `line` |
-| Label | Name of the zone |
-| Top, Bottom | Vertical limits, m AMSL; `unlimited` and `ground` when not set |
-| Radius | Radius of a circle, m, 100 m at least |
-| Points | Vertices of a polygon, or the second point of a line |
+Press the mission button to name the mission and to see its objects by type.
 
-What the autopilot does at the border of a zone of each role is defined by the firmware.
+![The mission menu](../assets/missionplanner/menu.webp)
 
-The planner checks the route against the `deny` zones while it is edited: a waypoint inside
-such a zone and a leg that crosses one are marked on the map, and uploading such a mission
-gives the warning *Mission path crosses deny zones*. The mission is uploaded anyway: the
-check is a hint for the operator, not a lock.
-
-## The mission and the vehicle
-
-The mission on the screen and the mission in the autopilot are two copies. The mission
-button is green when they are the same and yellow when the one on the screen was changed.
-
-| Button | Action |
-| --- | --- |
-| Download | Requests the mission from the vehicle and replaces the one on the screen |
-| Upload | Sends the mission on the screen to the vehicle |
-| Import | Loads a mission from a file; shown while the mission is empty |
-
-The download and upload buttons are shown only while the copies differ.
-
-## Tools
-
-The mission button opens the mission itself: its **Title**, the groups of objects with
-**Clear** in each, **Clear mission** and the **Tools**.
-
-| Tool | Action |
-| --- | --- |
-| Altitude adjust | Adds a value to the altitude of every waypoint |
-| Altitude set | Sets one altitude for every waypoint |
-| Reverse | Reverses the order of the waypoints: the last becomes the first |
-| Copy | Copies the mission to another vehicle of the fleet |
-| Share | Export to a file and import from a file |
-
-## Files
-
-Missions are exported to and imported from `Documents/UAVOS/Missions`.
-
-| File | Content |
-| --- | --- |
-| `*.mission` | The whole mission, JSON |
-| `*.geofence` | The geofences only |
-
-A file with geofences only is added to the mission on the screen: the zones it already has
-at the same place are skipped, the rest of the mission is kept. The default name of an
-exported file is made of the site, the vehicle and the mission title.
+The button with three dots opens the tools: change the altitude of all waypoints, reverse
+the route, copy the mission to another vehicle, save it to a file or open it from a file.
 
 ## Commands from the map
 
-The **Unit** button and the right click menu send commands for the point of the click.
+Press the unit button, choose a command and click the map.
 
-| Command | Action |
-| --- | --- |
-| Fly here | The selected vehicle flies to the point |
-| Look here | The camera of the selected vehicle is pointed at the point |
-| Service → INS → Set home | Moves the home point of the vehicle |
-| Service → INS → Fix position | Sends the point to the navigation system as the position of the vehicle |
+![Commands to the vehicle](../assets/missionplanner/commands.webp)
 
-## Preferences
-
-**Preferences** in the menu of the plugin:
-
-| Setting | Meaning |
-| --- | --- |
-| Tiles provider | The map plugin that supplies the tiles: `default` or any provider Qt Location has on this system |
-| Map type | One of the map types the provider offers |
-
-## Related plugins
-
-The map is extended by other plugins, each described on its own page: *Location* downloads
-and caches the map tiles, *Elevation Map* shows the terrain under the route, *KML overlay*
-draws the airspaces of KML files, *Sites* names the areas the missions belong to.
+- **Fly here** sends the vehicle to the point.
+- **Look here** points the camera at it.
