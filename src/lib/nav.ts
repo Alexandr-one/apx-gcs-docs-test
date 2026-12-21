@@ -137,7 +137,7 @@ export const groupOf = (s: NavSection | undefined, id: string) =>
     (g) =>
       g.items.some((i) => i.id === id) ||
       g.subgroups.some((sg) => sg.items.some((i) => i.id === id)) ||
-      (id === PLUGIN_INDEX && g.subgroups.length > 0),
+      (id === PLUGIN_INDEX && g.href === href(PLUGIN_INDEX)),
   );
 
 export { site };
