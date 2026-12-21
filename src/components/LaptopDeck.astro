@@ -1,39 +1,71 @@
 ---
 // The keyboard part of the laptop in the hero (Landing.astro), seen from the front:
 // it is narrow at the hinge and wide at the edge. Drawn here, no picture to load.
-const LID = 50; // the lid starts here, of 1000
-const DEPTH = 92;
+const LID = 55; // the lid starts here, of 1000
+const DEPTH = 176;
 const left = (y: number) => LID * (1 - y / DEPTH);
 /** A point of the deck: u - from the left edge (0) to the right one (1), y - from the hinge. */
-const at = (u: number, y: number) =>
-  `${(left(y) + u * (1000 - 2 * left(y))).toFixed(1)} ${y.toFixed(1)}`;
+const X = (u: number, y: number) => left(y) + u * (1000 - 2 * left(y));
+const at = (u: number, y: number) => `${X(u, y).toFixed(1)} ${y.toFixed(1)}`;
 const quad = (u1: number, u2: number, y1: number, y2: number) =>
   `M${at(u1, y1)}L${at(u2, y1)}L${at(u2, y2)}L${at(u1, y2)}Z`;
 
-const ones = (n: number) => Array(n).fill(1);
-const rows = [
-  { h: 5, keys: ones(14) },
-  { h: 8, keys: [...ones(13), 1.6] },
-  { h: 9, keys: [1.6, ...ones(12), 1.2] },
-  { h: 10, keys: [1.9, ...ones(11), 1.9] },
-  { h: 11, keys: [2.4, ...ones(10), 2.4] },
-  { h: 12, keys: [1.2, 1.2, 1.2, 1.4, 5.4, 1.4, 1.2, 1.2, 1.2] },
+// A key: what is written on it, its width (1 is a letter), the sign typed with Shift.
+type Key = [text: string, width?: number, shift?: string];
+const pairs = (list: string): Key[] => list.split(' ').map((k) => [k[0], 1, k[1]]);
+const letters = (list: string): Key[] => [...list].map((k) => [k]);
+const rows: { h: number; keys: Key[] }[] = [
+  { h: 10, keys: [['Esc'], ...Array.from({ length: 12 }, (_, i): Key => [`F${i + 1}`]), ['Del']] },
+  { h: 18, keys: [...pairs('`~ 1! 2@ 3# 4$ 5% 6^ 7& 8* 9( 0) -_ =+'), ['Backspace', 1.7]] },
+  { h: 19, keys: [['Tab', 1.5], ...letters('QWERTYUIOP'), ...pairs('[{ ]} \\|')] },
+  { h: 20, keys: [['Caps', 1.8], ...letters('ASDFGHJKL'), ...pairs(`;: '"`), ['Enter', 1.8]] },
+  { h: 21, keys: [['Shift', 2.3], ...letters('ZXCVBNM'), ...pairs(',< .> /?'), ['Shift', 2.3]] },
+  {
+    h: 22,
+    keys: [['Ctrl', 1.2], ['Fn'], ['Super', 1.2], ['Alt', 1.2], ['', 5], ['Alt', 1.2], ['Ctrl', 1.2], ['←'], ['↑↓'], ['→']],
+  },
 ];
-const [from, to, gap] = [0.1, 0.9, 0.0045];
-let y = 6;
+const [from, to, gap] = [0.075, 0.925, 0.005];
+let y = 7;
 let keys = '';
-for (const { h, keys: widths } of rows) {
-  const unit = (to - from + gap) / widths.reduce((a, b) => a + b, 0);
+const signs: { text: string; at: string; size: number; dim?: boolean }[] = [];
+/** A sign lies on the deck: it is flattened and leans to the point where the edges meet. */
+const sign = (text: string, u: number, mid: number, size: number, dim = false) => {
+  const lean = ((2 * u - 1) * LID) / DEPTH;
+  signs.push({
+    text,
+    size,
+    dim,
+    at: `matrix(1 0 ${lean.toFixed(3)} .82 ${X(u, mid).toFixed(1)} ${(mid + size * 0.3).toFixed(1)})`,
+  });
+};
+for (const { h, keys: list } of rows) {
+  const unit = (to - from + gap) / list.reduce((sum, k) => sum + (k[1] ?? 1), 0);
   let u = from;
-  for (const w of widths) {
-    keys += quad(u, u + w * unit - gap, y, y + h);
-    u += w * unit;
+  for (const [text, width = 1, shift] of list) {
+    const end = u + width * unit - gap;
+    const mid = (u + end) / 2;
+    if (text === '↑↓') {
+      // two keys of half the height
+      keys += quad(u, end, y, y + h / 2 - 0.8) + quad(u, end, y + h / 2 + 0.8, y + h);
+      sign('↑', mid, y + h / 4 - 0.4, 9);
+      sign('↓', mid, y + h * 0.75 + 0.4, 9);
+    } else {
+      keys += quad(u, end, y, y + h);
+      if (shift) {
+        sign(shift, mid - 0.01, y + h / 2, 12, true);
+        sign(text, mid + 0.01, y + h / 2, 13);
+      } else if (text) {
+        sign(text, mid, y + h / 2, h < 12 ? 8.5 : text.length > 1 ? 10.5 : 14);
+      }
+    }
+    u += width * unit;
   }
-  y += h + 1.8;
+  y += h + 2.6;
 }
 ---
 
-<svg class="deck" viewBox="0 0 1000 106" aria-hidden="true">
+<svg class="deck" viewBox={`0 0 1000 ${DEPTH + 14}`} aria-hidden="true">
   <defs>
     <linearGradient id="deck-metal" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#7f8a95"></stop>
@@ -49,8 +81,17 @@ for (const { h, keys: widths } of rows) {
   <path d={quad(0, 1, 0, DEPTH)} fill="url(#deck-metal)"></path>
   <path d={quad(from - 0.006, to + 0.006, 4.5, y)} fill="#8b959f"></path>
   <path d={keys} fill="#161b21"></path>
-  <path d={quad(0.36, 0.64, y + 4, DEPTH - 2)} fill="#c3cad1" stroke="#98a2ac" stroke-width="0.8"></path>
-  <path d={`M0 ${DEPTH}H1000V96Q1000 106 984 106H16Q0 106 0 96Z`} fill="url(#deck-edge)"></path>
+  <g fill="#f2f5f8" text-anchor="middle" font-weight="500">
+    {
+      signs.map((s) => (
+        <text transform={s.at} font-size={s.size} opacity={s.dim ? 0.65 : undefined}>
+          {s.text}
+        </text>
+      ))
+    }
+  </g>
+  <path d={quad(0.35, 0.65, y + 4, DEPTH - 2)} fill="#c3cad1" stroke="#98a2ac" stroke-width="0.8"></path>
+  <path d={`M0 ${DEPTH}H1000v4q0 10-16 10H16q-16 0-16-10Z`} fill="url(#deck-edge)"></path>
 </svg>
 
 <style>
