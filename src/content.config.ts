@@ -8,7 +8,7 @@ import { contentRoot, idFor } from './lib/sources.mjs';
 // `landing` in the front matter of a section home (index.md) or of home.md
 // makes it a product page instead of a documentation page. A link (`href`) is
 // written as in the text: the path of a Markdown file, `#id` or a full address.
-// A picture is a path from the file: `assets/x.jpg`.
+// A picture is a path from the file: `assets/x.webp`.
 
 const action = z.object({ label: z.string(), href: z.string(), icon: z.string().optional() });
 const head = {

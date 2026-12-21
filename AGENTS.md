@@ -52,7 +52,7 @@ order they are written. `src/content.config.ts` lists the kinds of blocks and th
 `specs`, `cta`. To add a block, copy one of the same kind and change its words.
 
 - A link is written as in the text: the path of a Markdown file, `#id` or a full address.
-- A picture is a path from the file (`assets/x.jpg`). A screenshot of Ground Control goes to
+- A picture is a path from the file (`assets/x.webp`). Pictures are WebP, not wider than 1600 px. A screenshot of Ground Control goes to
   `src/content/gcs/assets/screens/`; a `features` item whose screenshot is not there yet is
   shown without it.
 - Every number and every claim of a product page must have a source: the company website,

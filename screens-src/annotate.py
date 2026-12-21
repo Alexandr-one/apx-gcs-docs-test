@@ -22,6 +22,7 @@ FONT = ROOT / 'screens-src/label-font.ttf'
 PAPER = (232, 238, 244, 255)
 NAVY, WHITE = (15, 42, 68, 255), (255, 255, 255, 255)
 K = 2   # the result is twice as large, so that the labels stay sharp
+MAX = 1600  # px, the text column is 800 px wide: enough for a sharp screen too
 SS = 2  # the overlay is drawn larger and reduced, for smooth edges
 
 
@@ -81,6 +82,8 @@ def main(page):
         shadow = Image.new('RGBA', img.size, (0, 0, 0, 0))
         shadow.putalpha(over.getchannel('A').filter(ImageFilter.GaussianBlur(size * k * .25)).point(lambda v: v * 0.5))
         img = Image.alpha_composite(Image.alpha_composite(img, shadow), over).convert('RGB')
+        if img.width > MAX:
+            img = img.resize((MAX, round(img.height * MAX / img.width)), Image.LANCZOS)
         img.save(out / f'{name}.webp', quality=84, method=6)
         print(name, img.size)
 

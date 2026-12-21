@@ -5,8 +5,8 @@ landing:
   eyebrow: UAVOS™ flight control
   headline: One autopilot for every vehicle you build
   lead: APX is a complete flight control system for unmanned vehicles from under 15 kg to 4,000 kg take-off weight. Onboard avionics, firmware and open-source ground control software, working as one.
-  image: assets/hero-helicopter.jpg
-  alt: An unmanned helicopter in flight in front of a forested hillside
+  image: assets/hero-helicopter.webp
+  alt: An unmanned helicopter in flight over a snowy hillside
   actions:
     - label: Does it fit my vehicle?
       href: '#fit'
@@ -141,7 +141,7 @@ landing:
     - type: text
       eyebrow: Architecture
       title: A distributed system
-      image: assets/system.png
+      image: assets/system.webp
       alt: 'The APX system: nodes of the autopilot on the vehicle and the ground control'
 
     - type: cards
@@ -151,22 +151,22 @@ landing:
       title: Flying on aircraft of every class
       lead: The same control system flies the UAVOS™ aircraft, from a 16 kg fixed-wing UAS to a 500 kg helicopter and a solar platform in the stratosphere.
       items:
-        - image: assets/apusduo.jpg
+        - image: assets/apusduo.webp
           alt: A solar tandem-wing aircraft in the stratosphere, seen from its own camera
           meta: Stratospheric platform
           title: ApusDuo
           text: Solar-powered high-altitude platform station.
-        - image: assets/uvh-500.jpg
+        - image: assets/uvh-500.webp
           alt: The UVH-500 unmanned helicopter
           meta: Helicopter
           title: UVH-500
           text: Unmanned helicopter, 500 kg take-off weight.
-        - image: assets/albatross.jpg
+        - image: assets/albatross.webp
           alt: The Albatross 2.2 aircraft
           meta: Long endurance
           title: Albatross 2.2
           text: About 20 hours in the air with a 40 kg payload.
-        - image: assets/borey.jpg
+        - image: assets/borey.webp
           alt: The Borey fixed-wing aircraft
           meta: Fixed wing
           title: Borey-10
