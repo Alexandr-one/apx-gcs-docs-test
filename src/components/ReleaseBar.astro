@@ -1,6 +1,8 @@
 ---
-// A strip above the header: the latest release, what is new in it and where to get it.
+// A strip above the header: the latest release. Its name is the download link,
+// next to it is the page about what has changed.
 // The version is `release` of src/docs.config.mjs.
+import Icon from './Icon.astro';
 import { href, site } from '../lib/nav';
 
 const { version, notes } = site.release;
@@ -8,34 +10,71 @@ const { version, notes } = site.release;
 
 <aside class="release" aria-label="Latest release">
   <div class="container">
-    <span>Latest version: <strong>Ground Control {version}</strong></span>
-    <a href={href(notes)}>What's new</a>
-    <a href={site.releases} rel="noopener">Download</a>
+    <span class="tag">New</span>
+    <a class="get" href={site.releases} rel="noopener" title="Download">Ground Control {version}</a>
+    <a class="notes" href={href(notes)}>
+      What's new
+      <Icon name="arrow-right" size={14} />
+    </a>
   </div>
 </aside>
 
 <style>
   .release {
-    background: var(--navy);
-    color: var(--on-dark);
+    background: linear-gradient(90deg, var(--navy-2), var(--blue-2) 50%, var(--navy-2));
+    color: var(--white);
     font-size: var(--step--1);
   }
 
-  .release .container {
-    flex-wrap: wrap;
+  .container {
     justify-content: center;
-    gap: 0.2rem 1.4rem;
-    padding-block: 0.55rem;
+    align-items: center;
+    padding-block: 0.5rem;
     display: flex;
   }
 
-  .release strong {
+  .tag {
+    background: var(--white);
+    color: var(--navy);
+    border-radius: 99px;
+    margin-right: 0.7rem;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  a {
     color: inherit;
   }
 
-  .release a {
-    color: var(--white);
+  .get {
     font-weight: 600;
-    text-underline-offset: 0.2em;
+    text-decoration: underline;
+    text-decoration-color: #ffffff80;
+    text-underline-offset: 0.28em;
+    transition: text-decoration-color 0.2s var(--ease);
+  }
+
+  .get:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .notes {
+    border-left: 1px solid #ffffff40;
+    align-items: center;
+    gap: 0.35rem;
+    margin-left: 1rem;
+    padding-left: 1rem;
+    text-decoration: none;
+    display: inline-flex;
+  }
+
+  .notes :global(svg) {
+    transition: transform 0.2s var(--ease);
+  }
+
+  .notes:hover :global(svg) {
+    transform: translateX(3px);
   }
 </style>

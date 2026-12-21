@@ -1,0 +1,104 @@
+---
+// The card under "On this page": the latest release and the download button.
+// The version is `release` of src/docs.config.mjs.
+import Bird from './Bird.astro';
+import Icon from './Icon.astro';
+import { href, site } from '../lib/nav';
+
+const { version, notes } = site.release;
+---
+
+<section class="card" aria-label="Download Ground Control" data-pagefind-ignore>
+  <Bird class="bird" />
+  <p class="name">Latest Ground Control</p>
+  <p class="version">{version}</p>
+  <p class="systems"><Icon name="laptop" size={15} /> Linux and macOS</p>
+  <a class="get" href={site.releases} rel="noopener">
+    <Icon name="download" size={16} />
+    Download
+  </a>
+  <a class="notes" href={href(notes)}>
+    What's new
+    <Icon name="arrow-right" size={14} />
+  </a>
+</section>
+
+<style>
+  .card {
+    background: linear-gradient(155deg, var(--blue), var(--navy) 75%);
+    color: var(--white);
+    border-radius: 10px;
+    padding: 1.15rem;
+    font-size: var(--step--1);
+    line-height: 1.35;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card > :global(.bird) {
+    color: #ffffff12;
+    width: 9.5rem;
+    position: absolute;
+    top: -0.6rem;
+    right: -3.2rem;
+  }
+
+  .card > :not(:global(.bird)) {
+    position: relative;
+  }
+
+  .name {
+    color: var(--on-dark);
+    font-weight: 600;
+  }
+
+  .version {
+    margin-top: 0.15rem;
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .systems {
+    color: var(--on-dark);
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.4rem;
+    display: flex;
+  }
+
+  .get {
+    background: var(--white);
+    color: var(--navy);
+    border-radius: var(--radius-2);
+    justify-content: center;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 1rem;
+    padding: 0.6rem 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s var(--ease);
+    display: flex;
+  }
+
+  .get:hover {
+    background: var(--tint);
+  }
+
+  .notes {
+    color: var(--white);
+    justify-content: center;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.75rem;
+    text-decoration: none;
+    display: flex;
+  }
+
+  .notes:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+</style>

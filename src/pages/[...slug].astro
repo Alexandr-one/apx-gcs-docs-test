@@ -10,6 +10,7 @@ import Landing from '../components/Landing.astro';
 import Mermaid from '../components/Mermaid.astro';
 import DocTitle from '../components/DocTitle.astro';
 import Sidebar from '../components/Sidebar.astro';
+import ReleaseCard from '../components/ReleaseCard.astro';
 import Toc from '../components/Toc.astro';
 import { fileHref, flat, getNav, groupOf, href, sectionOf } from '../lib/nav';
 import { rewriteLink } from '../lib/remark-docs.mjs';
@@ -225,6 +226,7 @@ if (documents.length) toc.push({ depth: 2, slug: 'documents', text: 'Documents' 
 
     <aside class="doc__toc">
       <Toc headings={toc} />
+      <ReleaseCard />
     </aside>
   </div>
   <Mermaid />

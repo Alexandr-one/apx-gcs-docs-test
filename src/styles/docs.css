@@ -25,6 +25,24 @@
   overflow-y: auto;
 }
 
+/* a long list of headings scrolls by itself, the card under it stays in view */
+.doc__toc {
+  flex-direction: column;
+  gap: 1.75rem;
+  display: flex;
+}
+
+.doc__toc > .toc {
+  min-height: 3.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+  overflow-y: auto;
+}
+
+.doc__toc > :not(.toc) {
+  flex: none;
+}
+
 .doc__main {
   min-width: 0;
 }
