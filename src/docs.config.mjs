@@ -12,7 +12,7 @@ export const site = {
   repo: 'https://github.com/uavos/apx-gcs',
   branch: 'main',
   // The latest release: the strip above the header. `notes` is the id of the page about it.
-  release: { version: '11.2.33', notes: 'gcs/whatsnew' },
+  release: { version: '11.2.33', notes: 'gcs/whatsnew-11-2-33' },
   releases: 'https://github.com/uavos/apx-gcs/releases/latest',
   // An absolute link (/subscribe) to a page this site does not have goes to
   // the old documentation site.
@@ -38,7 +38,21 @@ export const sections = [
     title: 'Ground Control',
     icon: 'monitor',
     groups: [
-      { title: 'Getting started', pages: ['install', 'whatsnew'] },
+      {
+        title: 'Getting started',
+        pages: [
+          'install',
+          // a page for every version, the newest first
+          'whatsnew-11-2-33',
+          'whatsnew-11-2-32',
+          'whatsnew-11-2-31',
+          'whatsnew-11-2-30',
+          'whatsnew-11-2-29',
+          'whatsnew-11-2-28',
+          'whatsnew-11-2-27',
+          'whatsnew-11-2-26',
+        ],
+      },
       {
         title: 'Main window',
         pages: ['efis', 'datalink', 'numbers', 'warnings'],

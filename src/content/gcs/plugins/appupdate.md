@@ -36,4 +36,4 @@ finds them there.
   of the program.
 * The computer needs the internet for the check. Without it the program works as usual.
 
-What is new in the latest version is on the [What's new](../whatsnew.md) page.
+What is new in the latest version is on the [What's new](../whatsnew-11-2-33.md) page.
