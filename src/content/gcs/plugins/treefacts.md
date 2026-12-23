@@ -9,7 +9,7 @@ for developers and is not needed for flights.
 
 Press **Windows**, the monitor button at the top right, and choose **System tree**.
 
-![System tree](../assets/plugins/systree.webp)
+![System tree](../assets/plugins/systree.svg)
 
 It helps to find the name of a setting for a script, or to check what the program has in memory when
 something works in a wrong way. The values are live, so do not change what you do not know.

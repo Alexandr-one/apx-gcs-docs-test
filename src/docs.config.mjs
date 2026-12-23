@@ -14,6 +14,9 @@ export const site = {
   // The latest release: the strip above the header. `notes` is the id of the page about it.
   release: { version: '11.2.33', notes: 'gcs/whatsnew-11-2-33' },
   releases: 'https://github.com/uavos/apx-gcs/releases/latest',
+  // The autopilot firmware: the card of the Autopilot pages shows its latest release,
+  // asked from GitHub; `version` is shown when GitHub does not answer.
+  firmware: { repo: 'uavos/apx-ap', version: '11.2.23' },
   // An absolute link (/subscribe) to a page this site does not have goes to
   // the old documentation site.
   legacy: 'https://docs.uavos.com',
@@ -63,7 +66,7 @@ export const sections = [
       },
       {
         title: 'Main window',
-        pages: ['efis', 'datalink', 'numbers', 'warnings'],
+        pages: ['efis', 'control', 'datalink', 'numbers', 'warnings'],
         subgroups: [
           {
             title: 'Preferences',
@@ -87,6 +90,32 @@ export const sections = [
     ],
   },
   { name: 'fw', title: 'Integration', icon: 'sliders' },
-  { name: 'hw', title: 'Hardware', icon: 'cpu' },
+  {
+    name: 'ap',
+    title: 'Autopilot',
+    icon: 'cpu',
+    groups: [
+      {
+        title: 'Shiva: flight control',
+        pages: ['shiva', 'emg', 'rpv', 'uav', 'wpt', 'stby', 'taxi', 'takeoff', 'landing'],
+      },
+      {
+        title: 'Shiva: regulators',
+        pages: ['reg', 'reg-tilt', 'reg-yaw', 'reg-hdg', 'reg-tecs', 'reg-eng', 'reg-taxi', 'reg-wing', 'reg-hover'],
+      },
+      {
+        title: 'Shiva: mission and safety',
+        pages: ['mission', 'geofence', 'safety', 'perf', 'guide', 'cam', 'estimators', 'init'],
+      },
+      {
+        title: 'Modules',
+        pages: ['ins', 'controls', 'ats', 'swarm', 'script', 'identity', 'telemetry', 'vcp', 'protocols'],
+      },
+      {
+        title: 'Nodes',
+        pages: ['nodes', 'nav', 'gps', 'cas', 'com', 'ifc', 'servo', 'ghanta', 'sim'],
+      },
+    ],
+  },
   { name: 'contacts', title: 'Contacts', doc: 'contacts' },
 ];

@@ -10,7 +10,7 @@ which sensors the filter uses now and what is wrong with them.
 
 Press **Windows**, the monitor button at the top right, and choose **EKF Status**.
 
-![EKF Status](../assets/plugins/ekf.webp)
+![EKF Status](../assets/plugins/ekf.svg)
 
 | Part | What it shows |
 | --- | --- |

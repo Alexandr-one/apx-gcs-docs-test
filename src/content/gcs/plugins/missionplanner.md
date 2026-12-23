@@ -8,7 +8,7 @@ order: 1
 The main map of the Ground Control. Here you see the vehicles, plan the mission and send it
 to the autopilot.
 
-![A mission on the map](../assets/missionplanner/overview.webp)
+![A mission on the map](../assets/missionplanner/overview.svg)
 
 Every vehicle has its own mission. The map shows the mission of the selected vehicle.
 
@@ -17,7 +17,7 @@ Every vehicle has its own mission. The map shows the mission of the selected veh
 Press the plus button, choose an object and click the map where it must be. A right click
 on the map opens a menu with the same objects.
 
-![Adding an object](../assets/missionplanner/add.webp)
+![Adding an object](../assets/missionplanner/add.svg)
 
 | Object | What it is for |
 | --- | --- |
@@ -34,7 +34,7 @@ To move an object, click it, then drag it.
 
 Click the waypoint twice, or click it twice in the list on the left.
 
-![The editor of a waypoint](../assets/missionplanner/waypoint.webp)
+![The editor of a waypoint](../assets/missionplanner/waypoint.svg)
 
 - **Altitude** is counted from the take-off place. With **AMSL mode** on it is counted from
   the sea level.
@@ -79,7 +79,7 @@ a bottom altitude. The **Role** sets what the zone is and its color:
 | `term` | Dark gray | A flight termination zone |
 | `aux` | Blue | An auxiliary zone |
 
-![A route through a no-fly zone](../assets/missionplanner/denyzone.webp)
+![A route through a no-fly zone](../assets/missionplanner/denyzone.svg)
 
 > [!WARNING]
 > A mission that crosses a no-fly zone can still be uploaded. The Ground Control only shows
@@ -114,7 +114,7 @@ hidden when the mission is the same in both places.
 
 Press the mission button to name the mission and to see its objects by type.
 
-![The mission menu](../assets/missionplanner/menu.webp)
+![The mission menu](../assets/missionplanner/menu.svg)
 
 The button with three dots opens the tools: change the altitude of all waypoints, reverse
 the route, copy the mission to another vehicle, save it to a file or open it from a file.
@@ -123,7 +123,7 @@ the route, copy the mission to another vehicle, save it to a file or open it fro
 
 Press the unit button, choose a command and click the map.
 
-![Commands to the vehicle](../assets/missionplanner/commands.webp)
+![Commands to the vehicle](../assets/missionplanner/commands.svg)
 
 - **Fly here** sends the vehicle to the point.
 - **Look here** points the camera at it.

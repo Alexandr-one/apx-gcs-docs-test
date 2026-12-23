@@ -11,7 +11,7 @@ the same address, and this window changes it without taking the servo out of the
 Press **Windows**, the monitor button at the top right, and choose **Generic Servo config**. In **Port** choose the port of the autopilot the servos are
 connected to, then open the tab of your servo.
 
-![Generic Servo config](../assets/plugins/servo.webp)
+![Generic Servo config](../assets/plugins/servo.svg)
 
 | | Volz | Futaba SBUS |
 | --- | --- | --- |

@@ -3,7 +3,7 @@
 Preferences are the settings of the program itself: its language, controls, sound, look,
 plugins and updates. They stay on this computer and do not change anything in the vehicle.
 
-![The Preferences page](assets/preferences/preferences.webp)
+![The Preferences page](assets/preferences/preferences.svg)
 
 ## How to open
 
@@ -11,7 +11,7 @@ On Linux, press the menu button at the right end of the row of buttons above the
 **Application**, **Preferences**. On macOS, Preferences are in the menu of the program at the
 top of the screen. They are also the first item of the application menu:
 
-![Preferences in the application menu](assets/preferences/menu.webp)
+![Preferences in the application menu](assets/preferences/menu.svg)
 
 Most settings work at once and are saved by themselves, there is no common Save button. If a
 restart is needed, the page of the setting says so.

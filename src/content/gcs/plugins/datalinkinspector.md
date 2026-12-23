@@ -9,7 +9,7 @@ packet. Use it when something does not arrive: a command, a setting, a value.
 
 Press **Tools**, the dot grid button at the top right, and choose **Datalink Inspector**. New lines appear by themselves:
 
-![Datalink Inspector](../assets/plugins/inspector.webp)
+![Datalink Inspector](../assets/plugins/inspector.svg)
 
 | Line | What it means |
 | --- | --- |

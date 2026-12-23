@@ -16,7 +16,7 @@ If you only want to fly, you do not need it:
 | Part | What it does |
 | --- | --- |
 | Ground control | Starts the other parts, shows the flight and sends commands |
-| Autopilot | The [autopilot program](../hw/sim.md) on the computer, `sim-linux` or `sim-darwin`. It comes with the [firmware](https://github.com/uavos/apx-ap/releases/latest) |
+| Autopilot | The [autopilot program](../ap/sim.md) on the computer, `sim-linux` or `sim-darwin`. It comes with the [firmware](https://github.com/uavos/apx-ap/releases/latest) |
 | Simulator | [X-Plane or apx-fdm](plugins/simulator.md#two-simulators), it plays the aircraft. Both use the same data |
 
 They talk over the network, UDP, so they can also run on different computers:

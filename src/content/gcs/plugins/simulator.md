@@ -34,7 +34,7 @@ added to the ground control on December 14, 2026.
 Press **Tools**, the dot grid button at the top right, and choose **Simulator**. When the *LOCAL* or
 the *SIM* vehicle is selected, there is also a button with a fan next to it.
 
-![Settings of the simulator](../assets/plugins/simulator.webp)
+![Settings of the simulator](../assets/plugins/simulator.svg)
 
 | Setting | What it does |
 | --- | --- |

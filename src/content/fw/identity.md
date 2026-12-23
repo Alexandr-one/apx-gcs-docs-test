@@ -14,4 +14,4 @@ The vehicle is seen by the GCS through some interface, which is usually a radio 
 
 The module has `mode` parameter, which sets the external interface for the GCS datalink, and which has different set of options for each node.
 
-F.ex., the onboard radio modem ([`com`](../hw/com.md) node) can have the `mode` parameter set to `radio`, and the ground modem will have the `mode` set to `usb`. Then the GCS with the connected ground modem via USB, will recognize two vehicles (identities) - ground and onboard.
+F.ex., the onboard radio modem ([`com`](../ap/com.md) node) can have the `mode` parameter set to `radio`, and the ground modem will have the `mode` set to `usb`. Then the GCS with the connected ground modem via USB, will recognize two vehicles (identities) - ground and onboard.

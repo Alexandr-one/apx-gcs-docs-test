@@ -31,7 +31,7 @@ mission and the configuration of the nodes at that moment.
 The window is opened by its button in the launcher of the main window and remembers
 whether it was open.
 
-![Telemetry](../assets/plugins/telemetry.webp)
+![Telemetry](../assets/plugins/telemetry.svg)
 
 | Part | What |
 | --- | --- |

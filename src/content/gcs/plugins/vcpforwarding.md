@@ -12,7 +12,7 @@ computer. VCP means *virtual communication port*, it is a port of the autopilot 
 
 Press **Tools**, the dot grid button at the top right, and choose **VCP forwarding**. There are two ways to connect, **Serial** and **UDP**:
 
-![Serial forwarding](../assets/plugins/vcp.webp)
+![Serial forwarding](../assets/plugins/vcp.svg)
 
 | Setting | Serial | UDP |
 | --- | --- | --- |

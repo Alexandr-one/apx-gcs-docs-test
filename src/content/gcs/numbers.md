@@ -9,7 +9,7 @@ The flight display shows what every flight needs. The numbers are for the rest: 
 of the engine, the fuel, the voltage of the payload, whatever matters for your vehicle and your
 task.
 
-![The numbers of the instruments and the list of sets](assets/numbers/sets.webp)
+![The numbers of the instruments and the list of sets](assets/numbers/sets.svg)
 
 ## Where they are
 
@@ -28,7 +28,7 @@ task.
 5. Enter a short **Title**, such as ALT.
 6. Press **Add**, then **Save** or **Select and save**.
 
-![A set of numbers](assets/numbers/set.webp)
+![A set of numbers](assets/numbers/set.svg)
 
 Nothing is kept until you save. To change a number, click it in the list. To change the order,
 drag the numbers. To delete one, open it and press **Remove**.
@@ -46,7 +46,7 @@ the file to move the set to another computer.
 
 ## Settings of a number
 
-![The settings of a number](assets/numbers/number.webp)
+![The settings of a number](assets/numbers/number.svg)
 
 | Setting | What it does |
 | --- | --- |
@@ -64,7 +64,7 @@ the file to move the set to another computer.
 
 The three colors on the numbers of the map:
 
-![Warning, alarm and advisory on the map](assets/numbers/colors.webp)
+![Warning, alarm and advisory on the map](assets/numbers/colors.svg)
 
 If several conditions are true, the alarm goes first, then the warning, then the advisory.
 Warnings and alarms sound only while the vehicle is connected or a flight is replayed. With

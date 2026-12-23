@@ -10,7 +10,7 @@ names from it. This window shows the values of the selected vehicle as they chan
 
 Press **Windows**, the monitor button at the top right, and choose **Mandala**.
 
-![Mandala](../assets/plugins/mandala.webp)
+![Mandala](../assets/plugins/mandala.svg)
 
 The first column is the name, the second is the value now, the third explains what it is. Type a
 part of the name in the field at the bottom to find a value.

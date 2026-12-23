@@ -44,7 +44,9 @@ const block = z.discriminatedUnion('type', [
   z.object({
     type: z.literal('tiles'),
     ...head,
-    items: z.array(z.object({ icon: z.string(), title: z.string(), text: z.string().optional() })),
+    items: z.array(
+      z.object({ icon: z.string(), title: z.string(), text: z.string().optional(), href: z.string().optional() }),
+    ),
   }),
   // capabilities: rows of text with a screenshot, or a grid of cards with points.
   // A screenshot that is not there yet is skipped, the build does not fail.

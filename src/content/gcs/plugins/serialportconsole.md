@@ -7,7 +7,7 @@ group: Windows
 The console shows what a device on board sends to its serial port, and lets you send something back.
 Use it to check whether a device is alive and what it answers.
 
-![Serial Port Console](../assets/plugins/console.webp)
+![Serial Port Console](../assets/plugins/console.svg)
 
 ## Read the data
 

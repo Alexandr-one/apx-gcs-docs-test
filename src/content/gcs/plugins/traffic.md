@@ -9,7 +9,7 @@ close. The data comes from the internet: aircraft report their position by radio
 ADS-B), and the open service [adsb.fi](https://adsb.fi) collects it. The plugin asks for new data
 every second, no key is needed.
 
-![Aircraft on the map and in the list](../assets/traffic/map.webp)
+![Aircraft on the map and in the list](../assets/traffic/map.svg)
 
 > [!WARNING]
 > Not every aircraft sends its position, and the data may be late or lost. Traffic helps to see
@@ -74,13 +74,13 @@ The **km** button at the top changes the units to nautical miles, feet and knots
 
 The radar opens at the top right of the main window, in the place of the terminal.
 
-![Where the radar is](../assets/traffic/window.webp)
+![Where the radar is](../assets/traffic/window.svg)
 
 Your vehicle is at the bottom and the direction of the flight is up. The numbers show how much
 higher or lower the aircraft is, the small arrow next to them shows if it climbs or descends. The
 blue arrow is the direction of its flight.
 
-![The radar closer](../assets/traffic/radar.webp)
+![The radar closer](../assets/traffic/radar.svg)
 
 A dangerous aircraft is a red square or a yellow circle, the others are white. Aircraft on the ground
 are not shown.
@@ -90,7 +90,7 @@ are not shown.
 The same traffic in a separate window. Drag with the mouse to turn it, use the wheel to zoom. Click
 an aircraft to see the space it can reach in the next 15 minutes.
 
-![Traffic in 3D](../assets/traffic/3d.webp)
+![Traffic in 3D](../assets/traffic/3d.svg)
 
 If the heights are hard to see, press **×2** or **×5** at the top right: they are stretched.
 

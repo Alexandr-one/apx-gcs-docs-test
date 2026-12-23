@@ -8,7 +8,7 @@ The program tells about important events with alarms and a voice, so you do not 
 the screen all the time. You hear when the connection is lost or restored, when something fails,
 and when the vehicle passes a waypoint or changes the flight mode.
 
-![The Sounds page](../assets/preferences/sounds.webp)
+![The Sounds page](../assets/preferences/sounds.svg)
 
 | Setting | What it does |
 | --- | --- |

@@ -4,7 +4,7 @@ These settings change how the program looks and how much it loads the computer. 
 computer you do not have to touch them. On a slow one they help the map and the instruments to
 move without jerks.
 
-![The Graphics section](assets/preferences/graphics.webp)
+![The Graphics section](assets/preferences/graphics.svg)
 
 | Setting | What it does | By default |
 | --- | --- | --- |

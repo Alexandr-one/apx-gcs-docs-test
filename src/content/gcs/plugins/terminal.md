@@ -8,7 +8,7 @@ The terminal is the black panel with messages at the top of the main window. It 
 to the vehicle and what it has answered. The last line is for your own commands: you can read any
 value, change it, or ask a device on board about its state.
 
-![The terminal](../assets/terminal/terminal.webp)
+![The terminal](../assets/terminal/terminal.svg)
 
 The name in the last line, `REPLAY` in the picture, is the vehicle that gets the commands. Check it
 before you press Enter.

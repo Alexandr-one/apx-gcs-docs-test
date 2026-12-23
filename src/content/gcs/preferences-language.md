@@ -3,7 +3,7 @@
 Ground Control is in English. The **Language** setting switches the menus, the buttons and the
 messages to another language, if there is a translation for it on this computer.
 
-![The Language setting](assets/preferences/language.webp)
+![The Language setting](assets/preferences/language.svg)
 
 ## Choosing a language
 

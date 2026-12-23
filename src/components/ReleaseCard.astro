@@ -1,27 +1,72 @@
 ---
 // The card under "On this page": the latest release and the download button.
-// The version is `release` of src/docs.config.mjs.
+// Ground Control: `release` of src/docs.config.mjs. The Autopilot pages
+// (firmware) show the latest release of the firmware repository instead: asked
+// from GitHub at the build, and again in the browser.
 import Bird from './Bird.astro';
 import Icon from './Icon.astro';
 import { href, site } from '../lib/nav';
+import { firmwareRelease } from '../lib/firmware.mjs';
 
-const { version, notes } = site.release;
+const { firmware = false } = Astro.props;
+const fw = firmware ? await firmwareRelease() : null;
+const card = fw
+  ? {
+      label: 'Download the autopilot firmware',
+      name: 'Latest autopilot firmware',
+      version: fw.version,
+      systems: 'APX nodes',
+      icon: 'cpu',
+      get: fw.download,
+      notes: fw.url,
+    }
+  : {
+      label: 'Download Ground Control',
+      name: 'Latest Ground Control',
+      version: site.release.version,
+      systems: 'Linux and macOS',
+      icon: 'laptop',
+      get: site.releases,
+      notes: href(site.release.notes),
+    };
 ---
 
-<section class="card" aria-label="Download Ground Control" data-pagefind-ignore>
+<section
+  class="card"
+  aria-label={card.label}
+  data-pagefind-ignore
+  data-firmware={fw ? site.firmware.repo : undefined}
+>
   <Bird class="bird" />
-  <p class="name">Latest Ground Control</p>
-  <p class="version">{version}</p>
-  <p class="systems"><Icon name="laptop" size={15} /> Linux and macOS</p>
-  <a class="get" href={site.releases} rel="noopener">
+  <p class="name">{card.name}</p>
+  <p class="version" data-version>{card.version}</p>
+  <p class="systems"><Icon name={card.icon} size={15} /> {card.systems}</p>
+  <a class="get" href={card.get} rel="noopener" data-get>
     <Icon name="download" size={16} />
     Download
   </a>
-  <a class="notes" href={href(notes)}>
+  <a class="notes" href={card.notes} rel={fw ? 'noopener' : undefined} data-notes>
     What's new
     <Icon name="arrow-right" size={14} />
   </a>
 </section>
+
+<script>
+  // a newer firmware may be out since the build: ask GitHub, keep the built values on any error
+  for (const card of document.querySelectorAll<HTMLElement>('[data-firmware]')) {
+    fetch(`https://api.github.com/repos/${card.dataset.firmware}/releases/latest`)
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((r) => {
+        const v = String(r.tag_name ?? '').replace(/^release-/, '');
+        if (!v) return;
+        card.querySelector('[data-version]')!.textContent = v;
+        const zip = (r.assets ?? []).find((a: { name: string }) => a.name.endsWith('.zip'));
+        card.querySelector<HTMLAnchorElement>('[data-get]')!.href = zip?.browser_download_url ?? r.html_url;
+        card.querySelector<HTMLAnchorElement>('[data-notes]')!.href = r.html_url;
+      })
+      .catch(() => {});
+  }
+</script>
 
 <style>
   .card {

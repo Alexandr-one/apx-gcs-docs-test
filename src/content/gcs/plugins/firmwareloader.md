@@ -4,7 +4,7 @@ group: System
 
 # Firmware Loader
 
-The autopilot and the other [APX devices](../../hw/index.md) on board run their own program, the
+The autopilot and the other [APX devices](../../ap/index.md) on board run their own program, the
 firmware. The Firmware Loader writes a new version of it to a device, over the usual
 connection with the vehicle. No other programs are needed.
 
@@ -21,7 +21,7 @@ package into `Documents/UAVOS/Firmware`.
 First export the configuration of the vehicle to a file, so that you can return to it. Then press
 the puzzle button next to the name of the vehicle, the list of its devices opens.
 
-![The way to the firmware update of a device](../assets/firmwareloader/path.webp)
+![The way to the firmware update of a device](../assets/firmwareloader/path.svg)
 
 The update starts at once and the *Firmware loader* page opens with its progress. **Updates** is
 active only when the vehicle is connected.

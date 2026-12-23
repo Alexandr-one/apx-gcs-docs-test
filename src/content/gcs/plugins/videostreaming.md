@@ -10,7 +10,7 @@ video can come over the network or from a camera connected to the computer.
 Press **Tools**, the dot grid button at the top right, and choose **Video**. In the window with the video press the button with the sliders at the
 bottom right. The **Tune** menu opens:
 
-![Settings of the video](../assets/plugins/video.webp)
+![Settings of the video](../assets/plugins/video.svg)
 
 ## Show the video
 

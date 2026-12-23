@@ -5,7 +5,7 @@ problems and values out of range. You do not have to read the whole console, the
 messages come to you by themselves. The button is above the map, the first one on the left in
 the row of small buttons.
 
-![The warnings button and the list](assets/warnings/list.webp)
+![The warnings button and the list](assets/warnings/list.svg)
 
 ## How a warning is shown
 
@@ -47,7 +47,7 @@ A message on the button is gone in a few seconds and is easy to miss. The bubble
 messages you must not miss: it is a window with large text under the button, and it stays on
 the screen until you close it. You choose what gets there by keywords.
 
-![The bubble with three messages](assets/warnings/bubble.webp)
+![The bubble with three messages](assets/warnings/bubble.svg)
 
 ### Setting it up
 
@@ -55,7 +55,7 @@ the screen until you close it. You choose what gets there by keywords.
 2. Press the wrench at the bottom right of the list.
 3. Enter the words in **Bubble keywords**, separated by commas.
 
-![The keywords of the bubble](assets/warnings/keywords.webp)
+![The keywords of the bubble](assets/warnings/keywords.svg)
 
 A message gets into the bubble if any of the words is found in it. Capital and small letters
 are the same. A part of a word is enough: `alt` finds both "Altitude" and "alternator", so

@@ -30,7 +30,7 @@ The syntax is as follows:
 sh [<node name>] [<module name>] [<module name>...] [*] [ls|rst]
 ```
 
-* **node name** - is the name of a node (f.ex. [`nav`](../hw/nav.md)) to be accessed. If not specified - the request will be sent to all nodes;
+* **node name** - is the name of a node (f.ex. [`nav`](../ap/nav.md)) to be accessed. If not specified - the request will be sent to all nodes;
 * **module name** - is the name of a module addressed, when several modules are specified, the tree is searched for children modules to match module names;
 * **\*** - asterisks will address all underlying modules recursively;
 * **ls** - special command which is reporting the modules tree in the terminal;

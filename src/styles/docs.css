@@ -163,6 +163,17 @@
   display: inline-block;
 }
 
+/* a picture with text: the SVG is a part of the page, its text can be translated */
+.prose .figure-svg {
+  margin-inline: 0;
+  margin-bottom: 0;
+}
+
+.prose .figure-svg svg {
+  width: 100%;
+  height: auto;
+}
+
 /* ---------- callouts: `> [!NOTE]` in Markdown ---------- */
 
 .callout {

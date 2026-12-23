@@ -7,7 +7,7 @@ group: System
 The program looks for its new versions on GitHub and tells you when there is one. New versions
 bring new features and fixes, so it is better not to stay on an old one for long.
 
-![The App updates page](../assets/preferences/updates.webp)
+![The App updates page](../assets/preferences/updates.svg)
 
 | Item | What it does |
 | --- | --- |

@@ -3,7 +3,7 @@
 Most of Ground Control is made of plugins: the map, the checklist, the video, the joystick, the
 simulator. On this page you turn off what you do not need and add plugins made by others.
 
-![The Plugins page](assets/preferences/plugins.webp)
+![The Plugins page](assets/preferences/plugins.svg)
 
 The numbers at the top are the plugins that are on and all plugins. In the list they are in
 groups by their purpose.
@@ -22,7 +22,7 @@ described in the [list of plugins](../plugin-reference/).
 Plugins can also be installed from GitHub, right from the program. This way you get a plugin
 made by another company or by your own team, without copying files by hand.
 
-![The GitHub plugins page](assets/preferences/github.webp)
+![The GitHub plugins page](assets/preferences/github.svg)
 
 ### Installing
 
@@ -33,7 +33,7 @@ made by another company or by your own team, without copying files by hand.
    The token needs the `read:packages` right. For a public plugin leave both empty.
 4. Press **Install**.
 
-![Installing a plugin](assets/preferences/github-install.webp)
+![Installing a plugin](assets/preferences/github-install.svg)
 
 The program finds the version made for your Ground Control and your system, downloads it and
 starts it. The plugin gets its own switch in the list, like all the others.

@@ -42,7 +42,7 @@ Since GCS has dedicated mandala tree for every detected vehicle, the data in thi
 * [telemetry](telemetry.md) stream (usually this is the only data source);
 * any data packets received and decoded from interfaces;
 
-On the onboard network and between [nodes](../hw/index.md) the data is synchronized by [mdb](mdb.md) module.
+On the onboard network and between [nodes](../ap/index.md) the data is synchronized by [mdb](mdb.md) module.
 
 Some special mandala fields are synchronized by [bundles](https://github.com/uavos/apx-lib/blob/main/mandala/MandalaBundles.h). This happens when to have atomic data packages is required. F.ex., for IMU sensors data packages or to set commanded position vector (lat,lon).
 

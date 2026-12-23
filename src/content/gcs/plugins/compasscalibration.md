@@ -7,7 +7,7 @@ group: Windows
 Metal and wires near the compass spoil its data, and the vehicle gets a wrong direction. This window
 draws what the compass measures and calculates how to correct it.
 
-![Compass Calibration](../assets/plugins/compass.webp)
+![Compass Calibration](../assets/plugins/compass.svg)
 
 ## How to calibrate
 

@@ -8,7 +8,7 @@ Signals draws live charts of the selected vehicle: how it rolls, climbs, acceler
 the commands. It is most useful when you tune the autopilot, because you see at once how a change of
 a setting changes the flight.
 
-![Signals](../assets/plugins/signals.webp)
+![Signals](../assets/plugins/signals.svg)
 
 Press **Tools**, the dot grid button at the top right, and choose **Signals**. The buttons under the chart switch the pages:
 

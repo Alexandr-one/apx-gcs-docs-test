@@ -10,7 +10,7 @@ opens the settings. To look inside the packets, use the
 
 ## Is there a connection
 
-![The link fields at the top left](assets/datalink/status.webp)
+![The link fields at the top left](assets/datalink/status.svg)
 
 | Field | What it shows |
 | --- | --- |
@@ -19,7 +19,7 @@ opens the settings. To look inside the packets, use the
 | RS | Other ground stations in the network: connected / found |
 | LOS | The straight distance from home to the vehicle |
 
-![The three numbers of the DL field](assets/datalink/dl.webp)
+![The three numbers of the DL field](assets/datalink/dl.svg)
 
 Look at the left number of **DL**. If it is changing, data comes from the vehicle. If it
 stands still, there is no data. After 7 seconds without data the program plays a sound, and the
@@ -32,7 +32,7 @@ errors. The field is gray-blue while nothing is connected, and orange in the rea
 
 Click **DL** to open the menu.
 
-![The Datalink menu](assets/datalink/menu.webp)
+![The Datalink menu](assets/datalink/menu.svg)
 
 | Item | What it does |
 | --- | --- |
@@ -55,7 +55,7 @@ The numbers next to **Local ports** are connected / enabled / all ports.
 4. Turn on **Persistent** to connect again after a restart.
 5. Press **Save**.
 
-![Adding a port](assets/datalink/port.webp)
+![Adding a port](assets/datalink/port.svg)
 
 | Type | What to enter in URL |
 | --- | --- |
@@ -76,7 +76,7 @@ network are found by themselves: turn on the one you need. If it is not in the l
 
 On the computer with the modem, the **Server** page says what the others may do.
 
-![The Server page](assets/datalink/server.webp)
+![The Server page](assets/datalink/server.svg)
 
 | Switch | What it allows |
 | --- | --- |
@@ -90,7 +90,7 @@ On the computer with the modem, the **Server** page says what the others may do.
 
 ## Statistics
 
-![The Statistics page](assets/datalink/statistics.webp)
+![The Statistics page](assets/datalink/statistics.svg)
 
 **Uplink** is what goes to the vehicle, **Downlink** is what comes from it. Without a
 connection Downlink stays at 0, as in the picture.

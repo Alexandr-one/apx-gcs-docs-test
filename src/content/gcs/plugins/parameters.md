@@ -21,7 +21,7 @@ The window is opened by its button in the launcher of the main window and rememb
 whether it was open. It always shows the vehicle selected in the fleet; its name is
 printed under the tool bar.
 
-![Unit Parameters](../assets/plugins/parameters.webp)
+![Unit Parameters](../assets/plugins/parameters.svg)
 
 | Part | What |
 | --- | --- |

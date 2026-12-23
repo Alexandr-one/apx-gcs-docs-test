@@ -14,7 +14,7 @@ vehicle or switches the flight mode.
 The built-in shortcuts are on after the installation. To turn them off, open **Preferences**,
 **Shortcuts** and press **Disable all** in the **System** section.
 
-![The Shortcuts page](../assets/preferences/shortcuts.webp)
+![The Shortcuts page](../assets/preferences/shortcuts.svg)
 
 | Item | What it does |
 | --- | --- |

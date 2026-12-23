@@ -7,7 +7,7 @@ middle, the speed is on the left, the altitude is on the right and the heading i
 One look is enough to see how the vehicle flies now and what it is told to do. All values come
 from the vehicle itself, and in a replay from the recorded flight.
 
-![The place of the EFIS in the main window](assets/efis/window.webp)
+![The place of the EFIS in the main window](assets/efis/window.svg)
 
 White is the current value, magenta is the set value, the one the autopilot must reach. When
 the magenta mark is level with the white one, the vehicle does what it was told.
@@ -17,7 +17,7 @@ the magenta mark is level with the white one, the vehicle does what it was told.
 The blue part is the sky, the orange part is the ground. The mark of the aircraft in the middle
 never moves: the horizon turns and shifts behind it, as if you were looking out of the cockpit.
 
-![The elements of the EFIS](assets/efis/efis.webp)
+![The elements of the EFIS](assets/efis/efis.svg)
 
 | Element | What it shows |
 | --- | --- |
@@ -43,7 +43,7 @@ arrow at the bottom right shows the wind and its speed.
 Short words appear on the display only when there is something to say. White is information,
 yellow is a warning, blinking red is a failure. Here all of them are shown at once:
 
-![All messages of the EFIS](assets/efis/messages.webp)
+![All messages of the EFIS](assets/efis/messages.svg)
 
 To see this on your screen, open [Preferences](preferences.md) and turn on **Highlight instruments** in the
 **Graphics** section. It is only a preview: the colors do not mean real failures. The switch

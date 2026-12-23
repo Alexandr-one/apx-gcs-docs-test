@@ -115,8 +115,8 @@ if (documents.length) toc.push({ depth: 2, slug: 'documents', text: 'Documents' 
                   <dt>Nodes</dt>
                   <dd>
                     {nodes.map((n) =>
-                      byId(`hw/${n}`) ? (
-                        <a class="chip" href={href(`hw/${n}`)}>
+                      byId(`ap/${n}`) ? (
+                        <a class="chip" href={href(`ap/${n}`)}>
                           <code>{n}</code>
                         </a>
                       ) : (
@@ -226,7 +226,7 @@ if (documents.length) toc.push({ depth: 2, slug: 'documents', text: 'Documents' 
 
     <aside class="doc__toc">
       <Toc headings={toc} />
-      <ReleaseCard />
+      <ReleaseCard firmware={section?.name === 'ap'} />
     </aside>
   </div>
   <Mermaid />

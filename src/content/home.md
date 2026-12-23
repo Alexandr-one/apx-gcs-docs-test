@@ -126,7 +126,7 @@ landing:
           meta: On the vehicle
           title: Hardware
           text: CAN nodes placed where the airframe needs them, the navigation computer, the interfaces controller, the GNSS receiver and the datalink radio among them.
-          href: hw/index.md
+          href: ap/index.md
         - icon: sliders
           meta: In the nodes
           title: Firmware and integration
@@ -198,7 +198,7 @@ landing:
 
 # Technical Documentation
 
-The [APX Automatic Control System](hw/index.md) provides hardware and flight controls abstraction layer for your *Unmanned Vehicle*, making it able to operate fully autonomous.
+The [APX Automatic Control System](ap/index.md) provides hardware and flight controls abstraction layer for your *Unmanned Vehicle*, making it able to operate fully autonomous.
 
 The system has distributed architecture, all nodes are linked together through Controller Area Network (CAN) interfaces. There may be several boards of the same type connected to the same system, making multiple levels of [redundancy](https://en.wikipedia.org/wiki/Redundancy_(engineering)) and provide overall scalability of the system.
 

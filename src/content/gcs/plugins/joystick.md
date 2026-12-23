@@ -8,7 +8,7 @@ A joystick or a gamepad can steer the vehicle and send commands to it. Connect i
 computer, and it appears on this page by itself, in the **Controllers** list. No drivers are
 needed.
 
-![The Joystick page](../assets/preferences/joystick.webp)
+![The Joystick page](../assets/preferences/joystick.svg)
 
 **Enable** turns all joysticks on and off. The buttons at the bottom save all configurations to
 a file and load them back, for example to move them to another computer.
@@ -26,13 +26,13 @@ is already saved.
 **Without the joystick.** Open **Configurations** and press **Add new configuration**. Enter a
 title and the name of the device. In **Copy from** you can choose a configuration to start with.
 
-![Saved configurations](../assets/preferences/joystick-list.webp)
+![Saved configurations](../assets/preferences/joystick-list.svg)
 
 Click a saved configuration to look at it, change it or delete it with **Remove**.
 
 ## Axes, buttons and hats
 
-![A configuration of a joystick](../assets/preferences/joystick-edit.webp)
+![A configuration of a joystick](../assets/preferences/joystick-edit.svg)
 
 | Part | What it is | When the command runs |
 | --- | --- | --- |

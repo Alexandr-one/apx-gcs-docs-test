@@ -8,7 +8,7 @@ The plugin leads the operator through the checks before a flight, step by step. 
 picture, read the values of the vehicle, ask a question and pass by itself when everything is in
 order. No step can be skipped unnoticed, and every check is written to a file.
 
-![The window of the checklist](../assets/checklist/window.webp)
+![The window of the checklist](../assets/checklist/window.svg)
 
 ## How to go through it
 
@@ -18,7 +18,7 @@ order. No step can be skipped unnoticed, and every check is written to a file.
 3. Choose a camera if you want a photo after every step, or press **No camera**.
 4. Press **Start** and do what the steps say.
 
-![The two windows before the check](../assets/checklist/start.webp)
+![The two windows before the check](../assets/checklist/start.svg)
 
 | Button | When it is there | What it does |
 | --- | --- | --- |

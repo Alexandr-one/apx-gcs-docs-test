@@ -5,8 +5,12 @@
 //     (`[x](/gcs/sim)`, `[x](install)`) are understood too;
 //   - the few Liquid tags the sources use are replaced:
 //     `{{ site.time }}` and `{% include mandala.html %}`;
-//   - GitHub alerts (`> [!NOTE]`) become callouts.
+//   - GitHub alerts (`> [!NOTE]`) become callouts;
+//   - a picture `![x](assets/y.svg)` alone in its paragraph is put into the page
+//     as it is (inline SVG), so that its text is text: it can be selected,
+//     searched and translated by the browser.
 
+import fs from 'node:fs';
 import path from 'node:path';
 import { SKIP, visit } from 'unist-util-visit';
 import { site } from '../docs.config.mjs';
@@ -89,6 +93,56 @@ function callout(node) {
   };
 }
 
+let svgCount = 0;
+const escAttr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+// The SVG file as a part of the page: its ids get a prefix of their own (the
+// page may hold several pictures), the links of its <image> elements are made
+// addresses of the site, its size becomes the largest width.
+export function inlineSvg(file, alt, base) {
+  let svg = fs.readFileSync(file, 'utf8').replace(/<\?xml[^>]*\?>\s*/, '').trim();
+  const p = `svg${++svgCount}-`;
+  const ids = [...svg.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+  for (const id of ids) {
+    const e = id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    svg = svg
+      .replace(new RegExp(`(\\sid=")${e}"`, 'g'), `$1${p}${id}"`)
+      .replace(new RegExp(`url\\(#${e}\\)`, 'g'), `url(#${p}${id})`)
+      .replace(new RegExp(`((?:xlink:)?href=")#${e}"`, 'g'), `$1#${p}${id}"`);
+  }
+  svg = svg.replace(/(<image\b[^>]*?\shref=")([^"#][^"]*)"/g, (m, head, url) => {
+    if (/^[a-z][a-z0-9+.-]*:|^\//i.test(url)) return m;
+    const asset = assetPath(path.resolve(path.dirname(file), url));
+    return asset ? `${head}${base}${asset}"` : m;
+  });
+  const open = /^<svg\b[^>]*>/.exec(svg);
+  if (!open) return null;
+  let tag = open[0];
+  const width = /\swidth="([\d.]+)(?:px)?"/.exec(tag)?.[1] ?? /viewBox="[\d.\s-]+?\s([\d.]+)\s[\d.]+"/.exec(tag)?.[1];
+  tag = tag
+    .replace(/\s(width|height|role|aria-label)="[^"]*"/g, '')
+    .replace(/^<svg/, `<svg role="img" aria-label="${escAttr(alt || '')}"`);
+  svg = tag + svg.slice(open[0].length);
+  const style = width ? ` style="max-width:${width}px"` : '';
+  return `<figure class="figure-svg"${style}>${svg}</figure>`;
+}
+
+function svgPictures(tree, filePath, base) {
+  if (!filePath) return;
+  visit(tree, 'paragraph', (node, index, parent) => {
+    const kids = node.children.filter((c) => !(c.type === 'text' && !c.value.trim()));
+    if (kids.length !== 1 || kids[0].type !== 'image') return;
+    const url = kids[0].url;
+    if (!/\.svg$/i.test(url) || /^[a-z][a-z0-9+.-]*:|^\//i.test(url)) return;
+    const file = path.resolve(path.dirname(filePath), decodeURIComponent(url));
+    if (!fs.existsSync(file)) return;
+    const html = inlineSvg(file, kids[0].alt, base);
+    if (!html) return;
+    parent.children[index] = { type: 'html', value: html };
+    return SKIP;
+  });
+}
+
 const LIQUID_TAG = /\{%-?\s*([\s\S]*?)\s*-?%\}/g;
 const built = new Date().toISOString().slice(0, 10);
 
@@ -126,6 +180,7 @@ export function remarkDocs({ base = '/' } = {}) {
       node.url = rewriteLink(node.url, filePath, base);
     });
     visit(tree, 'blockquote', callout);
+    svgPictures(tree, filePath, base);
     // a table fills the width of the page; its box scrolls when the screen is too narrow
     visit(tree, 'table', (node, index, parent) => {
       parent.children[index] = {

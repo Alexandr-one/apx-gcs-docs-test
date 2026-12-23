@@ -8,7 +8,7 @@ ATS is the *antenna tracking system*. A directional antenna on the ground reache
 always look at the vehicle. This plugin tells the antenna where the vehicle is, and the antenna
 turns after it. You need a ground station with a rotating antenna for it.
 
-![ATS menu](../assets/plugins/ats.webp)
+![ATS menu](../assets/plugins/ats.svg)
 
 ![How ATS works](../assets/diagrams/ats.svg)
 
