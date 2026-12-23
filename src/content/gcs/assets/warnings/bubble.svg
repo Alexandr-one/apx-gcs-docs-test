@@ -4,8 +4,8 @@
 <g style="filter:drop-shadow(0 0 3.8px rgba(0,0,0,.45))"><line x1="735" y1="80" x2="657.3" y2="155.9" stroke="#0f2a44" stroke-width="6.4"/><polygon points="647.8,165.1 655.7,147.2 665.9,157.7" fill="#0f2a44"/><line x1="740" y1="375" x2="696" y2="314.3" stroke="#0f2a44" stroke-width="6.4"/><polygon points="688.2,303.6 704.8,314 693,322.5" fill="#0f2a44"/><line x1="225" y1="350" x2="314.4" y2="268.9" stroke="#0f2a44" stroke-width="6.4"/><polygon points="324.2,260 315.7,277.6 305.9,266.7" fill="#0f2a44"/></g>
 <g><line x1="735" y1="80" x2="657.3" y2="155.9" stroke="#fff" stroke-width="3"/><polygon points="650,163 654.3,151 662.1,158.9" fill="#fff"/><line x1="740" y1="375" x2="696" y2="314.3" stroke="#fff" stroke-width="3"/><polygon points="690,306 701.2,312.1 692.2,318.6" fill="#fff"/><line x1="225" y1="350" x2="314.4" y2="268.9" stroke="#fff" stroke-width="3"/><polygon points="322,262 317.2,273.8 309.8,265.6" fill="#fff"/></g>
 <g style="filter:drop-shadow(0 0 4.8px rgba(0,0,0,.45))" font-family="Archivo, Helvetica, Arial, sans-serif" font-weight="600" font-size="19" fill="#fff" text-anchor="middle">
-<g><rect x="651.8" y="63.9" width="166.4" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="735" y="86.8">Warnings button</text></g>
-<g><rect x="697.4" y="358.9" width="85.2" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="740" y="381.8">Bubble</text></g>
-<g><rect x="140.2" y="333.9" width="169.5" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="225" y="356.8">Words to look for</text></g>
+<g class="label"><rect x="651.8" y="63.9" width="166.4" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="735" y="86.8">Warnings button</text></g>
+<g class="label"><rect x="697.4" y="358.9" width="85.2" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="740" y="381.8">Bubble</text></g>
+<g class="label"><rect x="140.2" y="333.9" width="169.5" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="225" y="356.8">Words to look for</text></g>
 </g>
 </svg>

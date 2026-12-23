@@ -4,8 +4,8 @@
 <g style="filter:drop-shadow(0 0 4px rgba(0,0,0,.45))"><line x1="60" y1="430" x2="60" y2="406.8" stroke="#0f2a44" stroke-width="6.7"/><polygon points="60,392.8 67.7,411.9 52.3,411.9" fill="#0f2a44"/><line x1="250" y1="430" x2="250" y2="406.8" stroke="#0f2a44" stroke-width="6.7"/><polygon points="250,392.8 257.7,411.9 242.3,411.9" fill="#0f2a44"/><line x1="610" y1="430" x2="610" y2="406.8" stroke="#0f2a44" stroke-width="6.7"/><polygon points="610,392.8 617.7,411.9 602.3,411.9" fill="#0f2a44"/></g>
 <g><line x1="60" y1="430" x2="60" y2="406.8" stroke="#fff" stroke-width="3.2"/><polygon points="60,396 65.8,408.1 54.2,408.1" fill="#fff"/><line x1="250" y1="430" x2="250" y2="406.8" stroke="#fff" stroke-width="3.2"/><polygon points="250,396 255.8,408.1 244.2,408.1" fill="#fff"/><line x1="610" y1="430" x2="610" y2="406.8" stroke="#fff" stroke-width="3.2"/><polygon points="610,396 615.8,408.1 604.2,408.1" fill="#fff"/></g>
 <g style="filter:drop-shadow(0 0 5px rgba(0,0,0,.45))" font-family="Archivo, Helvetica, Arial, sans-serif" font-weight="600" font-size="20" fill="#fff" text-anchor="middle">
-<g><rect x="20.9" y="413" width="78.2" height="34" rx="6" fill="#0f2a44" stroke="#fff" stroke-width="1.8"/><text x="60" y="437.2">Name</text></g>
-<g><rect x="212.3" y="413" width="75.5" height="34" rx="6" fill="#0f2a44" stroke="#fff" stroke-width="1.8"/><text x="250" y="437.2">Value</text></g>
-<g><rect x="518.5" y="413" width="183" height="34" rx="6" fill="#0f2a44" stroke="#fff" stroke-width="1.8"/><text x="610" y="437.2">Kind of the object</text></g>
+<g class="label"><rect x="20.9" y="413" width="78.2" height="34" rx="6" fill="#0f2a44" stroke="#fff" stroke-width="1.8"/><text x="60" y="437.2">Name</text></g>
+<g class="label"><rect x="212.3" y="413" width="75.5" height="34" rx="6" fill="#0f2a44" stroke="#fff" stroke-width="1.8"/><text x="250" y="437.2">Value</text></g>
+<g class="label"><rect x="518.5" y="413" width="183" height="34" rx="6" fill="#0f2a44" stroke="#fff" stroke-width="1.8"/><text x="610" y="437.2">Kind of the object</text></g>
 </g>
 </svg>

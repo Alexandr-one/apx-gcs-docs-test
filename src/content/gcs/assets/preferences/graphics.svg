@@ -4,8 +4,8 @@
 <g style="filter:drop-shadow(0 0 2.6px rgba(0,0,0,.45))"><line x1="422" y1="40" x2="343" y2="40" stroke="#0f2a44" stroke-width="4.4"/><polygon points="333.9,40 346.3,35 346.3,45" fill="#0f2a44"/><line x1="422" y1="92" x2="343" y2="92" stroke="#0f2a44" stroke-width="4.4"/><polygon points="333.9,92 346.3,87 346.3,97" fill="#0f2a44"/><line x1="422" y1="143" x2="343" y2="143" stroke="#0f2a44" stroke-width="4.4"/><polygon points="333.9,143 346.3,138 346.3,148" fill="#0f2a44"/></g>
 <g><line x1="422" y1="40" x2="343" y2="40" stroke="#fff" stroke-width="2.1"/><polygon points="336,40 343.9,36.2 343.9,43.8" fill="#fff"/><line x1="422" y1="92" x2="343" y2="92" stroke="#fff" stroke-width="2.1"/><polygon points="336,92 343.9,88.2 343.9,95.8" fill="#fff"/><line x1="422" y1="143" x2="343" y2="143" stroke="#fff" stroke-width="2.1"/><polygon points="336,143 343.9,139.2 343.9,146.8" fill="#fff"/></g>
 <g style="filter:drop-shadow(0 0 3.2px rgba(0,0,0,.45))" font-family="Archivo, Helvetica, Arial, sans-serif" font-weight="600" font-size="13" fill="#fff" text-anchor="middle">
-<g><rect x="361.3" y="29" width="121.4" height="22.1" rx="3.9" fill="#0f2a44" stroke="#fff" stroke-width="1.2"/><text x="422" y="44.7">Size of everything</text></g>
-<g><rect x="357.7" y="81" width="128.6" height="22.1" rx="3.9" fill="#0f2a44" stroke="#fff" stroke-width="1.2"/><text x="422" y="96.7">Smooth movement</text></g>
-<g><rect x="343.7" y="131.9" width="156.7" height="22.1" rx="3.9" fill="#0f2a44" stroke="#fff" stroke-width="1.2"/><text x="422" y="147.7">Transparency, shadows</text></g>
+<g class="label"><rect x="361.3" y="29" width="121.4" height="22.1" rx="3.9" fill="#0f2a44" stroke="#fff" stroke-width="1.2"/><text x="422" y="44.7">Size of everything</text></g>
+<g class="label"><rect x="357.7" y="81" width="128.6" height="22.1" rx="3.9" fill="#0f2a44" stroke="#fff" stroke-width="1.2"/><text x="422" y="96.7">Smooth movement</text></g>
+<g class="label"><rect x="343.7" y="131.9" width="156.7" height="22.1" rx="3.9" fill="#0f2a44" stroke="#fff" stroke-width="1.2"/><text x="422" y="147.7">Transparency, shadows</text></g>
 </g>
 </svg>

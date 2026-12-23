@@ -4,7 +4,7 @@
 <g style="filter:drop-shadow(0 0 3.8px rgba(0,0,0,.45))"><line x1="560" y1="51" x2="105.2" y2="51" stroke="#0f2a44" stroke-width="6.4"/><polygon points="92,51 110.1,43.7 110.1,58.3" fill="#0f2a44"/><line x1="590" y1="152" x2="468.2" y2="155.7" stroke="#0f2a44" stroke-width="6.4"/><polygon points="455,156.1 472.9,148.2 473.3,162.8" fill="#0f2a44"/></g>
 <g><line x1="560" y1="51" x2="105.2" y2="51" stroke="#fff" stroke-width="3"/><polygon points="95,51 106.5,45.4 106.5,56.6" fill="#fff"/><line x1="590" y1="152" x2="468.2" y2="155.7" stroke="#fff" stroke-width="3"/><polygon points="458,156 469.3,150.1 469.7,161.2" fill="#fff"/></g>
 <g style="filter:drop-shadow(0 0 4.8px rgba(0,0,0,.45))" font-family="Archivo, Helvetica, Arial, sans-serif" font-weight="600" font-size="19" fill="#fff" text-anchor="middle">
-<g><rect x="490.5" y="34.9" width="139.1" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="560" y="57.8">Find by name</text></g>
-<g><rect x="539" y="135.8" width="102" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="590" y="158.8">What it is</text></g>
+<g class="label"><rect x="490.5" y="34.9" width="139.1" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="560" y="57.8">Find by name</text></g>
+<g class="label"><rect x="539" y="135.8" width="102" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="590" y="158.8">What it is</text></g>
 </g>
 </svg>

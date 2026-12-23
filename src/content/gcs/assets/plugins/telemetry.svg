@@ -4,8 +4,8 @@
 <g style="filter:drop-shadow(0 0 4.2px rgba(0,0,0,.45))"><line x1="150" y1="170" x2="54.4" y2="106.3" stroke="#0f2a44" stroke-width="7.1"/><polygon points="42.2,98.2 63.4,102.6 54.4,116" fill="#0f2a44"/><line x1="880" y1="250" x2="1060.8" y2="273.5" stroke="#0f2a44" stroke-width="7.1"/><polygon points="1075.3,275.4 1054.4,280.8 1056.5,264.8" fill="#0f2a44"/><line x1="560" y1="540" x2="509" y2="578.2" stroke="#0f2a44" stroke-width="7.1"/><polygon points="497.3,587 508.5,568.5 518.2,581.4" fill="#0f2a44"/></g>
 <g><line x1="150" y1="170" x2="54.4" y2="106.3" stroke="#fff" stroke-width="3.4"/><polygon points="45,100 59,101.9 52.2,112.2" fill="#fff"/><line x1="880" y1="250" x2="1060.8" y2="273.5" stroke="#fff" stroke-width="3.4"/><polygon points="1072,275 1058.6,279.4 1060.2,267.3" fill="#fff"/><line x1="560" y1="540" x2="509" y2="578.2" stroke="#fff" stroke-width="3.4"/><polygon points="500,585 506.5,572.5 513.8,582.3" fill="#fff"/></g>
 <g style="filter:drop-shadow(0 0 5.2px rgba(0,0,0,.45))" font-family="Archivo, Helvetica, Arial, sans-serif" font-weight="600" font-size="21" fill="#fff" text-anchor="middle">
-<g><rect x="72.7" y="152.2" width="154.7" height="35.7" rx="6.3" fill="#0f2a44" stroke="#fff" stroke-width="1.9"/><text x="150" y="177.6">Play the flight</text></g>
-<g><rect x="740.9" y="232.2" width="278.2" height="35.7" rx="6.3" fill="#0f2a44" stroke="#fff" stroke-width="1.9"/><text x="880" y="257.6">Choose the values to draw</text></g>
-<g><rect x="421.2" y="522.1" width="277.6" height="35.7" rx="6.3" fill="#0f2a44" stroke="#fff" stroke-width="1.9"/><text x="560" y="547.6">Time of the flight, seconds</text></g>
+<g class="label"><rect x="72.7" y="152.2" width="154.7" height="35.7" rx="6.3" fill="#0f2a44" stroke="#fff" stroke-width="1.9"/><text x="150" y="177.6">Play the flight</text></g>
+<g class="label"><rect x="740.9" y="232.2" width="278.2" height="35.7" rx="6.3" fill="#0f2a44" stroke="#fff" stroke-width="1.9"/><text x="880" y="257.6">Choose the values to draw</text></g>
+<g class="label"><rect x="421.2" y="522.1" width="277.6" height="35.7" rx="6.3" fill="#0f2a44" stroke="#fff" stroke-width="1.9"/><text x="560" y="547.6">Time of the flight, seconds</text></g>
 </g>
 </svg>

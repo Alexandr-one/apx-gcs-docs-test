@@ -4,8 +4,8 @@
 <g style="filter:drop-shadow(0 0 3.6px rgba(0,0,0,.45))"><line x1="255" y1="24" x2="71.6" y2="52.5" stroke="#0f2a44" stroke-width="6"/><polygon points="59.2,54.4 75.1,45 77.2,58.6" fill="#0f2a44"/><line x1="430" y1="480" x2="317.5" y2="498.4" stroke="#0f2a44" stroke-width="6"/><polygon points="305.2,500.5 321,490.9 323.2,504.5" fill="#0f2a44"/><line x1="400" y1="565" x2="314.7" y2="607.7" stroke="#0f2a44" stroke-width="6"/><polygon points="303.4,613.3 315.7,599.4 321.9,611.8" fill="#0f2a44"/></g>
 <g><line x1="255" y1="24" x2="71.6" y2="52.5" stroke="#fff" stroke-width="2.9"/><polygon points="62,54 72,47.1 73.6,57.5" fill="#fff"/><line x1="430" y1="480" x2="317.5" y2="498.4" stroke="#fff" stroke-width="2.9"/><polygon points="308,500 317.9,493 319.6,503.4" fill="#fff"/><line x1="400" y1="565" x2="314.7" y2="607.7" stroke="#fff" stroke-width="2.9"/><polygon points="306,612 313.4,602.4 318.1,611.8" fill="#fff"/></g>
 <g style="filter:drop-shadow(0 0 4.5px rgba(0,0,0,.45))" font-family="Archivo, Helvetica, Arial, sans-serif" font-weight="600" font-size="18" fill="#fff" text-anchor="middle">
-<g><rect x="142.2" y="8.7" width="225.7" height="30.6" rx="5.4" fill="#0f2a44" stroke="#fff" stroke-width="1.6"/><text x="255" y="30.5">Press the mission button</text></g>
-<g><rect x="355.3" y="464.7" width="149.5" height="30.6" rx="5.4" fill="#0f2a44" stroke="#fff" stroke-width="1.6"/><text x="430" y="486.5">Objects by type</text></g>
-<g><rect x="366.4" y="549.7" width="67.1" height="30.6" rx="5.4" fill="#0f2a44" stroke="#fff" stroke-width="1.6"/><text x="400" y="571.5">Tools</text></g>
+<g class="label"><rect x="142.2" y="8.7" width="225.7" height="30.6" rx="5.4" fill="#0f2a44" stroke="#fff" stroke-width="1.6"/><text x="255" y="30.5">Press the mission button</text></g>
+<g class="label"><rect x="355.3" y="464.7" width="149.5" height="30.6" rx="5.4" fill="#0f2a44" stroke="#fff" stroke-width="1.6"/><text x="430" y="486.5">Objects by type</text></g>
+<g class="label"><rect x="366.4" y="549.7" width="67.1" height="30.6" rx="5.4" fill="#0f2a44" stroke="#fff" stroke-width="1.6"/><text x="400" y="571.5">Tools</text></g>
 </g>
 </svg>

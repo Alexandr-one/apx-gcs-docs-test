@@ -4,8 +4,8 @@
 <g style="filter:drop-shadow(0 0 3.8px rgba(0,0,0,.45))"><line x1="544" y1="142" x2="432.2" y2="142" stroke="#0f2a44" stroke-width="6.4"/><polygon points="419,142 437.1,134.7 437.1,149.3" fill="#0f2a44"/><line x1="574" y1="261" x2="432.2" y2="261" stroke="#0f2a44" stroke-width="6.4"/><polygon points="419,261 437.1,253.7 437.1,268.3" fill="#0f2a44"/><line x1="520" y1="380" x2="432.2" y2="380" stroke="#0f2a44" stroke-width="6.4"/><polygon points="419,380 437.1,372.7 437.1,387.3" fill="#0f2a44"/></g>
 <g><line x1="544" y1="142" x2="432.2" y2="142" stroke="#fff" stroke-width="3"/><polygon points="422,142 433.5,136.4 433.5,147.6" fill="#fff"/><line x1="574" y1="261" x2="432.2" y2="261" stroke="#fff" stroke-width="3"/><polygon points="422,261 433.5,255.4 433.5,266.6" fill="#fff"/><line x1="520" y1="380" x2="432.2" y2="380" stroke="#fff" stroke-width="3"/><polygon points="422,380 433.5,374.4 433.5,385.6" fill="#fff"/></g>
 <g style="filter:drop-shadow(0 0 4.8px rgba(0,0,0,.45))" font-family="Archivo, Helvetica, Arial, sans-serif" font-weight="600" font-size="19" fill="#fff" text-anchor="middle">
-<g><rect x="453" y="125.8" width="182.1" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="544" y="148.8">Sent to the vehicle</text></g>
-<g><rect x="450.8" y="244.8" width="246.5" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="574" y="267.8">Received from the vehicle</text></g>
-<g><rect x="448.9" y="363.9" width="142.3" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="520" y="386.8">Both together</text></g>
+<g class="label"><rect x="453" y="125.8" width="182.1" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="544" y="148.8">Sent to the vehicle</text></g>
+<g class="label"><rect x="450.8" y="244.8" width="246.5" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="574" y="267.8">Received from the vehicle</text></g>
+<g class="label"><rect x="448.9" y="363.9" width="142.3" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="520" y="386.8">Both together</text></g>
 </g>
 </svg>

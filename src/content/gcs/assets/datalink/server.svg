@@ -4,7 +4,7 @@
 <g style="filter:drop-shadow(0 0 3.8px rgba(0,0,0,.45))"><line x1="548" y1="104" x2="427.2" y2="100.3" stroke="#0f2a44" stroke-width="6.4"/><polygon points="414,99.9 432.3,93.2 431.9,107.8" fill="#0f2a44"/><line x1="548" y1="104" x2="427.1" y2="124.3" stroke="#0f2a44" stroke-width="6.4"/><polygon points="414,126.5 430.7,116.3 433.1,130.7" fill="#0f2a44"/><line x1="578" y1="156" x2="427.2" y2="152.3" stroke="#0f2a44" stroke-width="6.4"/><polygon points="414,151.9 432.3,145.1 431.9,159.7" fill="#0f2a44"/></g>
 <g><line x1="548" y1="104" x2="427.2" y2="100.3" stroke="#fff" stroke-width="3"/><polygon points="417,100 428.7,94.8 428.3,105.9" fill="#fff"/><line x1="548" y1="104" x2="427.1" y2="124.3" stroke="#fff" stroke-width="3"/><polygon points="417,126 427.4,118.6 429.3,129.6" fill="#fff"/><line x1="578" y1="156" x2="427.2" y2="152.3" stroke="#fff" stroke-width="3"/><polygon points="417,152 428.6,146.7 428.4,157.8" fill="#fff"/></g>
 <g style="filter:drop-shadow(0 0 4.8px rgba(0,0,0,.45))" font-family="Archivo, Helvetica, Arial, sans-serif" font-weight="600" font-size="19" fill="#fff" text-anchor="middle">
-<g><rect x="454.6" y="87.8" width="186.8" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="548" y="110.8">Let clients connect</text></g>
-<g><rect x="460.9" y="139.8" width="234.3" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="578" y="162.8">Let clients fly the vehicle</text></g>
+<g class="label"><rect x="454.6" y="87.8" width="186.8" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="548" y="110.8">Let clients connect</text></g>
+<g class="label"><rect x="460.9" y="139.8" width="234.3" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="578" y="162.8">Let clients fly the vehicle</text></g>
 </g>
 </svg>

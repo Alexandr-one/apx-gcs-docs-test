@@ -4,9 +4,9 @@
 <g style="filter:drop-shadow(0 0 5.2px rgba(0,0,0,.45))"><line x1="443" y1="440" x2="443" y2="380" stroke="#0f2a44" stroke-width="8.7"/><polygon points="443,361.9 453,386.7 433,386.7" fill="#0f2a44"/><line x1="92" y1="300" x2="39.9" y2="121.4" stroke="#0f2a44" stroke-width="8.7"/><polygon points="34.8,104 51.4,125.1 32.2,130.6" fill="#0f2a44"/><line x1="858" y1="280" x2="855.3" y2="136" stroke="#0f2a44" stroke-width="8.7"/><polygon points="854.9,117.9 865.4,142.5 845.4,142.9" fill="#0f2a44"/><line x1="1080" y1="440" x2="1080" y2="380" stroke="#0f2a44" stroke-width="8.7"/><polygon points="1080,361.9 1090,386.7 1070,386.7" fill="#0f2a44"/></g>
 <g><line x1="443" y1="440" x2="443" y2="380" stroke="#fff" stroke-width="4.2"/><polygon points="443,366 450.6,381.7 435.4,381.7" fill="#fff"/><line x1="92" y1="300" x2="39.9" y2="121.4" stroke="#fff" stroke-width="4.2"/><polygon points="36,108 47.7,121 33.1,125.2" fill="#fff"/><line x1="858" y1="280" x2="855.3" y2="136" stroke="#fff" stroke-width="4.2"/><polygon points="855,122 862.9,137.6 847.7,137.9" fill="#fff"/><line x1="1080" y1="440" x2="1080" y2="380" stroke="#fff" stroke-width="4.2"/><polygon points="1080,366 1087.6,381.7 1072.4,381.7" fill="#fff"/></g>
 <g style="filter:drop-shadow(0 0 6.5px rgba(0,0,0,.45))" font-family="Archivo, Helvetica, Arial, sans-serif" font-weight="600" font-size="26" fill="#fff" text-anchor="middle">
-<g><rect x="398.4" y="417.9" width="89.2" height="44.2" rx="7.8" fill="#0f2a44" stroke="#fff" stroke-width="2.3"/><text x="443" y="449.4">EFIS</text></g>
-<g><rect x="11.8" y="277.9" width="160.4" height="44.2" rx="7.8" fill="#0f2a44" stroke="#fff" stroke-width="2.3"/><text x="92" y="309.4">Link status</text></g>
-<g><rect x="787.4" y="257.9" width="141.2" height="44.2" rx="7.8" fill="#0f2a44" stroke="#fff" stroke-width="2.3"/><text x="858" y="289.4">Numbers</text></g>
-<g><rect x="984.3" y="417.9" width="191.5" height="44.2" rx="7.8" fill="#0f2a44" stroke="#fff" stroke-width="2.3"/><text x="1080" y="449.4">Control panel</text></g>
+<g class="label"><rect x="398.4" y="417.9" width="89.2" height="44.2" rx="7.8" fill="#0f2a44" stroke="#fff" stroke-width="2.3"/><text x="443" y="449.4">EFIS</text></g>
+<g class="label"><rect x="11.8" y="277.9" width="160.4" height="44.2" rx="7.8" fill="#0f2a44" stroke="#fff" stroke-width="2.3"/><text x="92" y="309.4">Link status</text></g>
+<g class="label"><rect x="787.4" y="257.9" width="141.2" height="44.2" rx="7.8" fill="#0f2a44" stroke="#fff" stroke-width="2.3"/><text x="858" y="289.4">Numbers</text></g>
+<g class="label"><rect x="984.3" y="417.9" width="191.5" height="44.2" rx="7.8" fill="#0f2a44" stroke="#fff" stroke-width="2.3"/><text x="1080" y="449.4">Control panel</text></g>
 </g>
 </svg>

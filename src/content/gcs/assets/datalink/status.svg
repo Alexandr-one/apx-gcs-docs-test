@@ -4,9 +4,9 @@
 <g style="filter:drop-shadow(0 0 1.4px rgba(0,0,0,.45))"><line x1="170" y1="20" x2="121.8" y2="20" stroke="#0f2a44" stroke-width="2.4"/><polygon points="116.9,20 123.6,17.3 123.6,22.7" fill="#0f2a44"/><line x1="170" y1="45" x2="121.8" y2="45" stroke="#0f2a44" stroke-width="2.4"/><polygon points="116.9,45 123.6,42.3 123.6,47.7" fill="#0f2a44"/><line x1="170" y1="70" x2="121.8" y2="70" stroke="#0f2a44" stroke-width="2.4"/><polygon points="116.9,70 123.6,67.3 123.6,72.7" fill="#0f2a44"/><line x1="170" y1="95" x2="121.8" y2="95" stroke="#0f2a44" stroke-width="2.4"/><polygon points="116.9,95 123.6,92.3 123.6,97.7" fill="#0f2a44"/></g>
 <g><line x1="170" y1="20" x2="121.8" y2="20" stroke="#fff" stroke-width="1.1"/><polygon points="118,20 122.2,18 122.2,22" fill="#fff"/><line x1="170" y1="45" x2="121.8" y2="45" stroke="#fff" stroke-width="1.1"/><polygon points="118,45 122.2,43 122.2,47" fill="#fff"/><line x1="170" y1="70" x2="121.8" y2="70" stroke="#fff" stroke-width="1.1"/><polygon points="118,70 122.2,68 122.2,72" fill="#fff"/><line x1="170" y1="95" x2="121.8" y2="95" stroke="#fff" stroke-width="1.1"/><polygon points="118,95 122.2,93 122.2,97" fill="#fff"/></g>
 <g style="filter:drop-shadow(0 0 1.8px rgba(0,0,0,.45))" font-family="Archivo, Helvetica, Arial, sans-serif" font-weight="600" font-size="7" fill="#fff" text-anchor="middle">
-<g><rect x="141.5" y="14.1" width="57" height="11.9" rx="2.1" fill="#0f2a44" stroke="#fff" stroke-width="0.6"/><text x="170" y="22.5">Signal strength</text></g>
-<g><rect x="152.9" y="39" width="34.2" height="11.9" rx="2.1" fill="#0f2a44" stroke="#fff" stroke-width="0.6"/><text x="170" y="47.5">Packets</text></g>
-<g><rect x="140.4" y="64" width="59.2" height="11.9" rx="2.1" fill="#0f2a44" stroke="#fff" stroke-width="0.6"/><text x="170" y="72.5">Remote servers</text></g>
-<g><rect x="137.8" y="89" width="64.4" height="11.9" rx="2.1" fill="#0f2a44" stroke="#fff" stroke-width="0.6"/><text x="170" y="97.5">Distance to home</text></g>
+<g class="label"><rect x="141.5" y="14.1" width="57" height="11.9" rx="2.1" fill="#0f2a44" stroke="#fff" stroke-width="0.6"/><text x="170" y="22.5">Signal strength</text></g>
+<g class="label"><rect x="152.9" y="39" width="34.2" height="11.9" rx="2.1" fill="#0f2a44" stroke="#fff" stroke-width="0.6"/><text x="170" y="47.5">Packets</text></g>
+<g class="label"><rect x="140.4" y="64" width="59.2" height="11.9" rx="2.1" fill="#0f2a44" stroke="#fff" stroke-width="0.6"/><text x="170" y="72.5">Remote servers</text></g>
+<g class="label"><rect x="137.8" y="89" width="64.4" height="11.9" rx="2.1" fill="#0f2a44" stroke="#fff" stroke-width="0.6"/><text x="170" y="97.5">Distance to home</text></g>
 </g>
 </svg>

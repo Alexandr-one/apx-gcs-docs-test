@@ -4,8 +4,8 @@
 <g style="filter:drop-shadow(0 0 4px rgba(0,0,0,.45))"><line x1="115" y1="22" x2="28.3" y2="48.8" stroke="#0f2a44" stroke-width="6.7"/><polygon points="15,52.9 30.9,40 35.5,54.6" fill="#0f2a44"/><line x1="370" y1="22" x2="182.6" y2="52.3" stroke="#0f2a44" stroke-width="6.7"/><polygon points="168.9,54.5 186.5,43.9 188.9,59" fill="#0f2a44"/><line x1="590" y1="228" x2="382.8" y2="228" stroke="#0f2a44" stroke-width="6.7"/><polygon points="368.8,228 387.9,220.3 387.9,235.7" fill="#0f2a44"/></g>
 <g><line x1="115" y1="22" x2="28.3" y2="48.8" stroke="#fff" stroke-width="3.2"/><polygon points="18,52 27.8,42.8 31.3,54" fill="#fff"/><line x1="370" y1="22" x2="182.6" y2="52.3" stroke="#fff" stroke-width="3.2"/><polygon points="172,54 183,46.3 184.9,57.8" fill="#fff"/><line x1="590" y1="228" x2="382.8" y2="228" stroke="#fff" stroke-width="3.2"/><polygon points="372,228 384.1,222.2 384.1,233.8" fill="#fff"/></g>
 <g style="filter:drop-shadow(0 0 5px rgba(0,0,0,.45))" font-family="Archivo, Helvetica, Arial, sans-serif" font-weight="600" font-size="20" fill="#fff" text-anchor="middle">
-<g><rect x="16.4" y="5" width="197.2" height="34" rx="6" fill="#0f2a44" stroke="#fff" stroke-width="1.8"/><text x="115" y="29.2">Send to the vehicle</text></g>
-<g><rect x="260.4" y="5" width="219.3" height="34" rx="6" fill="#0f2a44" stroke="#fff" stroke-width="1.8"/><text x="370" y="29.2">Saved configurations</text></g>
-<g><rect x="477.8" y="211" width="224.4" height="34" rx="6" fill="#0f2a44" stroke="#fff" stroke-width="1.8"/><text x="590" y="235.2">Groups of parameters</text></g>
+<g class="label"><rect x="16.4" y="5" width="197.2" height="34" rx="6" fill="#0f2a44" stroke="#fff" stroke-width="1.8"/><text x="115" y="29.2">Send to the vehicle</text></g>
+<g class="label"><rect x="260.4" y="5" width="219.3" height="34" rx="6" fill="#0f2a44" stroke="#fff" stroke-width="1.8"/><text x="370" y="29.2">Saved configurations</text></g>
+<g class="label"><rect x="477.8" y="211" width="224.4" height="34" rx="6" fill="#0f2a44" stroke="#fff" stroke-width="1.8"/><text x="590" y="235.2">Groups of parameters</text></g>
 </g>
 </svg>

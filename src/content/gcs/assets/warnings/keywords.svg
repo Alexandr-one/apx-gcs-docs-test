@@ -4,6 +4,6 @@
 <g style="filter:drop-shadow(0 0 3.2px rgba(0,0,0,.45))"><line x1="470" y1="235" x2="487.9" y2="162.4" stroke="#0f2a44" stroke-width="5.4"/><polygon points="490.6,151.5 492.9,167.8 481,164.9" fill="#0f2a44"/></g>
 <g><line x1="470" y1="235" x2="487.9" y2="162.4" stroke="#fff" stroke-width="2.6"/><polygon points="490,154 492.2,164.5 483.1,162.3" fill="#fff"/></g>
 <g style="filter:drop-shadow(0 0 4px rgba(0,0,0,.45))" font-family="Archivo, Helvetica, Arial, sans-serif" font-weight="600" font-size="16" fill="#fff" text-anchor="middle">
-<g><rect x="398.6" y="221.4" width="142.8" height="27.2" rx="4.8" fill="#0f2a44" stroke="#fff" stroke-width="1.4"/><text x="470" y="240.8">Words to look for</text></g>
+<g class="label"><rect x="398.6" y="221.4" width="142.8" height="27.2" rx="4.8" fill="#0f2a44" stroke="#fff" stroke-width="1.4"/><text x="470" y="240.8">Words to look for</text></g>
 </g>
 </svg>

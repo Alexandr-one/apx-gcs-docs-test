@@ -4,7 +4,7 @@
 <g style="filter:drop-shadow(0 0 2.4px rgba(0,0,0,.45))"><line x1="310" y1="24" x2="209.1" y2="56" stroke="#0f2a44" stroke-width="4"/><polygon points="201.2,58.6 210.7,50.7 213.5,59.5" fill="#0f2a44"/><line x1="385" y1="185" x2="232.2" y2="138.9" stroke="#0f2a44" stroke-width="4"/><polygon points="224.2,136.5 236.5,135.3 233.8,144.2" fill="#0f2a44"/></g>
 <g><line x1="310" y1="24" x2="209.1" y2="56" stroke="#fff" stroke-width="1.9"/><polygon points="203,58 208.9,52.5 211,59.1" fill="#fff"/><line x1="385" y1="185" x2="232.2" y2="138.9" stroke="#fff" stroke-width="1.9"/><polygon points="226,137 234,135.7 231.9,142.5" fill="#fff"/></g>
 <g style="filter:drop-shadow(0 0 3px rgba(0,0,0,.45))" font-family="Archivo, Helvetica, Arial, sans-serif" font-weight="600" font-size="12" fill="#fff" text-anchor="middle">
-<g><rect x="239.7" y="13.8" width="140.6" height="20.4" rx="3.6" fill="#0f2a44" stroke="#fff" stroke-width="1.1"/><text x="310" y="28.3">1. Press the unit button</text></g>
-<g><rect x="258.6" y="174.8" width="252.7" height="20.4" rx="3.6" fill="#0f2a44" stroke="#fff" stroke-width="1.1"/><text x="385" y="189.3">2. Choose the command, then click the map</text></g>
+<g class="label"><rect x="239.7" y="13.8" width="140.6" height="20.4" rx="3.6" fill="#0f2a44" stroke="#fff" stroke-width="1.1"/><text x="310" y="28.3">1. Press the unit button</text></g>
+<g class="label"><rect x="258.6" y="174.8" width="252.7" height="20.4" rx="3.6" fill="#0f2a44" stroke="#fff" stroke-width="1.1"/><text x="385" y="189.3">2. Choose the command, then click the map</text></g>
 </g>
 </svg>

@@ -4,7 +4,7 @@
 <g style="filter:drop-shadow(0 0 3.6px rgba(0,0,0,.45))"><line x1="400" y1="347" x2="205.3" y2="401.4" stroke="#0f2a44" stroke-width="6"/><polygon points="193.3,404.8 207.9,393.5 211.6,406.8" fill="#0f2a44"/><line x1="300" y1="567" x2="85.7" y2="568.9" stroke="#0f2a44" stroke-width="6"/><polygon points="73.1,569 90.3,562 90.4,575.8" fill="#0f2a44"/></g>
 <g><line x1="400" y1="347" x2="205.3" y2="401.4" stroke="#fff" stroke-width="2.9"/><polygon points="196,404 205.1,396 207.9,406.1" fill="#fff"/><line x1="300" y1="567" x2="85.7" y2="568.9" stroke="#fff" stroke-width="2.9"/><polygon points="76,569 86.8,563.6 86.9,574.2" fill="#fff"/></g>
 <g style="filter:drop-shadow(0 0 4.5px rgba(0,0,0,.45))" font-family="Archivo, Helvetica, Arial, sans-serif" font-weight="600" font-size="18" fill="#fff" text-anchor="middle">
-<g><rect x="346.8" y="331.7" width="106.4" height="30.6" rx="5.4" fill="#0f2a44" stroke="#fff" stroke-width="1.6"/><text x="400" y="353.5">Value now</text></g>
-<g><rect x="240" y="551.7" width="120" height="30.6" rx="5.4" fill="#0f2a44" stroke="#fff" stroke-width="1.6"/><text x="300" y="573.5">Find a value</text></g>
+<g class="label"><rect x="346.8" y="331.7" width="106.4" height="30.6" rx="5.4" fill="#0f2a44" stroke="#fff" stroke-width="1.6"/><text x="400" y="353.5">Value now</text></g>
+<g class="label"><rect x="240" y="551.7" width="120" height="30.6" rx="5.4" fill="#0f2a44" stroke="#fff" stroke-width="1.6"/><text x="300" y="573.5">Find a value</text></g>
 </g>
 </svg>

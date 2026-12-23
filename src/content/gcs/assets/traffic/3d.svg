@@ -4,8 +4,8 @@
 <g style="filter:drop-shadow(0 0 5.2px rgba(0,0,0,.45))"><line x1="340" y1="378" x2="431.5" y2="259.1" stroke="#0f2a44" stroke-width="8.7"/><polygon points="442.5,244.7 435.3,270.5 419.5,258.3" fill="#0f2a44"/><line x1="520" y1="518" x2="698.7" y2="386.3" stroke="#0f2a44" stroke-width="8.7"/><polygon points="713.3,375.6 699.3,398.3 687.4,382.2" fill="#0f2a44"/><line x1="940" y1="518" x2="778.6" y2="481.1" stroke="#0f2a44" stroke-width="8.7"/><polygon points="761,477.1 787.4,472.9 782.9,492.3" fill="#0f2a44"/></g>
 <g><line x1="340" y1="378" x2="431.5" y2="259.1" stroke="#fff" stroke-width="4.2"/><polygon points="440,248 436.4,265.1 424.4,255.8" fill="#fff"/><line x1="520" y1="518" x2="698.7" y2="386.3" stroke="#fff" stroke-width="4.2"/><polygon points="710,378 701.8,393.5 692.8,381.2" fill="#fff"/><line x1="940" y1="518" x2="778.6" y2="481.1" stroke="#fff" stroke-width="4.2"/><polygon points="765,478 782,474.1 778.6,488.9" fill="#fff"/></g>
 <g style="filter:drop-shadow(0 0 6.5px rgba(0,0,0,.45))" font-family="Archivo, Helvetica, Arial, sans-serif" font-weight="600" font-size="26" fill="#fff" text-anchor="middle">
-<g><rect x="174.4" y="355.9" width="331.3" height="44.2" rx="7.8" fill="#0f2a44" stroke="#fff" stroke-width="2.3"/><text x="340" y="387.4">Where the aircraft may fly</text></g>
-<g><rect x="346" y="495.9" width="348" height="44.2" rx="7.8" fill="#0f2a44" stroke="#fff" stroke-width="2.3"/><text x="520" y="527.4">Where your vehicle may fly</text></g>
-<g><rect x="851.8" y="495.9" width="176.4" height="44.2" rx="7.8" fill="#0f2a44" stroke="#fff" stroke-width="2.3"/><text x="940" y="527.4">Your vehicle</text></g>
+<g class="label"><rect x="174.4" y="355.9" width="331.3" height="44.2" rx="7.8" fill="#0f2a44" stroke="#fff" stroke-width="2.3"/><text x="340" y="387.4">Where the aircraft may fly</text></g>
+<g class="label"><rect x="346" y="495.9" width="348" height="44.2" rx="7.8" fill="#0f2a44" stroke="#fff" stroke-width="2.3"/><text x="520" y="527.4">Where your vehicle may fly</text></g>
+<g class="label"><rect x="851.8" y="495.9" width="176.4" height="44.2" rx="7.8" fill="#0f2a44" stroke="#fff" stroke-width="2.3"/><text x="940" y="527.4">Your vehicle</text></g>
 </g>
 </svg>

@@ -4,8 +4,8 @@
 <g style="filter:drop-shadow(0 0 3.8px rgba(0,0,0,.45))"><line x1="765" y1="185" x2="630.2" y2="191.5" stroke="#0f2a44" stroke-width="6.4"/><polygon points="617,192.1 634.7,184 635.4,198.6" fill="#0f2a44"/><line x1="735" y1="295" x2="630.2" y2="284.1" stroke="#0f2a44" stroke-width="6.4"/><polygon points="617,282.7 635.8,277.3 634.3,291.8" fill="#0f2a44"/><line x1="300" y1="350" x2="430.5" y2="297.8" stroke="#0f2a44" stroke-width="6.4"/><polygon points="442.8,292.9 428.7,306.4 423.3,292.8" fill="#0f2a44"/></g>
 <g><line x1="765" y1="185" x2="630.2" y2="191.5" stroke="#fff" stroke-width="3"/><polygon points="620,192 631.2,185.9 631.8,197" fill="#fff"/><line x1="735" y1="295" x2="630.2" y2="284.1" stroke="#fff" stroke-width="3"/><polygon points="620,283 632,278.7 630.9,289.7" fill="#fff"/><line x1="300" y1="350" x2="430.5" y2="297.8" stroke="#fff" stroke-width="3"/><polygon points="440,294 431.4,303.4 427.3,293.1" fill="#fff"/></g>
 <g style="filter:drop-shadow(0 0 4.8px rgba(0,0,0,.45))" font-family="Archivo, Helvetica, Arial, sans-serif" font-weight="600" font-size="19" fill="#fff" text-anchor="middle">
-<g><rect x="667.9" y="168.8" width="194.3" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="765" y="191.8">Check at every start</text></g>
-<g><rect x="675.5" y="278.9" width="119.1" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="735" y="301.8">Check now</text></g>
-<g><rect x="163.7" y="333.9" width="272.7" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="300" y="356.8">Open the releases on GitHub</text></g>
+<g class="label"><rect x="667.9" y="168.8" width="194.3" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="765" y="191.8">Check at every start</text></g>
+<g class="label"><rect x="675.5" y="278.9" width="119.1" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="735" y="301.8">Check now</text></g>
+<g class="label"><rect x="163.7" y="333.9" width="272.7" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="300" y="356.8">Open the releases on GitHub</text></g>
 </g>
 </svg>

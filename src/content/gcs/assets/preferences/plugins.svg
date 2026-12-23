@@ -4,8 +4,8 @@
 <g style="filter:drop-shadow(0 0 3.8px rgba(0,0,0,.45))"><line x1="820" y1="75" x2="655.1" y2="47.7" stroke="#0f2a44" stroke-width="6.4"/><polygon points="642,45.5 661.1,41.3 658.7,55.7" fill="#0f2a44"/><line x1="215" y1="84" x2="351.8" y2="84" stroke="#0f2a44" stroke-width="6.4"/><polygon points="365,84 346.9,91.3 346.9,76.7" fill="#0f2a44"/><line x1="780" y1="196" x2="682.2" y2="189.7" stroke="#0f2a44" stroke-width="6.4"/><polygon points="669,188.8 687.6,182.7 686.6,197.3" fill="#0f2a44"/></g>
 <g><line x1="820" y1="75" x2="655.1" y2="47.7" stroke="#fff" stroke-width="3"/><polygon points="645,46 657.3,42.4 655.4,53.4" fill="#fff"/><line x1="215" y1="84" x2="351.8" y2="84" stroke="#fff" stroke-width="3"/><polygon points="362,84 350.5,89.6 350.5,78.4" fill="#fff"/><line x1="780" y1="196" x2="682.2" y2="189.7" stroke="#fff" stroke-width="3"/><polygon points="672,189 683.8,184.2 683.1,195.3" fill="#fff"/></g>
 <g style="filter:drop-shadow(0 0 4.8px rgba(0,0,0,.45))" font-family="Archivo, Helvetica, Arial, sans-serif" font-weight="600" font-size="19" fill="#fff" text-anchor="middle">
-<g><rect x="748.1" y="58.9" width="143.9" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="820" y="81.8">Turned on / all</text></g>
-<g><rect x="115.6" y="67.8" width="198.7" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="215" y="90.8">Plugins from GitHub</text></g>
-<g><rect x="731.6" y="179.8" width="96.8" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="780" y="202.8">On or off</text></g>
+<g class="label"><rect x="748.1" y="58.9" width="143.9" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="820" y="81.8">Turned on / all</text></g>
+<g class="label"><rect x="115.6" y="67.8" width="198.7" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="215" y="90.8">Plugins from GitHub</text></g>
+<g class="label"><rect x="731.6" y="179.8" width="96.8" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="780" y="202.8">On or off</text></g>
 </g>
 </svg>

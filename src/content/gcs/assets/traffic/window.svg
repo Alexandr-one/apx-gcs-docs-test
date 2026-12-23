@@ -4,7 +4,7 @@
 <g style="filter:drop-shadow(0 0 4.8px rgba(0,0,0,.45))"><line x1="1180" y1="455" x2="1255.9" y2="340.7" stroke="#0f2a44" stroke-width="8.1"/><polygon points="1265.1,326.8 1260.1,351 1244.8,340.8" fill="#0f2a44"/><line x1="1420" y1="520" x2="1521.5" y2="376.5" stroke="#0f2a44" stroke-width="8.1"/><polygon points="1531.2,362.9 1525.5,386.9 1510.4,376.3" fill="#0f2a44"/></g>
 <g><line x1="1180" y1="455" x2="1255.9" y2="340.7" stroke="#fff" stroke-width="3.8"/><polygon points="1263,330 1260.8,346 1249.1,338.2" fill="#fff"/><line x1="1420" y1="520" x2="1521.5" y2="376.5" stroke="#fff" stroke-width="3.8"/><polygon points="1529,366 1526.3,381.9 1514.9,373.8" fill="#fff"/></g>
 <g style="filter:drop-shadow(0 0 6px rgba(0,0,0,.45))" font-family="Archivo, Helvetica, Arial, sans-serif" font-weight="600" font-size="24" fill="#fff" text-anchor="middle">
-<g><rect x="965.4" y="434.6" width="429.2" height="40.8" rx="7.2" fill="#0f2a44" stroke="#fff" stroke-width="2.2"/><text x="1180" y="463.6">The radar, in the place of the terminal</text></g>
-<g><rect x="1317.6" y="499.6" width="204.9" height="40.8" rx="7.2" fill="#0f2a44" stroke="#fff" stroke-width="2.2"/><text x="1420" y="528.6">Opens the radar</text></g>
+<g class="label"><rect x="965.4" y="434.6" width="429.2" height="40.8" rx="7.2" fill="#0f2a44" stroke="#fff" stroke-width="2.2"/><text x="1180" y="463.6">The radar, in the place of the terminal</text></g>
+<g class="label"><rect x="1317.6" y="499.6" width="204.9" height="40.8" rx="7.2" fill="#0f2a44" stroke="#fff" stroke-width="2.2"/><text x="1420" y="528.6">Opens the radar</text></g>
 </g>
 </svg>

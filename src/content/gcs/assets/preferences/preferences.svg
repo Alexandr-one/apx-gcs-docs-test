@@ -4,8 +4,8 @@
 <g style="filter:drop-shadow(0 0 3.8px rgba(0,0,0,.45))"><line x1="800" y1="173" x2="644.2" y2="173" stroke="#0f2a44" stroke-width="6.4"/><polygon points="631,173 649.1,165.7 649.1,180.3" fill="#0f2a44"/><line x1="785" y1="318" x2="644.2" y2="318" stroke="#0f2a44" stroke-width="6.4"/><polygon points="631,318 649.1,310.7 649.1,325.3" fill="#0f2a44"/><line x1="770" y1="437" x2="644.2" y2="437" stroke="#0f2a44" stroke-width="6.4"/><polygon points="631,437 649.1,429.7 649.1,444.3" fill="#0f2a44"/></g>
 <g><line x1="800" y1="173" x2="644.2" y2="173" stroke="#fff" stroke-width="3"/><polygon points="634,173 645.5,167.4 645.5,178.6" fill="#fff"/><line x1="785" y1="318" x2="644.2" y2="318" stroke="#fff" stroke-width="3"/><polygon points="634,318 645.5,312.4 645.5,323.6" fill="#fff"/><line x1="770" y1="437" x2="644.2" y2="437" stroke="#fff" stroke-width="3"/><polygon points="634,437 645.5,431.4 645.5,442.6" fill="#fff"/></g>
 <g style="filter:drop-shadow(0 0 4.8px rgba(0,0,0,.45))" font-family="Archivo, Helvetica, Arial, sans-serif" font-weight="600" font-size="19" fill="#fff" text-anchor="middle">
-<g><rect x="672" y="156.8" width="256" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="800" y="179.8">Language, controls, sound</text></g>
-<g><rect x="673.4" y="301.9" width="223.3" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="785" y="324.8">How the program looks</text></g>
-<g><rect x="669.8" y="420.9" width="200.3" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="770" y="443.8">Plugins and updates</text></g>
+<g class="label"><rect x="672" y="156.8" width="256" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="800" y="179.8">Language, controls, sound</text></g>
+<g class="label"><rect x="673.4" y="301.9" width="223.3" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="785" y="324.8">How the program looks</text></g>
+<g class="label"><rect x="669.8" y="420.9" width="200.3" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="770" y="443.8">Plugins and updates</text></g>
 </g>
 </svg>

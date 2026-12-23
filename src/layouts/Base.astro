@@ -57,6 +57,43 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     <Footer />
+    <script>
+      // The labels of the screenshots are SVG text on a box. When the text is
+      // replaced (translated in the page), the box is fitted to the new text.
+      const fit = (g: SVGGElement) => {
+        const rect = g.querySelector('rect');
+        const text = g.querySelector('text');
+        if (!rect || !text) return;
+        const len = text.getComputedTextLength();
+        if (!len) return; // not shown yet (the sign-in window): fitted when it is
+        const size = parseFloat(getComputedStyle(text).fontSize) || 16;
+        const w = len + size * 1.2;
+        const cx = parseFloat(text.getAttribute('x') ?? '0');
+        rect.setAttribute('width', String(w));
+        rect.setAttribute('x', String(cx - w / 2));
+      };
+      const labels = () => document.querySelectorAll<SVGGElement>('.figure-svg g.label');
+      const fitAll = () => labels().forEach(fit);
+      if (labels().length) {
+        document.fonts.ready.then(fitAll);
+        // a hidden picture has no size: fit it when it is shown
+        const shown = new ResizeObserver(fitAll);
+        document.querySelectorAll('.figure-svg').forEach((f) => shown.observe(f));
+        let queued = false;
+        new MutationObserver(() => {
+          if (queued) return;
+          queued = true;
+          requestAnimationFrame(() => {
+            queued = false;
+            fitAll();
+          });
+        }).observe(document.querySelector('main') ?? document.body, {
+          subtree: true,
+          childList: true,
+          characterData: true,
+        });
+      }
+    </script>
   </body>
 </html>
 

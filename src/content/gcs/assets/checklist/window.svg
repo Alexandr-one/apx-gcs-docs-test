@@ -4,8 +4,8 @@
 <g style="filter:drop-shadow(0 0 4px rgba(0,0,0,.45))"><line x1="285" y1="470" x2="276.3" y2="395.7" stroke="#0f2a44" stroke-width="6.7"/><polygon points="274.6,381.9 284.5,399.9 269.2,401.7" fill="#0f2a44"/><line x1="745" y1="152" x2="894.6" y2="114.6" stroke="#0f2a44" stroke-width="6.7"/><polygon points="908.1,111.2 891.4,123.3 887.7,108.4" fill="#0f2a44"/><line x1="705" y1="575" x2="584.8" y2="520.4" stroke="#0f2a44" stroke-width="6.7"/><polygon points="572.1,514.7 592.7,515.6 586.3,529.6" fill="#0f2a44"/></g>
 <g><line x1="285" y1="470" x2="276.3" y2="395.7" stroke="#fff" stroke-width="3.2"/><polygon points="275,385 282.2,396.3 270.6,397.7" fill="#fff"/><line x1="745" y1="152" x2="894.6" y2="114.6" stroke="#fff" stroke-width="3.2"/><polygon points="905,112 894.7,120.6 891.8,109.3" fill="#fff"/><line x1="705" y1="575" x2="584.8" y2="520.4" stroke="#fff" stroke-width="3.2"/><polygon points="575,516 588.4,515.7 583.6,526.3" fill="#fff"/></g>
 <g style="filter:drop-shadow(0 0 5px rgba(0,0,0,.45))" font-family="Archivo, Helvetica, Arial, sans-serif" font-weight="600" font-size="20" fill="#fff" text-anchor="middle">
-<g><rect x="246.2" y="453" width="77.5" height="34" rx="6" fill="#0f2a44" stroke="#fff" stroke-width="1.8"/><text x="285" y="477.2">Steps</text></g>
-<g><rect x="640.3" y="135" width="209.4" height="34" rx="6" fill="#0f2a44" stroke="#fff" stroke-width="1.8"/><text x="745" y="159.2">Who does the check</text></g>
-<g><rect x="561.2" y="558" width="287.5" height="34" rx="6" fill="#0f2a44" stroke="#fff" stroke-width="1.8"/><text x="705" y="582.2">Answer to go to the next step</text></g>
+<g class="label"><rect x="246.2" y="453" width="77.5" height="34" rx="6" fill="#0f2a44" stroke="#fff" stroke-width="1.8"/><text x="285" y="477.2">Steps</text></g>
+<g class="label"><rect x="640.3" y="135" width="209.4" height="34" rx="6" fill="#0f2a44" stroke="#fff" stroke-width="1.8"/><text x="745" y="159.2">Who does the check</text></g>
+<g class="label"><rect x="561.2" y="558" width="287.5" height="34" rx="6" fill="#0f2a44" stroke="#fff" stroke-width="1.8"/><text x="705" y="582.2">Answer to go to the next step</text></g>
 </g>
 </svg>

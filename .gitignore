@@ -3,3 +3,6 @@ dist/
 .astro/
 .env
 .DS_Store
+
+# sources of the labeled screenshots and the diagrams: kept locally, the site needs only the SVG
+screens-src/

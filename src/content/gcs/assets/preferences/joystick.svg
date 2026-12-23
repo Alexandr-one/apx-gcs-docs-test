@@ -4,8 +4,8 @@
 <g style="filter:drop-shadow(0 0 3.8px rgba(0,0,0,.45))"><line x1="775" y1="98" x2="634.1" y2="117.6" stroke="#0f2a44" stroke-width="6.4"/><polygon points="621,119.4 638,109.7 640,124.1" fill="#0f2a44"/><line x1="790" y1="147" x2="636.2" y2="147" stroke="#0f2a44" stroke-width="6.4"/><polygon points="623,147 641.1,139.7 641.1,154.3" fill="#0f2a44"/><line x1="775" y1="211" x2="638.2" y2="211" stroke="#0f2a44" stroke-width="6.4"/><polygon points="625,211 643.1,203.7 643.1,218.3" fill="#0f2a44"/></g>
 <g><line x1="775" y1="98" x2="634.1" y2="117.6" stroke="#fff" stroke-width="3"/><polygon points="624,119 634.6,111.9 636.2,122.9" fill="#fff"/><line x1="790" y1="147" x2="636.2" y2="147" stroke="#fff" stroke-width="3"/><polygon points="626,147 637.5,141.4 637.5,152.6" fill="#fff"/><line x1="775" y1="211" x2="638.2" y2="211" stroke="#fff" stroke-width="3"/><polygon points="628,211 639.5,205.4 639.5,216.6" fill="#fff"/></g>
 <g style="filter:drop-shadow(0 0 4.8px rgba(0,0,0,.45))" font-family="Archivo, Helvetica, Arial, sans-serif" font-weight="600" font-size="19" fill="#fff" text-anchor="middle">
-<g><rect x="690" y="81.8" width="170" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="775" y="104.8">Turn joysticks on</text></g>
-<g><rect x="685.8" y="130.8" width="208.3" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="790" y="153.8">Saved configurations</text></g>
-<g><rect x="689.2" y="194.8" width="171.7" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="775" y="217.8">To a file and back</text></g>
+<g class="label"><rect x="690" y="81.8" width="170" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="775" y="104.8">Turn joysticks on</text></g>
+<g class="label"><rect x="685.8" y="130.8" width="208.3" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="790" y="153.8">Saved configurations</text></g>
+<g class="label"><rect x="689.2" y="194.8" width="171.7" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="775" y="217.8">To a file and back</text></g>
 </g>
 </svg>

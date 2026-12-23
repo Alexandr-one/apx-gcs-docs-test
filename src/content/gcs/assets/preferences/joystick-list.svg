@@ -4,7 +4,7 @@
 <g style="filter:drop-shadow(0 0 3.8px rgba(0,0,0,.45))"><line x1="765" y1="112" x2="638.2" y2="118.5" stroke="#0f2a44" stroke-width="6.4"/><polygon points="625,119.2 642.7,110.9 643.5,125.5" fill="#0f2a44"/><line x1="760" y1="168" x2="638.2" y2="161.5" stroke="#0f2a44" stroke-width="6.4"/><polygon points="625,160.8 643.5,154.5 642.7,169.1" fill="#0f2a44"/></g>
 <g><line x1="765" y1="112" x2="638.2" y2="118.5" stroke="#fff" stroke-width="3"/><polygon points="628,119 639.2,112.9 639.8,124" fill="#fff"/><line x1="760" y1="168" x2="638.2" y2="161.5" stroke="#fff" stroke-width="3"/><polygon points="628,161 639.8,156.1 639.2,167.2" fill="#fff"/></g>
 <g style="filter:drop-shadow(0 0 4.8px rgba(0,0,0,.45))" font-family="Archivo, Helvetica, Arial, sans-serif" font-weight="600" font-size="19" fill="#fff" text-anchor="middle">
-<g><rect x="684.5" y="95.8" width="160.9" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="765" y="118.8">Make a new one</text></g>
-<g><rect x="688.1" y="151.8" width="143.8" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="760" y="174.8">Open and edit</text></g>
+<g class="label"><rect x="684.5" y="95.8" width="160.9" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="765" y="118.8">Make a new one</text></g>
+<g class="label"><rect x="688.1" y="151.8" width="143.8" height="32.3" rx="5.7" fill="#0f2a44" stroke="#fff" stroke-width="1.7"/><text x="760" y="174.8">Open and edit</text></g>
 </g>
 </svg>
