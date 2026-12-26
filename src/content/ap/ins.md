@@ -12,7 +12,7 @@ EKF (extended Kalman filter, taken from PX4) that runs at 100 Hz. INS is in the 
 ![Sensors, EKF and outputs](assets/diagrams/ins.svg)
 
 The sensors may be on any node. INS picks the source itself: its own node first, then the other
-nodes of the vehicle, then a fix from Ground Control.
+nodes of the vehicle, then a fix from Ground Control. How the chips and their priority are set is on the [Sensors](sensors.md) page.
 
 ## Outputs
 

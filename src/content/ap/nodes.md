@@ -26,6 +26,8 @@ nodes the vehicle needs, in the places where they work best.
 | [Ghanta](ghanta.md) | USB-CAN stick for a computer | RS1 |
 | [SIM](sim.md) | The autopilot as a program on a computer, for simulation | — |
 
+The processor, the sensors and the ports of every board are on the [Boards](boards.md) page.
+
 ## How they work together
 
 - **One network.** All nodes see all values of [Mandala](../fw/mandala.md) on the bus. A module

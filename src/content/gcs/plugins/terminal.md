@@ -71,7 +71,7 @@ A command that starts with `sh` goes to the devices of the vehicle, and they ans
 | `sh imon` | The power usage |
 | `sh nav hub ls` | The list of the modules inside `hub` |
 
-The full description is on the [Node](../../fw/node.md) page.
+All commands, and the gyro check `sh nav gyro calib`, are on the [Shell](../../ap/shell.md) page.
 
 ## If you get an error
 

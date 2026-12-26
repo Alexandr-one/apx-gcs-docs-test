@@ -97,23 +97,29 @@ export const sections = [
     groups: [
       {
         title: 'Shiva: flight control',
-        pages: ['shiva', 'emg', 'rpv', 'uav', 'wpt', 'stby', 'taxi', 'takeoff', 'landing'],
-      },
-      {
-        title: 'Shiva: regulators',
-        pages: ['reg', 'reg-tilt', 'reg-yaw', 'reg-hdg', 'reg-tecs', 'reg-eng', 'reg-taxi', 'reg-wing', 'reg-hover'],
-      },
-      {
-        title: 'Shiva: mission and safety',
-        pages: ['mission', 'geofence', 'safety', 'perf', 'guide', 'cam', 'estimators', 'init'],
+        pages: ['shiva'],
+        subgroups: [
+          {
+            title: 'Flight modes',
+            pages: ['emg', 'rpv', 'uav', 'wpt', 'stby', 'taxi', 'takeoff', 'landing'],
+          },
+          {
+            title: 'Regulators',
+            pages: ['reg', 'reg-tilt', 'reg-yaw', 'reg-hdg', 'reg-tecs', 'reg-eng', 'reg-taxi', 'reg-wing', 'reg-hover'],
+          },
+          {
+            title: 'Mission and safety',
+            pages: ['mission', 'geofence', 'safety', 'perf', 'guide', 'cam', 'estimators', 'init'],
+          },
+        ],
       },
       {
         title: 'Modules',
-        pages: ['ins', 'controls', 'ats', 'swarm', 'script', 'identity', 'telemetry', 'vcp', 'protocols'],
+        pages: ['ins', 'sensors', 'controls', 'ats', 'swarm', 'script', 'identity', 'telemetry', 'vcp', 'protocols', 'shell'],
       },
       {
         title: 'Nodes',
-        pages: ['nodes', 'nav', 'gps', 'cas', 'com', 'ifc', 'servo', 'ghanta', 'sim'],
+        pages: ['nodes', 'boards', 'nav', 'gps', 'cas', 'com', 'ifc', 'servo', 'ghanta', 'sim'],
       },
     ],
   },

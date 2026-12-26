@@ -163,6 +163,10 @@ landing:
           title: INS
           text: Attitude, position, velocity and wind from the sensors.
           href: ins.md
+        - icon: activity
+          title: Sensors
+          text: "IMU, compass, barometer, pitot, GPS: chips, priority, orientation."
+          href: sensors.md
         - icon: sliders
           title: Controls
           text: The mixer from the regulators to the servos.
@@ -195,6 +199,10 @@ landing:
           title: Protocols
           text: Devices on the ports, turned into values.
           href: protocols.md
+        - icon: terminal
+          title: Shell
+          text: Text commands to the nodes, the gyro check.
+          href: shell.md
 
     - type: features
       layout: grid
@@ -232,6 +240,12 @@ landing:
           link:
             label: Ghanta
             href: ghanta.md
+        - icon: cpu
+          title: Boards
+          text: AP10, R4, RS1, DLF1 and the others. Processor, sensors and ports of each board.
+          link:
+            label: Boards
+            href: boards.md
         - icon: laptop
           title: SIM
           text: The autopilot as a program, with X-Plane.
