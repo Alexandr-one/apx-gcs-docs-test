@@ -54,5 +54,3 @@ All are 0 by default.
 | `shiva.airbrk.dist.Lp`, `dist.Li`, % | Limits of the two parts |
 | `shiva.airbrk.dist.Lo`, % | The limit; 0 is off |
 | `shiva.airbrk.dist.bias`, % | Airbrakes always open on the approach, to have some to close |
-
-Source code: `src/modules/shiva/reg/wing` in the firmware.

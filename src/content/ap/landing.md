@@ -99,5 +99,3 @@ Group `shiva.landing` of the node.
 
 From other groups: `shiva.perf` (speeds, radius, safe altitude, sink), `shiva.flaps.approach`,
 `flaps.final`.
-
-Source code: `src/modules/shiva/proc/landing` in the firmware.

@@ -123,5 +123,3 @@ The firmware has no built-in tuning order. This order goes from the inner loops 
 
 Change one value at a time and fly the same manoeuvre again.
 [Telemetry](../gcs/plugins/telemetrychart.md) shows the command and the result on one chart.
-
-Source code: `src/modules/shiva/reg` in the firmware.

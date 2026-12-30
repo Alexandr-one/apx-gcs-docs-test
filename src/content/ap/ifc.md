@@ -18,7 +18,7 @@ on one vehicle.
 
 The ports of the board are not fixed: a multiplexer maps any signal of the node, a servo output,
 an analog input, a serial port, to any of its physical pins. Which signal goes to which pin is
-set in the parameters, see [GPIO](../fw/controls_gpio.md).
+set in the parameters, see [GPIO](controls.md#gpio-modes).
 
 ## Variants
 
@@ -41,5 +41,3 @@ set in the parameters, see [GPIO](../fw/controls_gpio.md).
 
 [Controls](controls.md) for the servo outputs, [VCP](vcp.md) and [protocols](protocols.md) for
 the devices on the ports, [script](script.md) for your own logic.
-
-Source code: `src/nodes/ifc` in the firmware.

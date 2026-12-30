@@ -56,5 +56,3 @@ After taxi the next mode is set by the operator, usually [TAKEOFF](takeoff.md).
 | `shiva.taxi.track.trig` | Distance to a point to take the next one, m |
 | `shiva.taxi.str.*` | Nose wheel regulator |
 | `shiva.taxi.brakes.*` | Brake regulator that holds the speed |
-
-Source code: `src/modules/shiva/proc/taxi` in the firmware.

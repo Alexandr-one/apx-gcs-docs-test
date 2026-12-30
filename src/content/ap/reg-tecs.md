@@ -74,5 +74,3 @@ The usual steps; the firmware has no tuning procedure of its own. Tune roll and 
 3. A steady speed error: give `spd.Li` a few degrees, then `spd.Ki` works.
 4. Loses height in turns: `alt.gain.roll`.
 5. An overpowered vehicle: lower `shiva.eng.thr.max` to just enough to climb.
-
-Source code: `src/modules/shiva/reg/tecs` in the firmware.

@@ -26,7 +26,7 @@ Group `ident` of the node.
 | `mode` | The interface of the link: `RADIO`, `USB`, `RS232`, `RS422`, `UART`, `LOCAL`… The list depends on the node |
 | `callsign` | Name of the unit. Letters are made capital, other signs become `-`. Empty: the node name, or `GCS` |
 | `vtype` | `UAV` or `GCS`; Ground Control shows a `GCS` unit as a ground station |
-| `vcp.enable`, `vcp.id` | Forward up to 4 [VCP](../fw/vcp.md) ports over the link |
+| `vcp.enable`, `vcp.id` | Forward up to 4 [VCP](vcp.md) ports over the link |
 
 ## Which node and which mode
 
@@ -57,5 +57,3 @@ vehicles to Ground Control as they come.
 | Unit is not in the fleet list | `mode` is not the interface the cable or radio is on |
 
 The node status shows the interface, the squawk and the callsign: `radio @1A2B FALCON`.
-
-Source code: `src/modules/identity` in the firmware.

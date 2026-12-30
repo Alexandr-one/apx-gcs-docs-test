@@ -3,7 +3,7 @@
 
 # Mandala variables
 
-All parameters of the vehicle state are organized in structured tree of values. The definition of the structure, called `mandala` is described in this section.
+All parameters of the system state are organized in structured tree of values. The definition of the structure, called `mandala` is described in this section.
 
 Data items are shared between node modules and other nodes by means of publisher/subscriber framework, which is managed by [mdb](mdb.md) broker.
 
@@ -18,11 +18,11 @@ The unique identifier of any value consists of 11 bits. Each packet in the netwo
 
 ## Data access
 
-Mandala tree is available in GCS Java Script context and facts tree and created for every recognized vehicle.
+Mandala tree is available in GCS Java Script context and facts tree and created for every recognized unit.
 
 >GCS UI and JS context have simplified structure, where `type` component is **omitted**. Moreover, on GCS side - **radians are converted to degrees**.
 
-F.ex., in [GCS Terminal](../gcs/plugins/terminal.md), which evaluates in JS context, any mandala value item, of the current selected vehicle, can be accessed as `class.subsystem.field` reference:
+F.ex., in [GCS Terminal](../gcs/plugins/terminal.md), which evaluates in JS context, any mandala value item, of the current selected unit, can be accessed as `class.subsystem.field` reference:
 
 * `cmd.pos.altitude=800` will set commanded altitude to 800m;
 * `ctr.wing.flaps=0.8` extracts flaps to 80%;
@@ -31,18 +31,18 @@ F.ex., in [GCS Terminal](../gcs/plugins/terminal.md), which evaluates in JS cont
 
 >The examples above are using shortcuts with pre-defined getters/setters of the `Fact` object's `value` property.
 
-Another way to access mandala field `Fact` of a vehicle form the JS context is to use the following reference form:
+Another way to access mandala field `Fact` of a unit form the JS context is to use the following reference form:
 
-* `apx.vehicles.current.mandala.cmd.pos.altitude.value=800` will set commanded altitude of the current selected vehicle to 800m;
+* `apx.fleet.current.mandala.cmd.pos.altitude.value=800` will set commanded altitude of the current selected unit to 800m;
 
 ## Data synchronization
 
-Since GCS has dedicated mandala tree for every detected vehicle, the data in this tree (values) is synchronized with the current vehicle state by means of:
+Since GCS has dedicated mandala tree for every recognized unit, the data in this tree (values) is synchronized with the current system state by means of:
 
 * [telemetry](telemetry.md) stream (usually this is the only data source);
 * any data packets received and decoded from interfaces;
 
-On the onboard network and between [nodes](../ap/index.md) the data is synchronized by [mdb](mdb.md) module.
+On the onboard network and between [nodes](nodes.md) the data is synchronized by [mdb](mdb.md) module.
 
 Some special mandala fields are synchronized by [bundles](https://github.com/uavos/apx-lib/blob/main/mandala/MandalaBundles.h). This happens when to have atomic data packages is required. F.ex., for IMU sensors data packages or to set commanded position vector (lat,lon).
 

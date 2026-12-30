@@ -38,5 +38,3 @@ Group `core` of the node.
 
 Node commands: load the basic configuration, read the serial number, the version and the
 telemetry, stop, reset a fault.
-
-Source code: `src/nodes/servo` in the firmware.

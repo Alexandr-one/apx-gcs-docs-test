@@ -58,5 +58,3 @@ A pin with its own `bind` outputs that Mandala value directly, bypassing the mix
 
 Other nodes have their own sizes, Ground Control shows them in the arrays of the parameters.
 The node status shows the controls in use: `[used/total]`.
-
-Source code: `src/modules/controls` in the firmware.

@@ -39,5 +39,3 @@ the next waypoint.
 | `shiva.cam.mode` | off | Shots by the mission and the commands |
 
 Wire `ctr.cam.shot` to the camera output in the [IFC](ifc.md) or another node.
-
-Source code: `src/modules/shiva/cam` in the firmware.

@@ -64,5 +64,3 @@ Group `shiva.eng`.
 | `glider.Kp`, `Ki`, `Kd` | – | Governor on the prop pitch in glider mode |
 | `starter.pause`, `starter.time`, s; `starter.thr`, % | – | The start sequence |
 | `thr.fuel` | – | Throttle to endurance factor for the [fuel estimate](estimators.md#fuel) |
-
-Source code: `src/modules/shiva/reg/eng` in the firmware.

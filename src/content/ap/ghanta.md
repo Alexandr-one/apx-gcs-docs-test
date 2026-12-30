@@ -21,5 +21,3 @@ vehicle. With it the nodes are set up and updated on the bench without the radio
 | RS1 | STM32F407 | Telemetry, identity, [ATS](ats.md), scripts, ports |
 
 With the ATS module Ghanta RS1 can also drive a tracking antenna in a ground station.
-
-Source code: `src/nodes/ghanta` in the firmware.

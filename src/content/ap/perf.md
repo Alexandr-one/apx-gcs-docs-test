@@ -50,5 +50,3 @@ safety action uses them now.
 - On a VTOL the gains by speed stay at 1.
 - `shiva.perf.radius` with a minus sign circles counterclockwise.
 - The throttle limits are in [`shiva.eng`](reg-eng.md): `thr.min`, `thr.max`.
-
-Source code: `src/modules/shiva/perf` in the firmware.

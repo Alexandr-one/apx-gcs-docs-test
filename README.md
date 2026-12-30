@@ -8,8 +8,8 @@ All the content is in `src/content`, one folder per section of the site:
 | Section | Address | Folder |
 | --- | --- | --- |
 | Ground Control | `/gcs/` | `src/content/gcs/` |
+| Autopilot | `/ap/` | `src/content/ap/` |
 | Integration | `/fw/` | `src/content/fw/` |
-| Hardware | `/hw/` | `src/content/hw/` |
 | Contacts | `/contacts/` | `src/content/contacts.md` |
 
 The site replaces [apx-docs](https://github.com/uavos/apx-docs) (the Jekyll site behind
@@ -69,7 +69,7 @@ another page is the relative path of its file. See the *Writing documentation* p
 | File | What it is |
 | --- | --- |
 | `src/docs.config.mjs` | site title, links, the sections of the top menu, the Ground Control sidebar |
-| `src/data/fw.yml`, `src/data/hw.yml` | sidebars of the Integration and Hardware sections |
+| `src/data/fw.yml`, `src/data/hw.yml` | sidebars the firmware build wrote for the old Integration and Hardware sections; not used now, the sidebars are in `src/docs.config.mjs` |
 | `src/data/meta/fw/*.yml` | modules of the firmware: nodes, parameters, the Mandala tree |
 | `src/lib/sources.mjs` | which files become pages and under which address |
 | `src/lib/remark-docs.mjs` | link rewriting, Liquid tags, callouts |

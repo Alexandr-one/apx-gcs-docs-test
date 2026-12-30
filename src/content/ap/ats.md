@@ -29,7 +29,7 @@ The work is shared by two parts:
    heading, plus the bias `hbias` (`est.ats.yaw`, `pitch`).
 5. The regulator turns the difference into the control values `ctr.ats.yaw` and
    `ctr.ats.pitch`, from −1 to +1. It runs 20 times a second.
-6. The [controls mixer](../fw/controls.md) of the node sends them to the output channels that
+6. The [controls mixer](controls.md) of the node sends them to the output channels that
    drive the rotator motors.
 
 The ground modem also reports its own position and the antenna heading as a unit position and
@@ -97,12 +97,12 @@ The [ATS plugin](../gcs/plugins/ats.md) is in **Tools**, **ATS**:
 1. **Rotator.** Connect the motors of the rotator to the outputs of the ground modem node.
 2. **Encoder.** With `hdg` = `enc` the rotator angles must come to the node as
    `sns.com.yaw` and `sns.com.pitch` (radians). The firmware has no driver of its own
-   for an encoder: they are written by the [protocol](../fw/protocols.md) or the
-   [script](../fw/script.md) that reads the rotator.
+   for an encoder: they are written by the [protocol](protocols.md) or the
+   [script](script.md) that reads the rotator.
    With `hdg` = `gps` the node needs a dual-antenna RTK receiver that gives `sns.rtk.yaw`.
 3. **GPS.** The node needs a GPS fix of its own: without it the antenna does not know where it
    stands and points wrong.
-4. **Controls.** In the [controls mixer](../fw/controls.md) of the node bind `ctr.ats.yaw`
+4. **Controls.** In the [controls mixer](controls.md) of the node bind `ctr.ats.yaw`
    and `ctr.ats.pitch` to the channels of the motors. Use `mult` with a negative value if a
    motor turns the wrong way, `ch_min` and `ch_max` for the limits of the drive.
 5. **Parameters.** Set `ats.mode` = `on`, `type` = `ground`, `hdg` to your heading source.
@@ -156,6 +156,3 @@ the ground modem unit. The telemetry of a vehicle, and so its replay, does not c
 | `ctr.ats.yaw`, `pitch` | Controls to the rotator, −1…+1 |
 | `sns.com.yaw`, `pitch`, `roll` | Rotator encoder, rad |
 | `sns.rtk.yaw` | RTK heading, with `hdg` = `gps` |
-
-Source code: `src/modules/ats` in the firmware, [`src/Plugins/Tools/Ats`](https://github.com/uavos/apx-gcs/tree/main/src/Plugins/Tools/Ats)
-in Ground Control.

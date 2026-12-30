@@ -90,5 +90,3 @@ cruise speed.
 3. `Lp` limits how fast it rolls; `tc` how sharply it goes for the angle.
 4. Then the same for the pitch.
 5. Fly fast and slow. If the vehicle swings only fast, use `gain.high`; if it is soft only slow, use `gain.low`.
-
-Source code: `src/modules/shiva/reg/tilt` in the firmware.

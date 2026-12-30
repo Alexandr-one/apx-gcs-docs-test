@@ -24,5 +24,3 @@ Ground Control downloads it with the firmware release and unpacks it to
 - Try the parameters of [Shiva](shiva.md) and the scripts without hardware.
 
 It also speaks MAVLink for external vision, GPS and RC sources.
-
-Source code: `src/nodes/sim` in the firmware.

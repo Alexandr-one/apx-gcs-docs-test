@@ -38,5 +38,3 @@ boom is far from the magnetic noise.
 
 The receiver has its own parameters on the node. How INS uses GPS is set on NAV: `ins.pos.gnss`,
 `ins.mag.est`, see [INS](ins.md).
-
-Source code: `src/nodes/gps` in the firmware.

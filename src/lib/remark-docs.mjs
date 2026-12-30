@@ -156,7 +156,10 @@ function liquid(tree, entry, link) {
     const out = [];
     for (const [, tag] of text.matchAll(LIQUID_TAG)) {
       if (/^include\s+mandala\.html/.test(tag)) {
-        const html = treeHtml(getMeta(entry?.section, 'mandala')?.content, link);
+        // the tree is the one the firmware build writes (src/data/meta/fw), whatever
+        // section the page is in
+        const tree = getMeta(entry?.section, 'mandala') ?? getMeta('fw', 'mandala');
+        const html = treeHtml(tree?.content, link);
         if (html) out.push({ type: 'html', value: html });
       }
     }

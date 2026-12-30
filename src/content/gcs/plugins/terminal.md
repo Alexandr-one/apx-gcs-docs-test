@@ -39,7 +39,7 @@ Start with these commands, they change nothing in the vehicle:
 ## Values of the vehicle
 
 Every value has a name of three parts, for example `cmd.pos.altitude`. Type the beginning, press
-Tab, and the terminal shows the names. All of them are on the [Mandala](../../fw/mandala.md) page.
+Tab, and the terminal shows the names. All of them are on the [Mandala](../../ap/mandala.md) page.
 
 To read a value, put its name into `print( )`. To change it, use the `=` sign:
 

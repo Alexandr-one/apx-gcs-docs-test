@@ -124,13 +124,13 @@ landing:
       items:
         - icon: cpu
           meta: On the vehicle
-          title: Hardware
-          text: CAN nodes placed where the airframe needs them, the navigation computer, the interfaces controller, the GNSS receiver and the datalink radio among them.
+          title: Autopilot
+          text: The reference of the firmware. The flight modes, the regulators, the navigation, the nodes on the CAN bus and the parameters of every module.
           href: ap/index.md
         - icon: sliders
-          meta: In the nodes
-          title: Firmware and integration
-          text: Every module with its parameters. How to map the signals, set up the sensors and tune the vehicle.
+          meta: On your airframe
+          title: Integration
+          text: The manual of the integrator, step by step. Plan the nodes, set the sensors, the servos and the link, try the mission in the simulator and go to the first flights.
           href: fw/index.md
         - icon: monitor
           meta: On the ground

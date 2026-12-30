@@ -8,13 +8,17 @@ built from the Markdown kept in this repository. README.md says how it is run an
 - `src/content/` — all the content, one folder per section of the site:
   `src/content/<section>/<name>.md` is the page `/<section>/<name>/`, `index.md` is the
   section home, `intro.md` is the paragraph of the section on the home page.
-  The sections are `gcs` (Ground Control), `fw` (Integration) and `hw` (Hardware).
+  The sections are `gcs` (Ground Control), `ap` (Autopilot) and `fw` (Integration).
+- What goes where: **Autopilot** is the reference of the firmware, a page per module, flight mode
+  or node: what it does and what its parameters mean. **Integration** is the manual: instructions
+  in the order the work is done, which link to the reference and do not repeat it.
+  The pages describe the modules of the firmware, not the hardware.
 - `src/content/gcs/plugins/<name>.md` — the page of a Ground Control plugin,
   `/gcs/plugins/<name>/`; `group` of its front matter is the group it is listed in.
 - `src/content/<section>/assets/` — the pictures, drawings and PDF of a section.
 - `src/content/home.md` is the home page, `src/content/contacts.md` the contacts;
   `src/content/assets/` holds the pictures of the top level pages.
-- `src/data/` — sidebars of the Integration and Hardware sections and the tables written by
+- `src/data/` — the old sidebars of the Integration and Hardware sections and the tables written by
   the firmware build (parameters, nodes, the Mandala tree). Not text: a draft does not change it.
 - `src/docs.config.mjs` — the title of the site, the top menu and the Ground Control sidebar.
   The rest of `src/` is the code of the site, not content.
@@ -24,8 +28,9 @@ built from the Markdown kept in this repository. README.md says how it is run an
 - A page is a Markdown file. Its title is its first `# Heading`; the front matter is
   optional (`title`, `description`, `badge`, `group`), see `src/content.config.ts`.
 - Link to another page by the relative path of its file (`[Simulation](sim.md)`,
-  `[the radio](../hw/com.md)`): the site turns it into the address. A link to the source
-  code is a full link to the repository on GitHub.
+  `[the radio](../ap/com.md)`): the site turns it into the address. A link to the source
+  code is a full link to the repository on GitHub. The code of the firmware is not open: the
+  Autopilot and Integration pages do not name its source files.
 - A picture goes to the `assets` folder of the section and is referenced by a relative path.
 - Diagrams and labeled screenshots are SVG files with real text: a picture alone in its paragraph
   is put into the page inline, so its text can be translated. Their generators (screens-src) are

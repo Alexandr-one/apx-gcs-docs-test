@@ -51,5 +51,3 @@ Group `shiva.taxi`.
 | `brakes.Kd` | 0 | Braking on acceleration |
 
 From other groups: `shiva.perf.GS` (taxi speed), `shiva.perf.VSO`.
-
-Source code: `src/modules/shiva/reg/taxi` in the firmware.

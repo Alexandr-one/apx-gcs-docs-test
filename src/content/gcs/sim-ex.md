@@ -109,8 +109,8 @@ since apx-fdm has no picture.
 
 1. Connect the sensor to the computer.
 2. In the ground control open **Tools**, **VCP forwarding**, choose the serial port and the number of
-   the [virtual port](../fw/ports_vcp.md) of the autopilot, turn on **Enable**.
-3. Load a [script](../fw/script.md) into the autopilot. It reads the data of the sensor from the
+   the [virtual port](../ap/vcp.md) of the autopilot, turn on **Enable**.
+3. Load a [script](../ap/script.md) into the autopilot. It reads the data of the sensor from the
    virtual port and gives it to the autopilot. It can also send data back to the sensor, for example
    the attitude of the aircraft.
 

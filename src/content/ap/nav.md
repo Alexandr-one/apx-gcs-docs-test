@@ -46,5 +46,3 @@ Two or three IMU chips on one board give redundant rates and accelerations; INS 
 | Telemetry, identity | [Telemetry](telemetry.md), [identity](identity.md) |
 | Onboard programs | [Script](script.md) |
 | Ports and devices | [VCP](vcp.md), [protocols](protocols.md) |
-
-Source code: `src/nodes/nav` in the firmware.

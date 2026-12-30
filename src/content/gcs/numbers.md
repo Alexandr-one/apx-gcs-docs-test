@@ -73,7 +73,7 @@ Warnings and alarms sound only while the vehicle is connected or a flight is rep
 ## Conditions and formulas
 
 In a condition, `value` is the value of this number. The names of all values are in the
-[Mandala](../fw/mandala.md).
+[Mandala](../ap/mandala.md).
 
 | Field | Example | Result |
 | --- | --- | --- |

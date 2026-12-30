@@ -75,5 +75,3 @@ The fuel comes from the first of these that works:
 3. the throttle and `shiva.perf.endurance`, corrected by `shiva.eng.thr.fuel`.
 
 The estimates are shown only: no action of the autopilot depends on them.
-
-Source code: `src/modules/shiva/est` in the firmware.

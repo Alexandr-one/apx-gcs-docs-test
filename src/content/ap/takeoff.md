@@ -80,5 +80,3 @@ Group `shiva.takeoff` of the node.
 
 From other groups: `shiva.perf.altitude` (safe altitude), `shiva.perf.climb` (climb rate),
 `shiva.perf.VY`, `VC` (climb speed), `shiva.flaps.takeoff`.
-
-Source code: `src/modules/shiva/proc/takeoff` in the firmware.

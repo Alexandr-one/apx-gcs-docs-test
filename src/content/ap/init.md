@@ -28,5 +28,3 @@ write them again.
 `shiva.mode` switches the whole Shiva module (`off`, `local`, `primary`, `secondary`, `failsafe`,
 `auxillary`). With `off` there are no procedures, no geofence, no Guide and no camera. Restart
 the node after switching Shiva on.
-
-Source code: `src/modules/shiva/init` in the firmware.

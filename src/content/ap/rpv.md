@@ -45,5 +45,3 @@ are [UAV](uav.md) and [WPT](wpt.md): from RPV the vehicle is usually handed to t
 | `shiva.roll.cmd.max` | Largest bank, deg |
 | `shiva.pitch.cmd.max` | Largest pitch, deg |
 | `shiva.roll.*`, `shiva.pitch.*` | Gains of the attitude regulators |
-
-Source code: `src/modules/shiva/proc/rpv` in the firmware.

@@ -123,5 +123,3 @@ The signal of the satellites is shown by `sh gps ubx cno`.
 | `analog.vsns` | 4 × 0…30 V | Voltage of the power lines into Mandala variables |
 | `analog.imon` | LTC2945 | Voltage and current of the node |
 | `analog.owire` | up to 16 | 1-Wire temperature sensors, with a CRC check |
-
-Source code: `src/drivers/sensors` and `src/drivers/analog` in the firmware.

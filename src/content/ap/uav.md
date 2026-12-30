@@ -39,5 +39,3 @@ The quick buttons are [WPT](wpt.md) and [LANDING](landing.md); the UV page has N
 ## Good to know
 
 - **Fly here** points the heading once. To stay over a place use [STBY](stby.md).
-
-Source code: `src/modules/shiva/proc/uav` in the firmware.

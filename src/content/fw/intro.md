@@ -1,3 +1,3 @@
-# Autopilot
+# Integration
 
-Autopilot is capable to control almost any possible vehicle configuration (VTOLs, USVs, UGVs, etc.), including [non-standard aircraft concepts](https://youtu.be/eBxWUZUXCKQ). The flight control algorithm relies on *Total Energy Control System* (TECS) for improved reliability and sustainability to failures. Automatic landing with engine failures and auto-rotation for helicopters is fully supported.
+The manual of the integrator: how to put the autopilot on a vehicle, step by step. [Plan the nodes](plan.md), connect Ground Control, set the sensors and the servos, the radio link and the performance of the vehicle, try the mission in the simulator and go to the [first flights](flights.md).

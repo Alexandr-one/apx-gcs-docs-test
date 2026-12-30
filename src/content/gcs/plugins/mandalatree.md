@@ -19,4 +19,4 @@ The full name is made of the names of the groups. The roll in the picture is in 
 **att**, so its name is `est.att.roll`. Use this name in the [Terminal](terminal.md), in the
 [Signals](signals.md) charts and in the [Numbers](../numbers.md) panel.
 
-All the values with descriptions are in the [Mandala reference](../../fw/mandala.md).
+All the values with descriptions are in the [Mandala reference](../../ap/mandala.md).

@@ -65,5 +65,3 @@ or the previous waypoint, **ADJ** changes the radius of the circles.
   straight flight and adds it to the bank, up to `shiva.bearing.trim.max` (5° by default). It
   starts again on every flight.
 - A VTOL flies the mission at the cruise speed too.
-
-Source code: `src/modules/shiva/proc/wpt` in the firmware.

@@ -55,5 +55,3 @@ After a new mission is accepted:
 - The speed of a Speed action is never below `VSO`: 0 means `VSO`, not the cruise speed.
 - A camera mode set at one waypoint stops at the next passed waypoint, unless that one has its
   own camera action.
-
-Source code: `src/modules/shiva/mission` in the firmware.

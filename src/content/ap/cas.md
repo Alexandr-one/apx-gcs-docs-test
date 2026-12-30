@@ -29,5 +29,3 @@ give the airspeed and the pressure altitude. The airspeed is needed for the auto
   speed.
 - Heater of the pitot tube with its own temperature control, against ice.
 - RS-485 output (NMEA or raw data) for other equipment.
-
-Source code: `src/nodes/cas` in the firmware.

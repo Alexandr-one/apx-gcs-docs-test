@@ -61,5 +61,3 @@ at any altitude.
 - Without a valid position the geofence waits.
 - The state values are in the telemetry and can be shown in the [numbers](../gcs/numbers.md)
   panel or used by a [script](script.md), for example to act on a TERM zone.
-
-Source code: `src/modules/shiva/geofence` in the firmware.

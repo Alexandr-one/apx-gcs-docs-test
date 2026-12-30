@@ -36,7 +36,7 @@ A message is not longer than 400 characters.
 | Type | What is inside |
 | --- | --- |
 | `D` and a number | Values: altitude, speed, angles. The number says which set of values it is, you agree on the sets beforehand |
-| `S` and a number | Bytes for a device, written as hexadecimal digits. The number is the port of the autopilot, [VCP](../fw/vcp.md) |
+| `S` and a number | Bytes for a device, written as hexadecimal digits. The number is the port of the autopilot, [VCP](../ap/vcp.md) |
 
 ## Examples
 

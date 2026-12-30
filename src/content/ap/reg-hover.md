@@ -48,5 +48,3 @@ Group `shiva.hover`.
 | `pitch.Kd`, `roll.Kd` | 0 | Damping by acceleration |
 | `pitch.Kff`, `roll.Kff` | 0 | Angle from the velocity command |
 | `pitch.Li`, `roll.Li`, deg | 8, 5 | Integrator limit |
-
-Source code: `src/modules/shiva/reg/hover` in the firmware.

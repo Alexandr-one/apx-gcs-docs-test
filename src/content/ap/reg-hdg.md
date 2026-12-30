@@ -73,5 +73,3 @@ The usual steps; the firmware has no tuning procedure of its own. Tune roll and 
    corners: lower `dist`.
 3. Overshoot after a turn: raise `damp` a little.
 4. Steady side offset on long lines: `trim.tc` 30–60 s.
-
-Source code: `src/modules/shiva/reg/hdg` in the firmware.

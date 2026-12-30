@@ -104,5 +104,3 @@ watch over all of it.
 | Camera | Shutter by distance or time | [Camera shots](cam.md) |
 | Estimators | Airspeed, bearing, slip, ETA, fuel | [Estimators](estimators.md) |
 | Init | Values at power-on, Shiva on and off | [Init](init.md) |
-
-Source code: `src/modules/shiva` in the firmware.

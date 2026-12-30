@@ -98,5 +98,3 @@ own IMU, GPS nodes with an IMU.
 | `sh nav imu ls` | Which IMU chips the NAV board has |
 | `sh gps ubx cno` | How well the GPS node hears the satellites |
 | `sh nav err` | All errors of NAV since the power-on |
-
-Source code: `src/core/sh` in the firmware; the commands of the modules are in their drivers.

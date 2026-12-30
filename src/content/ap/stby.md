@@ -37,5 +37,3 @@ The flight display shows **STBY**, the map shows the circle. The quick buttons a
 
 - The altitude and the speed can be changed in STBY as in [UAV](uav.md).
 - A VTOL with a radius near zero flies straight to the point and hovers there.
-
-Source code: `src/modules/shiva/proc/stby` in the firmware.

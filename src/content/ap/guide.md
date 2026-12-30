@@ -57,5 +57,3 @@ Group `shiva.guide`.
 | `thr`, % | 80 | Throttle in GUIDED |
 | `acc`, m/s² | – | Acceleration that fires the trigger; 0 is off |
 | `vcp` | – | VCP port of the trigger packet |
-
-Source code: `src/modules/shiva/guide` in the firmware.

@@ -31,5 +31,3 @@ into Mandala values and back.
 | `mavlink.mavrc` | MAVLink commands | Commanded position and velocity from the device; `hpos`, `vpos`, `vel` turn each one on |
 
 The output channels are the channels of the [controls mixer](controls.md).
-
-Source code: `src/modules/protocols` in the firmware.

@@ -30,7 +30,7 @@ The processor, the sensors and the ports of every board are on the [Boards](boar
 
 ## How they work together
 
-- **One network.** All nodes see all values of [Mandala](../fw/mandala.md) on the bus. A module
+- **One network.** All nodes see all values of [Mandala](mandala.md) on the bus. A module
   takes its data from any node: INS on NAV uses the GPS node and the CAS node as if they were
   inside.
 - **The best source is chosen.** When two nodes give the same value, the sensors of the node

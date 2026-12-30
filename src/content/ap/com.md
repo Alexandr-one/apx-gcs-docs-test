@@ -43,5 +43,3 @@ Microhard 900/400 MHz modem on an interface board of the node.
 The two nodes are told apart by their [identity](identity.md): on the ground the interface is
 USB, on board the radio. A ground COM also runs the [ATS](ats.md) module of the tracking
 antenna. What the vehicle sends is set by the [telemetry](telemetry.md) module.
-
-Source code: `src/nodes/com` in the firmware.

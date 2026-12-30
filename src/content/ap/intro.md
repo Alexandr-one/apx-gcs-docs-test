@@ -1,3 +1,3 @@
-# Hardware
+# Autopilot
 
-Thanks to its [distributed architecture](index.md), the APX system can be used in vehicles from as small as quadcopter to big converted manned aircraft. The redundancy layers are provided as basic functionality. Any specific sensor or payload can be integrated by scripting custom protocols through [onboard scripting engine](../gcs/scriptcompiler.md).
+The reference of the firmware: how the autopilot flies and what every module does. The [flight modes](shiva.md) and the procedures from the takeoff to the landing, the regulators, the navigation, the [nodes](nodes.md) on the CAN bus and the parameters of every module.

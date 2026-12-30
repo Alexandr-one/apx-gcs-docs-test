@@ -5,7 +5,7 @@ to talk to a new device, or add your own rule: *if the battery is low, turn off 
 firmware is not changed, and a script is easy to replace.
 
 Scripts are written in C++. Ground Control turns the text into a program for the autopilot and sends
-it on board, where it runs in the [script module](../fw/script.md).
+it on board, where it runs in the [script module](../ap/script.md).
 
 ![From the text to the autopilot](assets/diagrams/script.svg)
 

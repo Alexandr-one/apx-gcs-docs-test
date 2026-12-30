@@ -44,5 +44,3 @@ sliders. The quick buttons next to the mode are [RPV](rpv.md) and [TAXI](taxi.md
 - Nothing holds the vehicle in EMG: no levelling, no altitude, no speed. Keep the hands on the
   sticks.
 - To give the vehicle some help without the full automatic, use [RPV](rpv.md).
-
-Source code: `src/modules/shiva/proc/emg` in the firmware.

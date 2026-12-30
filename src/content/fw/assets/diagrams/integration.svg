@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" width="800" height="300" role="img" font-family="Archivo, Helvetica, Arial, sans-serif">
+<title>The eight steps of the integration, in three stages: before you start, on the vehicle, before the flight</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2b6cb0"/></marker></defs>
+<rect width="800" height="300" fill="#fff"/>
+<text x="110" y="34" font-size="18" fill="#5b6b7b" text-anchor="middle">Before you start</text>
+<text x="400" y="34" font-size="18" fill="#5b6b7b" text-anchor="middle">On the vehicle</text>
+<text x="690" y="34" font-size="18" fill="#5b6b7b" text-anchor="middle">Before the flight</text>
+<path d="M215 20V285M585 20V285" fill="none" stroke="#c9d6e3" stroke-width="2" stroke-dasharray="6 6"/>
+<rect x="20" y="60" width="180" height="70" rx="12" fill="#fff" stroke="#2b6cb0" stroke-width="3"/><text x="110" y="92" font-size="22" font-weight="600" fill="#0f2a44" text-anchor="middle">1. Plan</text><text x="110" y="116" font-size="17" fill="#5b6b7b" text-anchor="middle">the nodes</text>
+<path d="M110 130V162" fill="none" stroke="#2b6cb0" stroke-width="4" marker-end="url(#a)"/>
+<rect x="20" y="170" width="180" height="70" rx="12" fill="#fff" stroke="#2b6cb0" stroke-width="3"/><text x="110" y="202" font-size="22" font-weight="600" fill="#0f2a44" text-anchor="middle">2. Connect</text><text x="110" y="226" font-size="17" fill="#5b6b7b" text-anchor="middle">firmware, parameters</text>
+<path d="M200 205H228V95H246" fill="none" stroke="#2b6cb0" stroke-width="4" marker-end="url(#a)"/>
+<rect x="254" y="60" width="140" height="70" rx="12" fill="#fff" stroke="#2b6cb0" stroke-width="3"/><text x="324" y="92" font-size="22" font-weight="600" fill="#0f2a44" text-anchor="middle">3. Sensors</text><text x="324" y="116" font-size="17" fill="#5b6b7b" text-anchor="middle">attitude, GPS</text>
+<path d="M394 95H414" fill="none" stroke="#2b6cb0" stroke-width="4" marker-end="url(#a)"/>
+<rect x="422" y="60" width="140" height="70" rx="12" fill="#fff" stroke="#2b6cb0" stroke-width="3"/><text x="492" y="92" font-size="22" font-weight="600" fill="#0f2a44" text-anchor="middle">4. Servos</text><text x="492" y="116" font-size="17" fill="#5b6b7b" text-anchor="middle">mixer, pins</text>
+<path d="M492 130V162" fill="none" stroke="#2b6cb0" stroke-width="4" marker-end="url(#a)"/>
+<rect x="338" y="170" width="224" height="70" rx="12" fill="#fff" stroke="#2b6cb0" stroke-width="3"/><text x="450" y="202" font-size="22" font-weight="600" fill="#0f2a44" text-anchor="middle">5. Radio link</text><text x="450" y="226" font-size="17" fill="#5b6b7b" text-anchor="middle">modems, telemetry</text>
+<path d="M562 205H598V95H612" fill="none" stroke="#2b6cb0" stroke-width="4" marker-end="url(#a)"/>
+<rect x="620" y="60" width="160" height="56" rx="12" fill="#fff" stroke="#2b6cb0" stroke-width="3"/><text x="700" y="96" font-size="22" font-weight="600" fill="#0f2a44" text-anchor="middle">6. Vehicle</text>
+<path d="M700 116V134" fill="none" stroke="#2b6cb0" stroke-width="4" marker-end="url(#a)"/>
+<rect x="620" y="142" width="160" height="56" rx="12" fill="#fff" stroke="#2b6cb0" stroke-width="3"/><text x="700" y="178" font-size="22" font-weight="600" fill="#0f2a44" text-anchor="middle">7. Simulator</text>
+<path d="M700 198V216" fill="none" stroke="#2b6cb0" stroke-width="4" marker-end="url(#a)"/>
+<rect x="620" y="224" width="160" height="56" rx="12" fill="#0f2a44" stroke="#0f2a44" stroke-width="3"/><text x="700" y="260" font-size="22" font-weight="600" fill="#fff" text-anchor="middle">8. First flights</text>
+</svg>

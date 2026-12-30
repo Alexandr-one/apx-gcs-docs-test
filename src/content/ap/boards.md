@@ -83,6 +83,3 @@ switches to it when NAV's IMU is lost. How the chip and the priority are chosen 
 
 Boards of the AP7, AP8 and AP9 families have no firmware in the current release. Their footprint
 drawings are on the pages of the nodes.
-
-Source code: the drivers of the chips are in `src/drivers`, the nodes in `src/nodes` of the
-firmware.

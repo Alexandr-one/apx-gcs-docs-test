@@ -50,5 +50,3 @@ Try it in the simulator first.
 | `cmd.swarm.dx`, `dy`, `dz` | Slot now in use |
 | `cmd.swarm.bearing`, `speed` | Bearing and speed the slave is told to fly |
 | `est.wpt.xtrack`, `ltrack` | Slave off its slot: across and along the track, m |
-
-Source code: `src/modules/swarm` in the firmware, `src/Plugins/Tools/Swarm` in Ground Control.

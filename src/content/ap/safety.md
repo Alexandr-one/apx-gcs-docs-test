@@ -86,5 +86,3 @@ Group `shiva.safety`.
 | `ers.alt`, m | 0 | No parachute above this altitude; 0: no limit |
 | `stab` | 100 | Stability detector: lower is more sensitive; 0 is off |
 | `geo` | off | [Geofence](geofence.md) mode |
-
-Source code: `src/modules/shiva/safety` in the firmware.

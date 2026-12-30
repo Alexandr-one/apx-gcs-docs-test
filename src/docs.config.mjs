@@ -89,7 +89,6 @@ export const sections = [
       // a page that is not listed is still built and shows up under "More"
     ],
   },
-  { name: 'fw', title: 'Integration', icon: 'sliders' },
   {
     name: 'ap',
     title: 'Autopilot',
@@ -118,9 +117,26 @@ export const sections = [
         pages: ['ins', 'sensors', 'controls', 'ats', 'swarm', 'script', 'identity', 'telemetry', 'vcp', 'protocols', 'shell'],
       },
       {
+        // the pages of the old Integration section that have no newer page
+        title: 'Data and core',
+        pages: ['mandala', 'mdb', 'mod'],
+      },
+      {
         title: 'Nodes',
         pages: ['nodes', 'boards', 'nav', 'gps', 'cas', 'com', 'ifc', 'servo', 'ghanta', 'sim'],
       },
+    ],
+  },
+  {
+    // the integration manual: instructions, in the order the work is done; the reference
+    // is in the two sections above
+    name: 'fw',
+    title: 'Integration',
+    icon: 'sliders',
+    groups: [
+      { title: 'Before you start', pages: ['plan', 'connect'] },
+      { title: 'On the vehicle', pages: ['sensors', 'outputs', 'link'] },
+      { title: 'Before the flight', pages: ['airframe', 'bench', 'flights'] },
     ],
   },
   { name: 'contacts', title: 'Contacts', doc: 'contacts' },

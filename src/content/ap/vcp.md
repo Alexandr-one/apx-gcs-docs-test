@@ -39,5 +39,3 @@ In `NODE` and `LAN` the `id` is the address of the port. `name` is a note.
 A CAN port has `baud`: 1 Mb, 500 Kb or 250 Kb.
 
 The node status shows each port: `LAN #3 GPS2`, or `PHY ERROR` when the port did not open.
-
-Source code: `src/modules/vcp` in the firmware.

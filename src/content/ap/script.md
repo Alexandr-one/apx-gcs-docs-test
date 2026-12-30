@@ -61,6 +61,3 @@ Group `script` of the node.
 NAV R4, IFC R4, IFC R41, IFC AP10, IFC SWMF1, COM AP10, COM DLF1, COM DLH1, Ghanta RS1.
 Each node runs its own script. The status of the node shows the script title, its size and
 `running` or `stopped`.
-
-Source code: `src/modules/script` in the firmware; examples in
-`src/modules/script/wasm/sdk/apx-nodes-sdk/examples`.

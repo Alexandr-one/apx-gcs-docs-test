@@ -80,5 +80,3 @@ The group `ins.tune` sets the EKF noises and gates. Leave it as it is unless the
 | Reset magnetometer | Learn the magnetometer again, for example after a new payload |
 | Reset barometer | Reset the barometric height in the EKF |
 | Full reset | Restart the EKF |
-
-Source code: `src/modules/ins` in the firmware.

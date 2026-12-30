@@ -55,5 +55,3 @@ The usual steps; the firmware has no tuning procedure of its own.
 2. Fly turns in UAV. If the ball goes out in the entry of a turn, raise `slip.turn`; if the
    rudder swings, lower `Kp` or `slip.gain`.
 3. A steady slip in straight flight: `trim.zero` or `Ki`.
-
-Source code: `src/modules/shiva/reg/yaw` and `src/modules/shiva/est/slip` in the firmware.

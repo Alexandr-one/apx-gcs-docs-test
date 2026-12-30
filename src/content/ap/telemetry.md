@@ -39,8 +39,6 @@ A value missing in Ground Control is not in the stream: add its group or put it 
 | Parameter | Meaning |
 | --- | --- |
 | `rate` | Packets per second: 1, 5, 10 (default), 20 or 50 Hz |
-| `broadcast` | Send the stream to every interface of the node, not only to the one Ground Control asks through. For a second modem on a [VCP](../fw/vcp.md) |
+| `broadcast` | Send the stream to every interface of the node, not only to the one Ground Control asks through. For a second modem on a [VCP](vcp.md) |
 
 The node status shows the fields in use: `slots: 85/240`.
-
-Source code: `src/modules/telemetry` in the firmware.

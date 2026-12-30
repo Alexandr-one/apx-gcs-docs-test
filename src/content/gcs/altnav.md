@@ -45,7 +45,7 @@ Direct control of the rudders is possible, but it can make the flight unstable. 
 
 ## Where to start
 
-1. Set up the port in the settings of the autopilot: [Comm ports](../fw/vcp.md).
+1. Set up the port in the settings of the autopilot: [Comm ports](../ap/vcp.md).
 2. Check that the data comes with the [Serial Port Console](plugins/serialportconsole.md).
 3. Write the script. The example `SerialTest.cpp` shows the work with a port.
 4. Test it in the [simulation](sim.md): turn on **Jamming** there to spoil the GPS.
