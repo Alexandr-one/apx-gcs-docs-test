@@ -17,13 +17,15 @@ docs.uavos.com) and keeps the addresses of its pages.
 
 ## Where the Ground Control pages come from
 
-The pages of `src/content/gcs` are written in the `apx-gcs` repository, next to the code:
-`docs/pages/*.md` and the `README.md` of every plugin. `npm run import` brings them here from
-`../apx-gcs` as it is on the disk (`node scripts/import-gcs.mjs <directory>` for another place):
-it copies the pages and the pictures of their `assets` folders and rewrites the links. So a
-Ground Control page is edited in `apx-gcs`, not here; an import replaces what was changed here.
-The product page `src/content/gcs/index.md` belongs to the site and is never replaced.
-Look at `git diff` after an import, then commit it.
+The pages of `src/content/gcs` are kept in the `apx-gcs` repository, in its `docs/gcs` folder
+(branch `docs-site`), with the same files as here: the pages, `plugins/` and `assets/`. A push
+there starts the workflow `Docs to site` of that repository: it copies the folder here, commits
+and pushes, and this repository builds and publishes the site. So a Ground Control page is
+edited in `apx-gcs`, not here: the next copy replaces what was changed here, and a file that is
+not there is removed here.
+
+`npm run import` (`scripts/import-gcs.mjs`) is the earlier way, from the old layout of `apx-gcs`
+(`docs/pages` and the `README.md` of the plugins). It is not used now.
 
 ## Run it
 
