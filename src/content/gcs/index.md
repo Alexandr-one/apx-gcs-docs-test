@@ -94,6 +94,16 @@ landing:
           link:
             label: Elevation map
             href: plugins/elevationmap.md
+        - eyebrow: 3D view
+          icon: layers
+          title: The mission above the real terrain
+          text: One button turns the map into a 3D view. The satellite picture lies on the relief, the route hangs at its real altitude, and a line drops from every waypoint to the ground under it.
+          points:
+            - The hills and the valleys around the route as they are
+            - The aircraft and its track in the same view
+            - Back to the flat map with the same button
+          image: assets/screens/terrain3d.webp
+          alt: The map in the 3D view, a mission of three waypoints above the hills near an airfield, with lines from the waypoints down to the ground
         - eyebrow: Analysis
           icon: chart-line
           title: Telemetry you can come back to
